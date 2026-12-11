@@ -1663,6 +1663,242 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* =================================================================
+     * IN-APP 3D TURN-BY-TURN NAVIGATION MODE
+     * ================================================================= */
+    #app-shell.nav-mode .top-bar,
+    #app-shell.nav-mode .bottom-nav-wrap,
+    #app-shell.nav-mode .map-side-controls,
+    #app-shell.nav-mode .map-bottom-hud {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+
+    #nav-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 48;
+      pointer-events: none;
+      display: none;
+    }
+
+    #nav-overlay.active {
+      display: block;
+    }
+
+    .nav-top-banner {
+      position: absolute;
+      top: calc(var(--safe-top) + 6px);
+      left: 12px;
+      right: 12px;
+      pointer-events: auto;
+      background: linear-gradient(180deg, #2FA8CC 0%, #1E89AD 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: 11px 12px;
+      box-shadow: var(--clay-sky);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: sheetUp 0.25s var(--spring);
+    }
+
+    .nav-turn-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-turn-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-turn-dist {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .nav-turn-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #F4FDFF;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .nav-route-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .nav-top-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .nav-top-mini {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    .nav-top-mini.muted {
+      opacity: 0.6;
+    }
+
+    .nav-top-mini:active {
+      transform: scale(0.9);
+    }
+
+    .nav-bottom-dock {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--safe-bottom) + 10px);
+      pointer-events: auto;
+      background: #FFFDF7;
+      border-radius: 28px;
+      padding: 12px 13px;
+      box-shadow: var(--clay-card);
+      animation: sheetUp 0.25s var(--spring);
+    }
+
+    .nav-steps-list {
+      display: none;
+      max-height: 205px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding-right: 4px;
+      border-bottom: 1.5px dashed rgba(112, 95, 121, 0.2);
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sea-lagoon) transparent;
+    }
+
+    .nav-steps-list.open {
+      display: block;
+    }
+
+    .nav-step-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 8px;
+      border-radius: 15px;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .nav-step-item.current {
+      background: #E4F8FE;
+    }
+
+    .nav-step-item:active {
+      background: #D2F3FC;
+    }
+
+    .nav-step-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #EAF8FC;
+      color: #1E89AD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .nav-dest-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nav-dest-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-eta-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #165934;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .nav-actions-row .clay-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      gap: 4px;
+    }
+
+    #btn-nav-go {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 10px;
+      font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
@@ -1730,7 +1966,8 @@
               <div class="next-stop-name" id="next-stop-name">Lành Homestay Phước Hải</div>
               <div class="next-stop-meta tabular" id="next-stop-meta">19:00 – 20:00 • Ngày 26</div>
             </div>
-            <button class="clay-btn sm mint" id="btn-quick-checkin">Check-in</button>
+            <button class="clay-btn sm sand" id="btn-quick-nav" style="padding:8px 10px;font-size:12px;">Đường đi</button>
+            <button class="clay-btn sm mint" id="btn-quick-checkin" style="padding:8px 10px;font-size:12px;">Check-in</button>
           </div>
 
           <div class="gps-telemetry-bar">
@@ -1903,6 +2140,42 @@
       <div class="replay-rec-hint" id="replay-rec-hint">Chạm vào bản đồ để hiện lại nút điều khiển</div>
     </div>
 
+    <!-- In-App 3D Turn-by-Turn Navigation Overlay -->
+    <div id="nav-overlay" aria-label="Dẫn đường trực tiếp trong ứng dụng">
+      <div class="nav-top-banner" id="nav-top-banner">
+        <div class="nav-turn-box" id="nav-turn-icon"></div>
+        <div class="nav-turn-body">
+          <div class="nav-turn-dist tabular" id="nav-turn-dist">Đang tìm đường...</div>
+          <div class="nav-turn-text" id="nav-turn-text">Kết nối tuyến đường thật trên bản đồ 3D</div>
+          <div class="nav-route-sub" id="nav-route-sub">Từ điểm trước &rarr; Đích đến</div>
+        </div>
+        <div class="nav-top-btns">
+          <button class="nav-top-mini" id="btn-nav-voice" title="Đọc chỉ đường tiếng Việt" aria-label="Âm thanh chỉ đường"></button>
+          <button class="nav-top-mini" id="btn-nav-close" title="Đóng chỉ đường" aria-label="Đóng chỉ đường">×</button>
+        </div>
+      </div>
+
+      <div class="nav-bottom-dock" id="nav-bottom-dock">
+        <div class="nav-steps-list" id="nav-steps-list"></div>
+        <div class="nav-summary-row">
+          <div class="nav-dest-wrap">
+            <div id="nav-dest-icon" style="flex-shrink:0;"></div>
+            <div style="min-width:0;">
+              <div class="nav-dest-name" id="nav-dest-name">Hàu Sữa Bé Chị</div>
+              <div style="font-size:11px;color:var(--ink-muted);" id="nav-source-badge">Đường thật OSRM</div>
+            </div>
+          </div>
+          <div class="nav-eta-pill tabular" id="nav-eta-pill">0 km • 0 phút</div>
+        </div>
+        <div class="nav-actions-row">
+          <button class="clay-btn primary" id="btn-nav-go">Bắt đầu đi</button>
+          <button class="clay-btn sm sky" id="btn-nav-steps">Các bước</button>
+          <button class="clay-btn sm sand" id="btn-nav-origin" title="Đổi điểm xuất phát">Từ điểm trước</button>
+          <button class="clay-btn sm" id="btn-nav-exit">Thoát</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Confetti Layer -->
     <canvas id="confetti-canvas"></canvas>
 
@@ -1930,11 +2203,12 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
           <button class="clay-btn primary" style="flex:1;" id="sheet-btn-checkin">Check-in ngay</button>
-          <a class="clay-btn sky" id="sheet-btn-gmaps" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Chỉ đường</a>
+          <button class="clay-btn sky" style="flex:1;" id="sheet-btn-nav">Chỉ đường trong app</button>
         </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="clay-btn sm" style="flex:1;" id="sheet-btn-pin-gps">Ghim vị trí GPS hiện tại</button>
+        <div style="display:flex;gap:7px;margin-top:8px;">
+          <button class="clay-btn sm" style="flex:1;" id="sheet-btn-pin-gps">Ghim GPS</button>
           <button class="clay-btn sm sand" id="sheet-btn-save-note">Lưu ghi chú</button>
+          <a class="clay-btn sm" id="sheet-btn-gmaps-ext" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GG Maps</a>
         </div>
       </div>
     </div>
@@ -2598,11 +2872,12 @@
           var self = this;
           return new Promise(function (resolve) {
             if (!window.indexedDB) { resolve(null); return; }
-            var req = indexedDB.open('PhuocHai3D_DB', 1);
+            var req = indexedDB.open('PhuocHai3D_DB', 2);
             req.onupgradeneeded = function (e) {
               var db = e.target.result;
               if (!db.objectStoreNames.contains('tiles')) db.createObjectStore('tiles');
               if (!db.objectStoreNames.contains('gps_track')) db.createObjectStore('gps_track', { keyPath: 'ts' });
+              if (!db.objectStoreNames.contains('routes')) db.createObjectStore('routes');
             };
             req.onsuccess = function (e) {
               self.db = e.target.result;
@@ -2694,6 +2969,30 @@
               tx.onerror = function () { resolve(); };
             } catch (e) { resolve(); }
           });
+        },
+        getRoute: function (key) {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db) { resolve(null); return; }
+            try {
+              var tx = self.db.transaction('routes', 'readonly');
+              var req = tx.objectStore('routes').get(key);
+              req.onsuccess = function () { resolve(req.result || null); };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        },
+        putRoute: function (key, data) {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db || !data) { resolve(false); return; }
+            try {
+              var tx = self.db.transaction('routes', 'readwrite');
+              tx.objectStore('routes').put(data, key);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
         }
       };
 
@@ -2784,6 +3083,7 @@
         hitZones: [],
         vespaPos: null, // { lat, lng, bearing }
         replayTrail: [],
+        navRoute: [],
 
         init: function () {
           var self = this;
@@ -3009,6 +3309,27 @@
             ctx.restore();
           }
 
+          // 5.5 In-App Navigation Route
+          if (this.navRoute && this.navRoute.length > 1) {
+            ctx.save();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 9;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            this.navRoute.forEach(function (c, idx) {
+              var p = Diorama3D.project(c[1], c[0], w, h);
+              if (idx === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            });
+            ctx.stroke();
+
+            ctx.strokeStyle = '#1E89AD';
+            ctx.lineWidth = 5.5;
+            ctx.stroke();
+            ctx.restore();
+          }
+
           // 6. Stop Clay Pedestals + Collision-free Labels
           this.hitZones = [];
           var labelBoxes = [];
@@ -3228,6 +3549,7 @@
           var map = this.map;
           map.addSource('geofences', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('planned-route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('nav-route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('live-gps', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('replay-trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
 
@@ -3271,6 +3593,22 @@
               'line-width': 4.5,
               'line-dasharray': [2, 1.8]
             }
+          });
+
+          map.addLayer({
+            id: 'nav-route-casing',
+            type: 'line',
+            source: 'nav-route',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#FFFFFF', 'line-width': 11, 'line-opacity': 0.96 }
+          });
+
+          map.addLayer({
+            id: 'nav-route-line',
+            type: 'line',
+            source: 'nav-route',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#1E89AD', 'line-width': 6.5 }
           });
 
           map.addLayer({
@@ -3348,6 +3686,39 @@
             rSrc.setData({
               type: 'Feature',
               geometry: { type: 'LineString', coordinates: coords || [] }
+            });
+          }
+        },
+
+        updateNavRoute: function (coords) {
+          Diorama3D.navRoute = coords || [];
+          if (!this.ready || !this.map) return;
+          var nSrc = this.map.getSource('nav-route');
+          if (nSrc) {
+            nSrc.setData({
+              type: 'Feature',
+              geometry: { type: 'LineString', coordinates: coords || [] }
+            });
+          }
+        },
+
+        fitCoords: function (coords) {
+          if (!coords || coords.length === 0) return;
+          var minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+          coords.forEach(function (c) {
+            if (c[0] < minLng) minLng = c[0];
+            if (c[0] > maxLng) maxLng = c[0];
+            if (c[1] < minLat) minLat = c[1];
+            if (c[1] > maxLat) maxLat = c[1];
+          });
+          Diorama3D.focusOn((minLat + maxLat) / 2, (minLng + maxLng) / 2, (maxLat - minLat) > 0.08 ? 0.45 : 1.05);
+          if (this.ready && this.map) {
+            this.map.fitBounds([[minLng, minLat], [maxLng, maxLat]], {
+              padding: { top: 135, bottom: 215, left: 45, right: 45 },
+              pitch: 52,
+              bearing: -12,
+              maxZoom: 15.5,
+              duration: 850
             });
           }
         },
@@ -3596,6 +3967,9 @@
           }
 
           this.checkGeofences(lat, lng);
+          if (NavEngine.active) {
+            NavEngine.onGpsUpdate(lat, lng, bearing);
+          }
           UIController.refreshStats();
         },
 
@@ -3920,6 +4294,368 @@
       };
 
       /* =====================================================================
+       * 9.5 IN-APP 3D TURN-BY-TURN NAVIGATION ENGINE (OSRM + OFFLINE CACHE)
+       * ===================================================================== */
+      var NAV_ARROWS = {
+        straight: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>',
+        left: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 19v-7a3 3 0 0 0-3-3H5"/><polyline points="10 4 5 9 10 14"/></svg>',
+        right: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-7a3 3 0 0 1 3-3h10"/><polyline points="14 4 19 9 14 14"/></svg>',
+        'slight-left': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-5L8 6"/><polyline points="14 6 8 6 8 12"/></svg>',
+        'slight-right': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19v-5l8-8"/><polyline points="10 6 16 6 16 12"/></svg>',
+        uturn: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19V9a5 5 0 0 0-10 0v8"/><polyline points="3 13 7 17 11 13"/></svg>',
+        roundabout: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><line x1="12" y1="20" x2="12" y2="15"/><path d="M12 7V4"/><polyline points="9 6 12 3 15 6"/></svg>',
+        arrive: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2" fill="currentColor"/></svg>'
+      };
+
+      var NavEngine = {
+        active: false,
+        following: false,
+        voiceEnabled: true,
+        destStop: null,
+        origin: null,     // { lat, lng, label, isGps }
+        useGpsOrigin: true,
+        route: null,      // { coords, distance, duration, steps, sourceLabel }
+        activeStepIdx: 0,
+        stepsOpen: false,
+
+        getArrowKey: function (step) {
+          var m = step.maneuver || {};
+          var type = m.type || '';
+          var mod = m.modifier || '';
+          if (type === 'arrive') return 'arrive';
+          if (type === 'roundabout' || type === 'rotary') return 'roundabout';
+          if (mod === 'uturn') return 'uturn';
+          if (mod === 'left' || mod === 'sharp left') return 'left';
+          if (mod === 'right' || mod === 'sharp right') return 'right';
+          if (mod === 'slight left') return 'slight-left';
+          if (mod === 'slight right') return 'slight-right';
+          return 'straight';
+        },
+
+        translateStep: function (step, destName) {
+          var m = step.maneuver || {};
+          var type = m.type || '';
+          var mod = m.modifier || '';
+          var road = step.name ? ' vào ' + step.name : '';
+
+          if (type === 'arrive') return 'Đã đến ' + destName;
+          if (type === 'depart') return 'Xuất phát' + (step.name ? ' theo ' + step.name : '');
+          if (type === 'roundabout' || type === 'rotary') {
+            return 'Vào vòng xoay' + (m.exit ? ', ra lối thứ ' + m.exit : '') + road;
+          }
+
+          var actionMap = {
+            'left': 'Rẽ trái',
+            'sharp left': 'Rẽ gắt trái',
+            'slight left': 'Chếch sang trái',
+            'right': 'Rẽ phải',
+            'sharp right': 'Rẽ gắt phải',
+            'slight right': 'Chếch sang phải',
+            'uturn': 'Quay đầu',
+            'straight': 'Đi thẳng'
+          };
+          var verb = actionMap[mod] || 'Tiếp tục đi thẳng';
+          if (type === 'new name' || type === 'continue') {
+            verb = 'Đi tiếp';
+            road = step.name ? ' trên ' + step.name : '';
+          }
+          return verb + road;
+        },
+
+        resolveOrigin: function (destStop, preferGps) {
+          if (preferGps && AppState.currentPos) {
+            var d = haversineMeters(AppState.currentPos.lat, AppState.currentPos.lng, destStop.lat, destStop.lng);
+            if (d > 40 && d < 180000) {
+              return { lat: AppState.currentPos.lat, lng: AppState.currentPos.lng, label: 'Vị trí GPS của bạn', isGps: true };
+            }
+          }
+          var idx = AppState.stops.findIndex(function (s) { return s.id === destStop.id; });
+          var prevStop = idx > 0 ? AppState.stops[idx - 1] : (AppState.stops[1] || AppState.stops[0]);
+          if (prevStop && prevStop.id === destStop.id) {
+            return { lat: 10.4188, lng: 107.2882, label: 'Bờ Kè Phước Hải', isGps: false };
+          }
+          return { lat: prevStop.lat, lng: prevStop.lng, label: prevStop.name, isGps: false };
+        },
+
+        fetchOsrmRoute: async function (oLat, oLng, dLat, dLng) {
+          var key = oLat.toFixed(3) + ',' + oLng.toFixed(3) + '->' + dLat.toFixed(3) + ',' + dLng.toFixed(3);
+          var cached = await StorageDB.getRoute(key);
+          if (cached && cached.coords && cached.coords.length > 1) {
+            return { coords: cached.coords, distance: cached.distance, duration: cached.duration, steps: cached.steps, sourceLabel: 'Đã lưu Offline' };
+          }
+          if (navigator.onLine) {
+            try {
+              var ctrl = new AbortController();
+              var timer = setTimeout(function () { ctrl.abort(); }, 7000);
+              var url = 'https://router.project-osrm.org/route/v1/driving/' +
+                oLng + ',' + oLat + ';' + dLng + ',' + dLat +
+                '?overview=full&geometries=geojson&steps=true';
+              var resp = await fetch(url, { signal: ctrl.signal, mode: 'cors' });
+              clearTimeout(timer);
+              if (resp.ok) {
+                var data = await resp.json();
+                if (data.routes && data.routes.length > 0) {
+                  var r = data.routes[0];
+                  var steps = (r.legs && r.legs[0] && r.legs[0].steps) ? r.legs[0].steps : [];
+                  var packed = {
+                    coords: r.geometry.coordinates,
+                    distance: r.distance,
+                    duration: r.duration,
+                    steps: steps.map(function (st) {
+                      return {
+                        name: st.name || '',
+                        distance: st.distance || 0,
+                        maneuver: {
+                          type: st.maneuver ? st.maneuver.type : '',
+                          modifier: st.maneuver ? st.maneuver.modifier : '',
+                          exit: st.maneuver ? st.maneuver.exit : undefined,
+                          location: st.maneuver ? st.maneuver.location : [dLng, dLat]
+                        }
+                      };
+                    })
+                  };
+                  await StorageDB.putRoute(key, packed);
+                  return { coords: packed.coords, distance: packed.distance, duration: packed.duration, steps: packed.steps, sourceLabel: 'Đường thật OSRM' };
+                }
+              }
+            } catch (e) {}
+          }
+          return null;
+        },
+
+        buildFallbackRoute: function (origin, dest) {
+          var coords = [[origin.lng, origin.lat]];
+          var idxO = AppState.stops.findIndex(function (s) { return s.lat === origin.lat && s.lng === origin.lng; });
+          var idxD = AppState.stops.findIndex(function (s) { return s.id === dest.id; });
+          if (idxO >= 0 && idxD === idxO + 1) {
+            var seg = ROUTE_SEGMENTS[AppState.stops[idxO].id + '->' + dest.id] || [];
+            seg.forEach(function (pt) { coords.push([pt[1], pt[0]]); });
+          }
+          coords.push([dest.lng, dest.lat]);
+          var dist = 0;
+          for (var i = 1; i < coords.length; i++) {
+            dist += haversineMeters(coords[i - 1][1], coords[i - 1][0], coords[i][1], coords[i][0]);
+          }
+          return {
+            coords: coords,
+            distance: dist,
+            duration: (dist / 1000 / 32) * 3600,
+            steps: [
+              { name: dest.name, distance: dist, maneuver: { type: 'depart', modifier: 'straight', location: [origin.lng, origin.lat] } },
+              { name: dest.name, distance: 0, maneuver: { type: 'arrive', location: [dest.lng, dest.lat] } }
+            ],
+            sourceLabel: 'Tuyến dự phòng (Offline)'
+          };
+        },
+
+        startToStop: async function (stopId, forceUseGps) {
+          var dest = AppState.stops.find(function (s) { return s.id === stopId; });
+          if (!dest) return;
+          if (ReplayEngine.active) ReplayEngine.stop();
+
+          this.destStop = dest;
+          this.useGpsOrigin = (typeof forceUseGps === 'boolean') ? forceUseGps : true;
+          this.origin = this.resolveOrigin(dest, this.useGpsOrigin);
+          this.active = true;
+          this.following = false;
+          this.activeStepIdx = 0;
+          this.stepsOpen = false;
+
+          UIController.switchTab('map');
+          document.getElementById('app-shell').classList.add('nav-mode');
+          document.getElementById('nav-overlay').classList.add('active');
+          document.getElementById('nav-steps-list').classList.remove('open');
+
+          // Loading UI state
+          document.getElementById('nav-turn-icon').innerHTML = NAV_ARROWS.straight;
+          document.getElementById('nav-turn-dist').textContent = 'Đang tìm đường...';
+          document.getElementById('nav-turn-text').textContent = 'Đang lấy tuyến đường chi tiết tới ' + dest.name;
+          document.getElementById('nav-route-sub').textContent = this.origin.label + ' → ' + dest.name;
+          document.getElementById('nav-dest-icon').innerHTML = (ICONS_3D[dest.cat] || ICONS_3D.scenic)(32);
+          document.getElementById('nav-dest-name').textContent = dest.name;
+          document.getElementById('nav-eta-pill').textContent = '...';
+          this.updateVoiceBtn();
+          this.updateGoBtn();
+          this.updateOriginBtn();
+
+          var route = await this.fetchOsrmRoute(this.origin.lat, this.origin.lng, dest.lat, dest.lng);
+          if (!this.active) return; // exited while fetching
+          if (!route) route = this.buildFallbackRoute(this.origin, dest);
+          this.route = route;
+
+          MapController.updateNavRoute(route.coords);
+          MapController.setVehiclePosition(this.origin.lat, this.origin.lng, computeBearing(this.origin.lat, this.origin.lng, dest.lat, dest.lng), true);
+          MapController.fitCoords(route.coords);
+
+          this.renderNavigationUI();
+          this.speakCurrentStep();
+        },
+
+        renderNavigationUI: function () {
+          if (!this.route || !this.destStop) return;
+          var steps = this.route.steps || [];
+          var step = steps[this.activeStepIdx] || steps[0] || { distance: this.route.distance, maneuver: { type: 'straight' } };
+          var arrowKey = this.getArrowKey(step);
+          var text = this.translateStep(step, this.destStop.name);
+
+          document.getElementById('nav-turn-icon').innerHTML = NAV_ARROWS[arrowKey] || NAV_ARROWS.straight;
+          document.getElementById('nav-turn-dist').textContent = step.distance > 0 ? formatMeters(step.distance) : 'Điểm đến';
+          document.getElementById('nav-turn-text').textContent = text;
+          document.getElementById('nav-route-sub').textContent = this.origin.label + ' → ' + this.destStop.name;
+          document.getElementById('nav-source-badge').textContent = this.route.sourceLabel;
+
+          var totalKm = (this.route.distance / 1000).toFixed(1);
+          var mins = Math.max(1, Math.round(this.route.duration / 60));
+          document.getElementById('nav-eta-pill').textContent = totalKm + ' km • ' + mins + ' phút';
+          document.getElementById('btn-nav-steps').textContent = 'Các bước (' + steps.length + ')';
+
+          var listEl = document.getElementById('nav-steps-list');
+          var self = this;
+          listEl.innerHTML = steps.map(function (st, idx) {
+            var aKey = self.getArrowKey(st);
+            var instr = self.translateStep(st, self.destStop.name);
+            var distStr = st.distance > 0 ? formatMeters(st.distance) : 'Đích';
+            return '<button class="nav-step-item ' + (idx === self.activeStepIdx ? 'current' : '') + '" data-step-idx="' + idx + '">' +
+              '<span class="nav-step-ico">' + (NAV_ARROWS[aKey] || NAV_ARROWS.straight) + '</span>' +
+              '<span style="flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink);">' + escapeHtml(instr) + '</span>' +
+              '<span class="tabular" style="font-size:11.5px;font-weight:700;color:var(--ink-muted);flex-shrink:0;">' + distStr + '</span>' +
+            '</button>';
+          }).join('');
+
+          listEl.querySelectorAll('.nav-step-item').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              var idx = parseInt(btn.getAttribute('data-step-idx'), 10);
+              self.activeStepIdx = idx;
+              self.renderNavigationUI();
+              var loc = steps[idx] && steps[idx].maneuver && steps[idx].maneuver.location;
+              if (loc && loc.length === 2) {
+                MapController.flyTo(loc[1], loc[0], 16.0, 58, -10);
+              }
+            });
+          });
+        },
+
+        toggleGo: function () {
+          if (!this.route) return;
+          this.following = !this.following;
+          this.updateGoBtn();
+          if (this.following) {
+            if (!GpsEngine.active) GpsEngine.start();
+            var startPt = AppState.currentPos || this.origin;
+            MapController.flyTo(startPt.lat, startPt.lng, 16.2, 62, 0);
+            this.speakCurrentStep();
+            showBannerToast('Đang dẫn đường trực tiếp 3D!');
+          } else {
+            MapController.fitCoords(this.route.coords);
+          }
+        },
+
+        toggleOrigin: function () {
+          if (!this.destStop) return;
+          if (!AppState.currentPos) {
+            showBannerToast('Chưa có GPS hiện tại — đang dùng điểm trước đó làm điểm xuất phát');
+            return;
+          }
+          this.startToStop(this.destStop.id, !this.useGpsOrigin);
+        },
+
+        toggleSteps: function () {
+          this.stepsOpen = !this.stepsOpen;
+          document.getElementById('nav-steps-list').classList.toggle('open', this.stepsOpen);
+        },
+
+        toggleVoice: function () {
+          this.voiceEnabled = !this.voiceEnabled;
+          this.updateVoiceBtn();
+          if (!this.voiceEnabled && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+          } else {
+            this.speakCurrentStep();
+          }
+        },
+
+        speakCurrentStep: function () {
+          if (!this.voiceEnabled || !this.route || !window.speechSynthesis) return;
+          try {
+            var steps = this.route.steps || [];
+            var st = steps[this.activeStepIdx];
+            if (!st) return;
+            window.speechSynthesis.cancel();
+            var msg = this.translateStep(st, this.destStop.name);
+            var utt = new SpeechSynthesisUtterance(msg);
+            utt.lang = 'vi-VN';
+            utt.rate = 1.05;
+            window.speechSynthesis.speak(utt);
+          } catch (e) {}
+        },
+
+        onGpsUpdate: function (lat, lng, bearing) {
+          if (!this.active || !this.route) return;
+          var steps = this.route.steps || [];
+          if (this.following) {
+            MapController.flyTo(lat, lng, 16.4, 62, bearing || 0);
+          }
+          // Check proximity to next maneuver
+          if (this.activeStepIdx < steps.length - 1) {
+            var nxt = steps[this.activeStepIdx + 1];
+            var loc = nxt && nxt.maneuver && nxt.maneuver.location;
+            if (loc && loc.length === 2) {
+              var distToTurn = haversineMeters(lat, lng, loc[1], loc[0]);
+              document.getElementById('nav-turn-dist').textContent = formatMeters(distToTurn);
+              if (distToTurn < 45) {
+                this.activeStepIdx++;
+                this.renderNavigationUI();
+                this.speakCurrentStep();
+              }
+            }
+          }
+          if (this.destStop) {
+            var remMeters = haversineMeters(lat, lng, this.destStop.lat, this.destStop.lng);
+            var mins = Math.max(1, Math.round((remMeters / 1000 / 32) * 60));
+            document.getElementById('nav-eta-pill').textContent = (remMeters / 1000).toFixed(1) + ' km • ' + mins + ' phút';
+          }
+        },
+
+        updateVoiceBtn: function () {
+          var btn = document.getElementById('btn-nav-voice');
+          if (!btn) return;
+          btn.classList.toggle('muted', !this.voiceEnabled);
+          btn.innerHTML = this.voiceEnabled
+            ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>'
+            : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+        },
+
+        updateGoBtn: function () {
+          var btn = document.getElementById('btn-nav-go');
+          if (!btn) return;
+          btn.textContent = this.following ? 'Đang dẫn đường' : 'Bắt đầu đi';
+          btn.classList.toggle('mint', this.following);
+          btn.classList.toggle('primary', !this.following);
+        },
+
+        updateOriginBtn: function () {
+          var btn = document.getElementById('btn-nav-origin');
+          if (!btn || !this.origin) return;
+          btn.textContent = this.origin.isGps ? 'Từ GPS' : 'Từ điểm trước';
+        },
+
+        stop: function () {
+          this.active = false;
+          this.following = false;
+          if (window.speechSynthesis) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          document.getElementById('app-shell').classList.remove('nav-mode');
+          document.getElementById('nav-overlay').classList.remove('active');
+          MapController.updateNavRoute([]);
+          if (!GpsEngine.active && !ReplayEngine.active && !AppState.currentPos) {
+            MapController.setVehiclePosition(0, 0, 0, false);
+          }
+        }
+      };
+
+      /* =====================================================================
        * 10. UI CONTROLLER (TABS, ITINERARY, TIMELINE, MODALS, OFFLINE DOWNLOAD)
        * ===================================================================== */
       var UIController = {
@@ -3994,6 +4730,34 @@
             var next = self.getNextUncheckedStop();
             if (next) self.performCheckin(next.id, 'manual', true);
             else showBannerToast('Bạn đã check-in đủ toàn bộ 13 điểm!');
+          });
+          document.getElementById('btn-quick-nav').addEventListener('click', function () {
+            SoundFX.pop();
+            var next = self.getNextUncheckedStop();
+            if (next) NavEngine.startToStop(next.id);
+          });
+          document.getElementById('btn-nav-go').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.toggleGo();
+          });
+          document.getElementById('btn-nav-steps').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.toggleSteps();
+          });
+          document.getElementById('btn-nav-origin').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.toggleOrigin();
+          });
+          document.getElementById('btn-nav-voice').addEventListener('click', function () {
+            NavEngine.toggleVoice();
+          });
+          document.getElementById('btn-nav-close').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.stop();
+          });
+          document.getElementById('btn-nav-exit').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.stop();
           });
           document.getElementById('next-stop-card').addEventListener('click', function (e) {
             if (e.target.closest('button')) return;
@@ -4110,6 +4874,13 @@
               self.closeModal('modal-stop');
               self.performCheckin(self.editingStopId, 'manual', true);
             }
+          });
+          document.getElementById('sheet-btn-nav').addEventListener('click', function () {
+            if (!self.editingStopId) return;
+            var id = self.editingStopId;
+            self.closeModal('modal-stop');
+            SoundFX.pop();
+            NavEngine.startToStop(id);
           });
           document.getElementById('sheet-btn-save-note').addEventListener('click', function () {
             if (!self.editingStopId) return;
@@ -4405,7 +5176,7 @@
                 '<button class="clay-btn sm ' + (chk ? 'mint' : 'primary') + '" data-act="checkin" data-id="' + st.id + '">' +
                   (chk ? 'Đã check-in' : 'Check-in') +
                 '</button>' +
-                '<a class="clay-btn sm" href="' + gmapsUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Chỉ đường</a>' +
+                '<button class="clay-btn sm sand" data-act="nav" data-id="' + st.id + '">Chỉ đường</button>' +
               '</div>' +
             '</article>';
           }).join('');
@@ -4428,6 +5199,12 @@
               } else {
                 self.performCheckin(id, 'manual', true);
               }
+            });
+          });
+          list.querySelectorAll('[data-act="nav"]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              NavEngine.startToStop(btn.getAttribute('data-id'));
             });
           });
         },
@@ -4509,7 +5286,7 @@
           chkBtn.classList.toggle('mint', !!chk);
           chkBtn.classList.toggle('primary', !chk);
 
-          document.getElementById('sheet-btn-gmaps').href =
+          document.getElementById('sheet-btn-gmaps-ext').href =
             'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lng;
 
           this.openModal('modal-stop');
@@ -4589,8 +5366,14 @@
             fill.style.width = pct + '%';
             txt.textContent = 'Đang lưu ' + done + '/' + keys.length + ' mảnh bản đồ (' + pct + '%)';
           }
+          txt.textContent = 'Đang lưu sẵn tuyến đường chỉ dẫn Offline...';
+          for (var s = 0; s < AppState.stops.length - 1; s++) {
+            var a = AppState.stops[s];
+            var b = AppState.stops[s + 1];
+            await NavEngine.fetchOsrmRoute(a.lat, a.lng, b.lat, b.lng);
+          }
           this.refreshSettingsModal();
-          showBannerToast('Đã tải xong bản đồ Offline Phước Hải!');
+          showBannerToast('Đã tải xong bản đồ & tuyến đường Offline!');
         },
 
         openModal: function (id) {
