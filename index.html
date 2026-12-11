@@ -2128,6 +2128,98 @@
       border-radius: 10px;
       background: #FFEAF0;
     }
+
+    /* =================================================================
+     * MAP PIN PICKER & HUMAN-FRIENDLY LOCATION SELECTOR
+     * ================================================================= */
+    #app-shell.picker-mode .map-bottom-hud,
+    #app-shell.picker-mode .bottom-nav-wrap,
+    #app-shell.picker-mode .map-side-controls {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #map-picker-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: none;
+    }
+
+    #map-picker-overlay.active {
+      display: block;
+    }
+
+    .picker-crosshair {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(62, 47, 68, 0.35));
+    }
+
+    .picker-reticle-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 2.5px solid #FFFFFF;
+      margin-top: -4px;
+    }
+
+    .picker-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--safe-bottom) + 12px);
+      pointer-events: auto;
+      background: #FFFDF7;
+      border-radius: 28px;
+      padding: 13px 14px;
+      box-shadow: var(--clay-card);
+      animation: sheetUp 0.25s var(--spring);
+    }
+
+    .loc-picker-box {
+      background: #FFF8EA;
+      border-radius: 20px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+
+    .search-results-box {
+      display: none;
+      margin-top: 7px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1.5px solid #EBDDF2;
+      max-height: 135px;
+      overflow-y: auto;
+    }
+
+    .search-results-box.open {
+      display: block;
+    }
+
+    .search-res-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px dashed rgba(112, 95, 121, 0.16);
+      display: block;
+    }
+
+    .search-res-item:last-child {
+      border-bottom: none;
+    }
   </style>
 </head>
 <body>
@@ -2446,6 +2538,22 @@
       </div>
     </div>
 
+    <!-- Interactive 3D Map Pin Picker Overlay -->
+    <div id="map-picker-overlay" aria-label="Chọn vị trí trên bản đồ">
+      <div class="picker-crosshair">
+        <div id="picker-pin-svg"></div>
+        <div class="picker-reticle-dot"></div>
+      </div>
+      <div class="picker-bar">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:14.5px;margin-bottom:3px;">Kéo bản đồ tới đúng địa điểm</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;">Đưa đầu ghim hồng vào đúng quán ăn hoặc homestay bạn muốn lưu</div>
+        <div style="display:flex;gap:8px;">
+          <button class="clay-btn" id="btn-picker-cancel" style="flex:1;">Hủy</button>
+          <button class="clay-btn primary" id="btn-picker-confirm" style="flex:2;">Xác nhận vị trí này</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Confetti Layer -->
     <canvas id="confetti-canvas"></canvas>
 
@@ -2542,18 +2650,21 @@
             <option value="gift">Quà / Trạm dừng</option>
           </select>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div class="form-group">
-            <label class="form-label" for="add-lat">Vĩ độ (Lat)</label>
-            <input class="clay-input tabular" id="add-lat" type="number" step="0.0001" value="10.4205" />
+        <div class="loc-picker-box">
+          <div class="form-label" style="margin-bottom:6px;">Vị trí địa điểm</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
+            <button type="button" class="clay-btn sm mint" id="btn-loc-gps">Tại GPS đang đứng</button>
+            <button type="button" class="clay-btn sm sky" id="btn-loc-pick-map">Chấm trên bản đồ</button>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="add-lng">Kinh độ (Lng)</label>
-            <input class="clay-input tabular" id="add-lng" type="number" step="0.0001" value="107.2890" />
+          <div style="display:flex;gap:6px;">
+            <input class="clay-input" id="add-search-input" type="text" placeholder="Hoặc tìm tên quán / đường..." style="padding:8px 10px;font-size:12.5px;" />
+            <button type="button" class="clay-btn sm sand" id="btn-add-search">Tìm</button>
+          </div>
+          <div class="search-results-box" id="add-search-results"></div>
+          <div id="add-loc-preview" style="margin-top:8px;padding:7px 10px;border-radius:12px;background:#E6FAEF;color:#165934;font-size:12px;font-weight:700;">
+            Đã chọn: Vị trí GPS hiện tại
           </div>
         </div>
-        <button class="clay-btn sm sky" style="width:100%;margin-bottom:6px;" id="btn-add-use-gps">Lấy tọa độ GPS hiện tại</button>
-        <div id="add-gps-status" style="font-size:11.5px;color:var(--ink-muted);margin-bottom:9px;text-align:center;"></div>
         <div class="form-group">
           <label class="form-label" for="add-cost">Chi phí dự kiến (VNĐ)</label>
           <input class="clay-input tabular" id="add-cost" type="number" step="10000" min="0" value="100000" />
@@ -5760,6 +5871,7 @@
        * ===================================================================== */
       var UIController = {
         editingStopId: null,
+        pendingCoord: { lat: 10.4205, lng: 107.2890, label: 'Khu vực Phước Hải' },
 
         init: function () {
           this.mountStaticIcons();
@@ -5796,6 +5908,7 @@
           document.getElementById('ico-restart').innerHTML = UI_ICONS.restart;
           document.getElementById('ico-playpause').innerHTML = UI_ICONS.pause;
           document.getElementById('ico-cam').innerHTML = UI_ICONS.cam;
+          document.getElementById('picker-pin-svg').innerHTML = ICONS_3D.homestay(44);
         },
 
         bindEvents: function () {
@@ -5951,13 +6064,36 @@
           });
           document.getElementById('btn-open-add-stop').addEventListener('click', function () {
             SoundFX.pop();
-            document.getElementById('add-gps-status').textContent = '';
-            document.getElementById('add-auto-checkin').checked = false;
-            self.openModal('modal-add-stop');
+            self.openAddStopDefault();
           });
           document.getElementById('btn-pin-here').addEventListener('click', function () {
             SoundFX.pop();
             self.openPinHereModal();
+          });
+          document.getElementById('btn-loc-gps').addEventListener('click', function () {
+            SoundFX.pop();
+            self.captureCurrentGpsForAdd(false);
+          });
+          document.getElementById('btn-loc-pick-map').addEventListener('click', function () {
+            SoundFX.pop();
+            self.startMapPicker();
+          });
+          document.getElementById('btn-picker-confirm').addEventListener('click', function () {
+            SoundFX.pop();
+            self.confirmMapPicker();
+          });
+          document.getElementById('btn-picker-cancel').addEventListener('click', function () {
+            SoundFX.pop();
+            self.cancelMapPicker();
+          });
+          document.getElementById('btn-add-search').addEventListener('click', function () {
+            self.searchPlaceForAdd();
+          });
+          document.getElementById('add-search-input').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              self.searchPlaceForAdd();
+            }
           });
           document.querySelectorAll('[data-close]').forEach(function (el) {
             el.addEventListener('click', function () {
@@ -6028,34 +6164,18 @@
             }
           });
 
-          // Add Stop Form
-          document.getElementById('btn-add-use-gps').addEventListener('click', function () {
-            if (AppState.currentPos) {
-              document.getElementById('add-lat').value = AppState.currentPos.lat.toFixed(5);
-              document.getElementById('add-lng').value = AppState.currentPos.lng.toFixed(5);
-              showBannerToast('Đã điền tọa độ GPS hiện tại');
-            } else if (navigator.geolocation) {
-              navigator.geolocation.getCurrentPosition(function (pos) {
-                document.getElementById('add-lat').value = pos.coords.latitude.toFixed(5);
-                document.getElementById('add-lng').value = pos.coords.longitude.toFixed(5);
-                showBannerToast('Đã điền tọa độ GPS hiện tại');
-              }, function () {
-                showBannerToast('Không lấy được GPS, giữ tọa độ mẫu Phước Hải');
-              });
-            }
-          });
+          // Add Stop Form Save
           document.getElementById('btn-save-new-stop').addEventListener('click', function () {
             var name = document.getElementById('add-name').value.trim();
             if (!name) { showBannerToast('Vui lòng nhập tên địa điểm!'); return; }
             var day = parseInt(document.getElementById('add-day').value, 10);
             var time = document.getElementById('add-time').value.trim() || '16:00';
             var cat = document.getElementById('add-cat').value;
-            var lat = parseFloat(document.getElementById('add-lat').value);
-            var lng = parseFloat(document.getElementById('add-lng').value);
+            var lat = self.pendingCoord.lat;
+            var lng = self.pendingCoord.lng;
             var cost = Math.max(0, parseInt(document.getElementById('add-cost').value, 10) || 0);
             var note = document.getElementById('add-note').value.trim();
             var autoCheck = document.getElementById('add-auto-checkin').checked;
-            if (isNaN(lat) || isNaN(lng)) { showBannerToast('Tọa độ không hợp lệ!'); return; }
 
             var newStop = {
               id: 'custom-' + Date.now(),
@@ -6067,7 +6187,7 @@
               cat: cat,
               cost: cost,
               badge: 'Điểm Đã Ghé',
-              desc: note || 'Địa điểm mới thêm trực tiếp tại vị trí đứng.',
+              desc: note || ('Vị trí đã chọn: ' + (self.pendingCoord.label || 'Phước Hải')),
               tip: 'Ghi nhận tự động khi vào bán kính check-in.'
             };
             AppState.stops.push(newStop);
@@ -6077,6 +6197,8 @@
             self.closeModal('modal-add-stop');
             document.getElementById('add-name').value = '';
             document.getElementById('add-note').value = '';
+            document.getElementById('add-search-input').value = '';
+            document.getElementById('add-search-results').classList.remove('open');
             MapController.flyTo(lat, lng, 15.2, 58, -14);
             if (autoCheck) {
               self.performCheckin(newStop.id, 'auto', true);
@@ -6214,55 +6336,152 @@
           return AppState.stops[0];
         },
 
-        openPinHereModal: async function () {
-          var nowStr = formatClock(Date.now());
-          document.getElementById('add-time').value = nowStr;
+        setPendingCoord: function (lat, lng, label) {
+          this.pendingCoord = { lat: Number(lat), lng: Number(lng), label: label };
+          var prevEl = document.getElementById('add-loc-preview');
+          if (prevEl) prevEl.textContent = 'Đã chọn: ' + label;
+        },
+
+        reverseGeocodeLabel: async function (lat, lng, fillEmptyName) {
+          if (!navigator.onLine) return '';
+          try {
+            var ctrl = new AbortController();
+            setTimeout(function () { ctrl.abort(); }, 3000);
+            var r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=vi', { signal: ctrl.signal });
+            if (r.ok) {
+              var j = await r.json();
+              var nm = (j.name || (j.address && (j.address.road || j.address.suburb || j.address.village || j.address.town))) || '';
+              if (nm && fillEmptyName && !document.getElementById('add-name').value.trim()) {
+                document.getElementById('add-name').value = nm;
+              }
+              return nm;
+            }
+          } catch (e) {}
+          return '';
+        },
+
+        captureCurrentGpsForAdd: function (fillEmptyName) {
+          var self = this;
+          var prevEl = document.getElementById('add-loc-preview');
+          if (AppState.currentPos) {
+            var lbl = 'Vị trí GPS hiện tại (±' + Math.round(AppState.currentPos.acc || 15) + 'm)';
+            self.setPendingCoord(AppState.currentPos.lat, AppState.currentPos.lng, lbl);
+            self.reverseGeocodeLabel(AppState.currentPos.lat, AppState.currentPos.lng, fillEmptyName).then(function (nm) {
+              if (nm) self.setPendingCoord(AppState.currentPos.lat, AppState.currentPos.lng, 'GPS hiện tại • ' + nm);
+            });
+            return;
+          }
+          if (navigator.geolocation) {
+            if (prevEl) prevEl.textContent = 'Đang xác định vị trí GPS đang đứng...';
+            navigator.geolocation.getCurrentPosition(
+              function (pos) {
+                var lat = pos.coords.latitude;
+                var lng = pos.coords.longitude;
+                var acc = Math.round(pos.coords.accuracy || 15);
+                self.setPendingCoord(lat, lng, 'GPS hiện tại (±' + acc + 'm)');
+                self.reverseGeocodeLabel(lat, lng, fillEmptyName).then(function (nm) {
+                  if (nm) self.setPendingCoord(lat, lng, 'GPS hiện tại • ' + nm);
+                });
+              },
+              function () {
+                var c = MapController.map ? MapController.map.getCenter() : { lat: 10.4205, lng: 107.2890 };
+                self.setPendingCoord(c.lat, c.lng, 'Tâm bản đồ 3D (chưa bật GPS)');
+              },
+              { enableHighAccuracy: true, timeout: 6000 }
+            );
+          }
+        },
+
+        searchPlaceForAdd: async function () {
+          var q = document.getElementById('add-search-input').value.trim();
+          var box = document.getElementById('add-search-results');
+          if (!q) { showBannerToast('Nhập tên quán hoặc tên đường cần tìm!'); return; }
+          if (!navigator.onLine) {
+            showBannerToast('Đang ngoại tuyến — hãy dùng "Chấm trên bản đồ" hoặc "Tại GPS đang đứng"!');
+            return;
+          }
+          box.innerHTML = '<div class="search-res-item" style="color:var(--ink-muted);">Đang tìm địa điểm...</div>';
+          box.classList.add('open');
+          var self = this;
+          try {
+            var ctrl = new AbortController();
+            setTimeout(function () { ctrl.abort(); }, 4500);
+            var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=4&accept-language=vi&countrycodes=vn&viewbox=106.8,10.9,107.5,10.3&q=' + encodeURIComponent(q);
+            var resp = await fetch(url, { signal: ctrl.signal });
+            var items = resp.ok ? await resp.json() : [];
+            if (!items || items.length === 0) {
+              box.innerHTML = '<div class="search-res-item" style="color:var(--ink-muted);">Không thấy kết quả — hãy thử chấm trực tiếp trên bản đồ!</div>';
+              return;
+            }
+            box.innerHTML = items.map(function (it, idx) {
+              var shortName = (it.display_name || '').split(',').slice(0, 3).join(', ');
+              return '<button type="button" class="search-res-item" data-s-idx="' + idx + '">' + escapeHtml(shortName) + '</button>';
+            }).join('');
+            box.querySelectorAll('[data-s-idx]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var item = items[parseInt(btn.getAttribute('data-s-idx'), 10)];
+                if (!item) return;
+                var shortTitle = (item.name || item.display_name.split(',')[0] || q).trim();
+                self.setPendingCoord(parseFloat(item.lat), parseFloat(item.lon), shortTitle);
+                document.getElementById('add-name').value = shortTitle;
+                box.classList.remove('open');
+                SoundFX.pop();
+              });
+            });
+          } catch (e) {
+            box.innerHTML = '<div class="search-res-item" style="color:var(--ink-muted);">Lỗi tìm kiếm — hãy dùng "Chấm trên bản đồ"!</div>';
+          }
+        },
+
+        startMapPicker: function () {
+          this.closeModal('modal-add-stop');
+          this.switchTab('map');
+          document.getElementById('app-shell').classList.add('picker-mode');
+          document.getElementById('map-picker-overlay').classList.add('active');
+        },
+
+        confirmMapPicker: async function () {
+          var lat = 10.4205, lng = 107.2890;
+          if (AppState.mapMode === 'diorama' || !MapController.map) {
+            lat = Diorama3D.centerLat;
+            lng = Diorama3D.centerLng;
+          } else {
+            var c = MapController.map.getCenter();
+            lat = c.lat;
+            lng = c.lng;
+          }
+          document.getElementById('app-shell').classList.remove('picker-mode');
+          document.getElementById('map-picker-overlay').classList.remove('active');
+          this.setPendingCoord(lat, lng, 'Đã chấm vị trí trên bản đồ 3D');
+          this.openModal('modal-add-stop');
+          var nm = await this.reverseGeocodeLabel(lat, lng, true);
+          if (nm) this.setPendingCoord(lat, lng, 'Trên bản đồ 3D • ' + nm);
+        },
+
+        cancelMapPicker: function () {
+          document.getElementById('app-shell').classList.remove('picker-mode');
+          document.getElementById('map-picker-overlay').classList.remove('active');
+          this.openModal('modal-add-stop');
+        },
+
+        openAddStopDefault: function () {
+          document.getElementById('add-time').value = formatClock(Date.now());
+          document.getElementById('add-auto-checkin').checked = false;
+          document.getElementById('add-search-results').classList.remove('open');
+          this.openModal('modal-add-stop');
+          this.captureCurrentGpsForAdd(false);
+        },
+
+        openPinHereModal: function () {
+          document.getElementById('add-time').value = formatClock(Date.now());
           var curDay = new Date().getDate();
           document.getElementById('add-day').value = (curDay === 26 || curDay === 27 || curDay === 28) ? String(curDay) : '27';
           document.getElementById('add-auto-checkin').checked = true;
           document.getElementById('add-name').value = '';
           document.getElementById('add-cost').value = '100000';
-          var statusEl = document.getElementById('add-gps-status');
-
-          var fillCoords = async function (lat, lng, label) {
-            document.getElementById('add-lat').value = lat.toFixed(5);
-            document.getElementById('add-lng').value = lng.toFixed(5);
-            statusEl.textContent = label;
-            if (navigator.onLine) {
-              try {
-                var ctrl = new AbortController();
-                setTimeout(function () { ctrl.abort(); }, 3000);
-                var r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=vi', { signal: ctrl.signal });
-                if (r.ok) {
-                  var j = await r.json();
-                  var nm = (j.name || (j.address && (j.address.road || j.address.suburb || j.address.village))) || '';
-                  if (nm && !document.getElementById('add-name').value.trim()) {
-                    document.getElementById('add-name').value = nm;
-                  }
-                }
-              } catch (e) {}
-            }
-          };
-
+          document.getElementById('add-search-results').classList.remove('open');
           this.openModal('modal-add-stop');
-          if (AppState.currentPos) {
-            fillCoords(AppState.currentPos.lat, AppState.currentPos.lng, 'Vị trí GPS hiện tại (±' + Math.round(AppState.currentPos.acc || 15) + 'm)');
-          } else if (navigator.geolocation) {
-            statusEl.textContent = 'Đang lấy tọa độ GPS chính xác...';
-            navigator.geolocation.getCurrentPosition(
-              function (pos) {
-                fillCoords(pos.coords.latitude, pos.coords.longitude, 'GPS thực tế (±' + Math.round(pos.coords.accuracy || 15) + 'm)');
-              },
-              function () {
-                var c = MapController.map ? MapController.map.getCenter() : { lat: 10.4205, lng: 107.2890 };
-                fillCoords(c.lat, c.lng, 'Dùng tâm bản đồ 3D (chưa cấp quyền GPS)');
-              },
-              { enableHighAccuracy: true, timeout: 6000 }
-            );
-          } else {
-            var c = MapController.map ? MapController.map.getCenter() : { lat: 10.4205, lng: 107.2890 };
-            fillCoords(c.lat, c.lng, 'Dùng tâm bản đồ 3D');
-          }
+          this.captureCurrentGpsForAdd(true);
         },
 
         refreshAll: function () {
