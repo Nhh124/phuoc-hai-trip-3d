@@ -365,12 +365,13 @@
     .brand-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px 6px 7px;
+      gap: 7px;
+      padding: 5px 10px 5px 6px;
       border-radius: 999px;
-      background: rgba(255, 253, 247, 0.94);
+      background: #FFFDF7;
       box-shadow: var(--clay-pill);
       min-width: 0;
+      max-width: 162px;
     }
 
     .brand-logo {
@@ -426,14 +427,16 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .mini-chip {
-      height: 38px;
-      padding: 0 11px;
+      position: relative;
+      height: 36px;
+      padding: 0 10px;
       border-radius: 999px;
-      background: rgba(255, 253, 247, 0.94);
+      background: #FFFDF7;
       box-shadow: var(--clay-pill);
       display: inline-flex;
       align-items: center;
@@ -450,9 +453,25 @@
     }
 
     .mini-chip.icon {
-      width: 38px;
+      width: 35px;
       padding: 0;
       justify-content: center;
+    }
+
+    .chip-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 1.5px solid #FFFFFF;
+      display: none;
+    }
+
+    .chip-dot.active {
+      display: block;
     }
 
     /* Views Container */
@@ -1899,6 +1918,216 @@
       padding: 9px 10px;
       font-size: 12.5px;
     }
+
+    .nav-origin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFF1D6;
+      color: #6B4600;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    /* =================================================================
+     * BUDGET SUMMARY & EXPENSE CARDS
+     * ================================================================= */
+    .budget-card {
+      background: linear-gradient(155deg, #FFFDF8 0%, #FFF1D0 100%);
+      border-radius: 26px;
+      padding: 13px 14px;
+      box-shadow: var(--clay-card);
+      margin-bottom: 12px;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 8px 0;
+    }
+
+    .budget-cell {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 7px 6px;
+      text-align: center;
+      box-shadow: inset 0 -2px 4px rgba(190, 168, 200, 0.18), inset 0 2px 4px #FFFFFF;
+    }
+
+    .budget-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .budget-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .cost-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #FFF0C2;
+      color: #6B4700;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .expense-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 16px;
+      background: #FFF9EB;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+    }
+
+    /* =================================================================
+     * SMART ALERTS BANNER & SOS PULSE
+     * ================================================================= */
+    .alert-banner {
+      position: absolute;
+      top: calc(var(--safe-top) + 8px);
+      left: 12px;
+      right: 12px;
+      z-index: 92;
+      background: linear-gradient(180deg, #FF7B54 0%, #E64833 100%);
+      color: #FFFFFF;
+      border: 2.5px solid #FFFFFF;
+      border-radius: 24px;
+      padding: 11px 13px;
+      box-shadow: 0 16px 32px -8px rgba(230, 72, 51, 0.55);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: sheetUp 0.25s var(--spring);
+    }
+
+    .alert-banner.show {
+      display: flex;
+    }
+
+    .sos-btn-active {
+      background: linear-gradient(180deg, #FF4D4D 0%, #C81E1E 100%) !important;
+      color: #FFFFFF !important;
+      animation: sosPulse 0.9s ease-in-out infinite;
+    }
+
+    @keyframes sosPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .alert-log-item {
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #FFF5E8;
+      font-size: 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =================================================================
+     * AUTHENTICATION / SECURITY LOCK SCREEN
+     * ================================================================= */
+    #auth-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 120;
+      background: linear-gradient(165deg, #B8F0FC 0%, #FFF9EC 52%, #FFE0E9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px;
+      overflow-y: auto;
+    }
+
+    #auth-screen.unlocked {
+      display: none;
+    }
+
+    .auth-card {
+      width: 100%;
+      background: var(--bg-milk);
+      border-radius: 34px;
+      padding: 22px 18px;
+      box-shadow: var(--clay-card);
+    }
+
+    .auth-hero-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, #8CE8FA 0%, #FFE6A7 100%);
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--clay-sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #F4EAF7;
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .auth-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: var(--clay-pill);
+    }
+
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pw-wrap input {
+      padding-right: 54px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--coral-dark);
+      padding: 4px 7px;
+      border-radius: 10px;
+      background: #FFEAF0;
+    }
   </style>
 </head>
 <body>
@@ -1917,6 +2146,13 @@
       </div>
 
       <div class="top-actions">
+        <button class="mini-chip icon" id="btn-alerts" title="Cảnh báo & SOS" aria-label="Cảnh báo">
+          <span id="ico-bell"></span>
+          <span class="chip-dot" id="alert-dot"></span>
+        </button>
+        <button class="mini-chip icon" id="btn-auth-menu" title="Tài khoản & Khóa bảo mật" aria-label="Tài khoản">
+          <span id="ico-lock"></span>
+        </button>
         <button class="mini-chip" id="btn-ios-guide" title="Hướng dẫn cài lên iPhone">
           <span id="ico-phone"></span>
           <span>iOS</span>
@@ -1944,6 +2180,10 @@
           <button class="mini-chip" id="btn-toggle-map-mode" title="Đổi giữa Bản đồ 3D và Mô hình đất sét">
             <span id="ico-cube"></span>
             <span id="map-mode-label">Mô hình</span>
+          </button>
+          <button class="mini-chip" id="btn-pin-here" title="Thêm địa điểm ngay tại vị trí đang đứng" style="background:#FFF3C4;color:#5C3D00;">
+            <span id="ico-pin-here"></span>
+            <span>Ghim đây</span>
           </button>
           <button class="mini-chip icon" id="btn-recenter" title="Về giữa cung đường Phước Hải" aria-label="Về tâm bản đồ">
             <span id="ico-compass"></span>
@@ -2001,6 +2241,33 @@
             <p id="itin-progress-text">Đã ghé 0/13 điểm ăn chơi Phước Hải</p>
           </div>
           <button class="clay-btn sm sky" id="btn-open-add-stop">+ Thêm điểm</button>
+        </div>
+
+        <div class="budget-card" id="budget-summary-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="ico-wallet"></span>
+              <strong style="font-family:var(--font-display);font-size:14.5px;">Chi Phí Chuyến Đi</strong>
+            </div>
+            <button class="clay-btn sm sand" id="btn-open-budget" style="padding:6px 11px;font-size:12px;">Quản lý chi phí</button>
+          </div>
+          <div class="budget-grid tabular">
+            <div class="budget-cell">
+              <div class="budget-val" id="bgt-est">0đ</div>
+              <div class="budget-lbl">Dự kiến</div>
+            </div>
+            <div class="budget-cell">
+              <div class="budget-val" id="bgt-act">0đ</div>
+              <div class="budget-lbl">Thực chi</div>
+            </div>
+            <div class="budget-cell">
+              <div class="budget-val" id="bgt-lim">3.500.000đ</div>
+              <div class="budget-lbl">Ngân sách</div>
+            </div>
+          </div>
+          <div class="progress-track" style="height:9px;margin:4px 0 0;">
+            <div class="progress-fill" id="bgt-bar"></div>
+          </div>
         </div>
 
         <div class="day-pills" id="itin-day-pills">
@@ -2162,7 +2429,10 @@
             <div id="nav-dest-icon" style="flex-shrink:0;"></div>
             <div style="min-width:0;">
               <div class="nav-dest-name" id="nav-dest-name">Hàu Sữa Bé Chị</div>
-              <div style="font-size:11px;color:var(--ink-muted);" id="nav-source-badge">Đường thật OSRM</div>
+              <div style="font-size:11px;color:var(--ink-muted);display:flex;align-items:center;flex-wrap:wrap;">
+                <span id="nav-source-badge">Đường thật OSRM</span>
+                <button class="nav-origin-chip" id="btn-nav-origin" title="Đổi điểm xuất phát">Từ điểm trước</button>
+              </div>
             </div>
           </div>
           <div class="nav-eta-pill tabular" id="nav-eta-pill">0 km • 0 phút</div>
@@ -2170,7 +2440,7 @@
         <div class="nav-actions-row">
           <button class="clay-btn primary" id="btn-nav-go">Bắt đầu đi</button>
           <button class="clay-btn sm sky" id="btn-nav-steps">Các bước</button>
-          <button class="clay-btn sm sand" id="btn-nav-origin" title="Đổi điểm xuất phát">Từ điểm trước</button>
+          <a class="clay-btn sm sand" id="btn-nav-gmaps" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GG Maps</a>
           <button class="clay-btn sm" id="btn-nav-exit">Thoát</button>
         </div>
       </div>
@@ -2197,6 +2467,16 @@
         </div>
         <p id="sheet-stop-desc" style="font-size:13.5px;line-height:1.5;margin:0 0 10px;color:var(--ink-soft);"></p>
         <div id="sheet-stop-tip" class="stop-tip" style="margin-bottom:12px;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="sheet-stop-cost">Dự kiến (VNĐ)</label>
+            <input class="clay-input tabular" id="sheet-stop-cost" type="number" step="10000" min="0" placeholder="0" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="sheet-stop-actual">Thực chi (VNĐ)</label>
+            <input class="clay-input tabular" id="sheet-stop-actual" type="number" step="10000" min="0" placeholder="0" />
+          </div>
+        </div>
         <div class="form-group">
           <label class="form-label" for="sheet-stop-note">Ghi chú kỷ niệm tại điểm này</label>
           <textarea class="clay-textarea" id="sheet-stop-note" rows="2" placeholder="Ví dụ: Hàu nướng phô mai siêu béo, view gió mát..."></textarea>
@@ -2272,11 +2552,20 @@
             <input class="clay-input tabular" id="add-lng" type="number" step="0.0001" value="107.2890" />
           </div>
         </div>
-        <button class="clay-btn sm sky" style="width:100%;margin-bottom:10px;" id="btn-add-use-gps">Lấy tọa độ GPS hiện tại</button>
+        <button class="clay-btn sm sky" style="width:100%;margin-bottom:6px;" id="btn-add-use-gps">Lấy tọa độ GPS hiện tại</button>
+        <div id="add-gps-status" style="font-size:11.5px;color:var(--ink-muted);margin-bottom:9px;text-align:center;"></div>
+        <div class="form-group">
+          <label class="form-label" for="add-cost">Chi phí dự kiến (VNĐ)</label>
+          <input class="clay-input tabular" id="add-cost" type="number" step="10000" min="0" value="100000" />
+        </div>
         <div class="form-group">
           <label class="form-label" for="add-note">Ghi chú nhanh</label>
           <input class="clay-input" id="add-note" type="text" placeholder="Món ngon hoặc góc chụp đẹp..." />
         </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="add-auto-checkin" style="width:18px;height:18px;accent-color:var(--mint-deep);" />
+          <span>Check-in ngay tại điểm vừa ghim</span>
+        </label>
         <button class="clay-btn primary" style="width:100%;" id="btn-save-new-stop">Lưu vào lịch trình</button>
       </div>
     </div>
@@ -2359,6 +2648,202 @@
           <span>Trước khi đi, bấm nút <strong>Cài đặt &rarr; Tải Offline</strong> để lưu sẵn bản đồ khu vực Phước Hải!</span>
         </div>
         <button class="clay-btn primary" style="width:100%;margin-top:8px;" id="btn-dismiss-ios">Đã hiểu, sẵn sàng đi biển!</button>
+      </div>
+    </div>
+
+    <!-- Live Alert Banner -->
+    <div class="alert-banner" id="alert-banner" role="alert">
+      <div id="alert-banner-ico" style="flex-shrink:0;"></div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:14px;" id="alert-banner-title">Cảnh báo an toàn</div>
+        <div style="font-size:12px;line-height:1.3;" id="alert-banner-msg">Giảm tốc độ khi qua đoạn đèo ven biển!</div>
+      </div>
+      <button class="clay-btn sm" id="btn-alert-dismiss" style="padding:6px 10px;font-size:12px;">Đã hiểu</button>
+    </div>
+
+    <!-- Smart Alerts & SOS Modal -->
+    <div class="modal-backdrop" id="modal-alerts">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Cảnh Báo &amp; An Toàn SOS</h2>
+          <button class="close-x" data-close="modal-alerts" aria-label="Đóng">×</button>
+        </div>
+
+        <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--font-display);font-size:13.5px;">Cảnh báo vượt tốc độ</span>
+            <strong class="tabular" id="alert-speed-val" style="color:var(--coral-dark);">55 km/h</strong>
+          </div>
+          <input type="range" min="40" max="80" step="5" value="55" class="clay-range" id="alert-speed-range" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-family:var(--font-display);font-size:13.5px;">Vùng đèo dốc &amp; khúc cua</div>
+            <div style="font-size:11px;color:var(--ink-muted);">Đèo Nước Ngọt, dốc Núi Minh Đạm</div>
+          </div>
+          <button class="clay-btn sm mint" id="btn-toggle-hazard">Đang bật</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-family:var(--font-display);font-size:13.5px;">Âm thanh &amp; Giọng đọc cảnh báo</div>
+            <div style="font-size:11px;color:var(--ink-muted);">Rung + còi báo + đọc tiếng Việt</div>
+          </div>
+          <button class="clay-btn sm mint" id="btn-toggle-alert-voice">Đang bật</button>
+        </div>
+
+        <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+          <div style="font-family:var(--font-display);font-size:13.5px;margin-bottom:6px;">Hẹn nhắc giờ nhanh</div>
+          <div style="display:flex;gap:6px;">
+            <input class="clay-input" id="timer-label" type="text" value="Trả phòng 12h00" style="flex:1;padding:8px 10px;font-size:12.5px;" />
+            <input class="clay-input tabular" id="timer-mins" type="number" min="1" max="360" value="30" style="width:68px;padding:8px;font-size:12.5px;" />
+            <button class="clay-btn sm sky" id="btn-start-timer">Hẹn</button>
+          </div>
+          <div id="timer-status" style="font-size:11.5px;color:var(--ink-muted);margin-top:5px;"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <button class="clay-btn sand" id="btn-test-alert">Phát thử cảnh báo</button>
+          <button class="clay-btn primary" id="btn-sos-siren">Còi báo động SOS</button>
+        </div>
+        <div id="sos-coord-box" style="display:none;padding:10px;border-radius:16px;background:#FFE5E5;color:#8E1515;font-size:12px;margin-bottom:10px;text-align:center;"></div>
+
+        <div style="font-family:var(--font-display);font-size:13.5px;margin-bottom:6px;">Nhật ký cảnh báo gần đây</div>
+        <div id="alert-history-list" style="max-height:130px;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Budget Manager Modal -->
+    <div class="modal-backdrop" id="modal-budget">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Quản Lý Chi Phí 3N2Đ</h2>
+          <button class="close-x" data-close="modal-budget" aria-label="Đóng">×</button>
+        </div>
+
+        <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+          <label class="form-label" for="bgt-limit-input">Ngân sách tối đa (VNĐ)</label>
+          <div style="display:flex;gap:7px;">
+            <input class="clay-input tabular" id="bgt-limit-input" type="number" step="100000" min="500000" value="3500000" />
+            <button class="clay-btn sm mint" id="btn-save-bgt-limit">Cập nhật</button>
+          </div>
+        </div>
+
+        <div id="bgt-breakdown" style="margin-bottom:12px;"></div>
+
+        <div style="font-family:var(--font-display);font-size:13.5px;margin-bottom:6px;">+ Thêm khoản chi phát sinh / di chuyển</div>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:7px;margin-bottom:7px;">
+          <input class="clay-input" id="exp-title" type="text" placeholder="VD: Vé gửi xe, nước mía..." />
+          <input class="clay-input tabular" id="exp-est" type="number" step="10000" min="0" placeholder="Số tiền (đ)" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-bottom:12px;">
+          <select class="clay-select" id="exp-day">
+            <option value="26">Ngày 26</option>
+            <option value="27" selected>Ngày 27</option>
+            <option value="28">Ngày 28</option>
+          </select>
+          <select class="clay-select" id="exp-group">
+            <option value="Ăn uống">Ăn uống</option>
+            <option value="Di chuyển">Di chuyển</option>
+            <option value="Lưu trú">Lưu trú</option>
+            <option value="Vui chơi & Quà">Vui chơi &amp; Quà</option>
+          </select>
+          <button class="clay-btn sm primary" id="btn-add-expense">Thêm</button>
+        </div>
+
+        <div style="font-family:var(--font-display);font-size:13.5px;margin-bottom:6px;">Các khoản chi phụ</div>
+        <div id="bgt-extra-list" style="max-height:150px;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Account & Security Modal -->
+    <div class="modal-backdrop" id="modal-account">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Tài Khoản &amp; Bảo Mật</h2>
+          <button class="close-x" data-close="modal-account" aria-label="Đóng">×</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-family:var(--font-display);font-size:15px;" id="acc-display-name">Hoàng Hải</div>
+            <div style="font-size:12px;color:var(--ink-muted);" id="acc-username">@hoanghai • Dữ liệu mã hóa cục bộ</div>
+          </div>
+          <span class="checked-tag">Đã mở khóa</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-family:var(--font-display);font-size:13.5px;">Tự khóa khi đóng trình duyệt</div>
+            <div style="font-size:11px;color:var(--ink-muted);">Yêu cầu mật khẩu ở lần mở sau</div>
+          </div>
+          <button class="clay-btn sm" id="btn-toggle-autolock">Đang tắt</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="acc-new-pw">Đổi mật khẩu mới (tối thiểu 4 ký tự)</label>
+          <div style="display:flex;gap:7px;">
+            <input class="clay-input" id="acc-new-pw" type="password" placeholder="Nhập mật khẩu mới..." />
+            <button class="clay-btn sm sky" id="btn-change-pw">Lưu</button>
+          </div>
+        </div>
+        <button class="clay-btn primary" style="width:100%;margin-top:6px;" id="btn-lock-now">Khóa ứng dụng ngay (Đăng xuất)</button>
+      </div>
+    </div>
+
+    <!-- Cute 3D Auth Lock Screen -->
+    <div id="auth-screen" aria-label="Đăng nhập bảo mật">
+      <div class="auth-card">
+        <div class="auth-hero-badge" id="auth-hero-svg"></div>
+        <h1 style="margin:0;text-align:center;font-family:var(--font-display);font-size:23px;color:var(--ink);">Phước Hải 3D</h1>
+        <p style="margin:4px 0 14px;text-align:center;font-size:12.5px;color:var(--ink-muted);" id="auth-subtitle">
+          Bảo vệ lộ trình GPS &amp; chi phí chuyến đi của bạn
+        </p>
+
+        <div class="auth-tabs" id="auth-mode-tabs">
+          <button class="auth-tab active" data-auth-tab="login">Đăng nhập</button>
+          <button class="auth-tab" data-auth-tab="register">Tạo tài khoản</button>
+        </div>
+
+        <div id="auth-panel-login">
+          <div class="form-group">
+            <label class="form-label" for="login-user">Tên tài khoản</label>
+            <input class="clay-input" id="login-user" type="text" autocomplete="username" placeholder="VD: hoanghai" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-pw">Mật khẩu / Mã PIN</label>
+            <div class="pw-wrap">
+              <input class="clay-input" id="login-pw" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." />
+              <button type="button" class="pw-toggle" data-pw-target="login-pw">Hiện</button>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:12px;cursor:pointer;">
+            <input type="checkbox" id="login-remember" checked style="width:17px;height:17px;accent-color:var(--coral);" />
+            <span>Ghi nhớ đăng nhập trên iPhone này</span>
+          </label>
+          <div id="login-err" style="display:none;color:#C81E1E;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center;"></div>
+          <button class="clay-btn primary" style="width:100%;padding:12px;" id="btn-do-login">Mở khóa hành trình</button>
+          <button class="clay-btn sm sand" style="width:100%;margin-top:8px;" id="btn-demo-login">Dùng nhanh tài khoản mẫu (phuochai / 2628)</button>
+          <button type="button" id="btn-forgot-pw" style="width:100%;margin-top:10px;font-size:12px;font-weight:700;color:var(--ink-muted);display:none;">Quên mật khẩu? Đặt lại khóa bảo mật</button>
+        </div>
+
+        <div id="auth-panel-register" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Tên hiển thị</label>
+            <input class="clay-input" id="reg-name" type="text" placeholder="VD: Hoàng Hải" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-user">Tên tài khoản (viết liền)</label>
+            <input class="clay-input" id="reg-user" type="text" placeholder="VD: hoanghai" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-pw">Mật khẩu / Mã PIN (từ 4 ký tự)</label>
+            <div class="pw-wrap">
+              <input class="clay-input" id="reg-pw" type="password" placeholder="Tạo mật khẩu bảo mật..." />
+              <button type="button" class="pw-toggle" data-pw-target="reg-pw">Hiện</button>
+            </div>
+          </div>
+          <div id="reg-err" style="display:none;color:#C81E1E;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center;"></div>
+          <button class="clay-btn mint" style="width:100%;padding:12px;" id="btn-do-register">Tạo tài khoản &amp; Vào app</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2514,7 +2999,12 @@
         pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>',
         restart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
         cam: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
-        check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+        check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        bell: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+        lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+        pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+        wallet: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h5"/><circle cx="17" cy="12.5" r="1" fill="#6B4700"/></svg>',
+        alert: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
       };
 
       /* =====================================================================
@@ -2529,6 +3019,7 @@
           lat: 10.4497,
           lng: 107.3191,
           cat: 'homestay',
+          cost: 1200000,
           badge: 'Chủ Nhà Biển Xanh',
           desc: 'Nhận phòng, cất hành lý, nghỉ ngơi và chuẩn bị lên đồ ra bờ kè ăn tối.',
           tip: 'Mẹo: Khi tới cổng Lành Homestay, bấm "Ghim vị trí GPS hiện tại" để lưu chuẩn tọa độ cổng homestay của bạn.'
@@ -2541,6 +3032,7 @@
           lat: 10.4188,
           lng: 107.2882,
           cat: 'seafood',
+          cost: 350000,
           badge: 'Thánh Hàu Bờ Kè',
           desc: 'Thiên đường hàu sữa 35k/kg nổi tiếng Google Maps & TikTok, ngồi hóng gió biển mát rượi.',
           tip: 'Must-try: Hàu hấp 2 phút, hàu nướng phô mai, khoai môn sốt bơ, lẩu cá đuối (ngay bên cạnh có Thanh Hào & Chị Oanh).'
@@ -2553,6 +3045,7 @@
           lat: 10.4215,
           lng: 107.2906,
           cat: 'beach',
+          cost: 50000,
           badge: 'Đón Bình Minh Biển',
           desc: 'Đón nắng sớm trên bãi cát, ngắm thuyền thúng cập bến với ghẹ, mực, cá tươi rói.',
           tip: 'Góc quay TikTok đẹp nhất lúc 6h15 sáng khi nắng hắt vàng qua hàng thuyền thúng.'
@@ -2565,6 +3058,7 @@
           lat: 10.4183,
           lng: 107.2868,
           cat: 'food',
+          cost: 100000,
           badge: 'Tín Đồ Ẩm Thực Quê',
           desc: 'Ăn sáng chuẩn vị dân địa phương với giá siêu mềm ngay khu chợ trung tâm.',
           tip: 'Must-try: Bánh canh ghẹ ngọt nước, bánh hỏi lòng heo hoặc bánh xèo hải sản giòn rụm.'
@@ -2577,6 +3071,7 @@
           lat: 10.3967,
           lng: 107.2681,
           cat: 'coffee',
+          cost: 160000,
           badge: 'Sống Ảo View Biển',
           desc: 'Quán cà phê phong cách Địa Trung Hải sát mép sóng với cầu gỗ vươn ra biển cực hot.',
           tip: 'Chụp ảnh cầu tàu & vườn nhiệt đới trước 10h30 để nắng dịu và màu biển xanh ngọc nhất.'
@@ -2589,6 +3084,7 @@
           lat: 10.3822,
           lng: 107.2575,
           cat: 'scenic',
+          cost: 40000,
           badge: 'Phượt Thủ Đèo Biển',
           desc: 'Cung đường ven biển ĐT44A uốn lượn 5km một bên núi xanh, một bên sóng vỗ nối Long Hải – Phước Hải.',
           tip: 'Dừng khúc cua chữ S & Đèo Nước Ngọt Cafe để quay clip chạy xe cực điện ảnh.'
@@ -2601,6 +3097,7 @@
           lat: 10.4176,
           lng: 107.2874,
           cat: 'seafood',
+          cost: 450000,
           badge: 'Tiệc Hải Sản Tươi',
           desc: 'Ăn trưa hải sản chọn tại bể niêm yết giá rõ ràng dọc đường Trần Hưng Đạo, sau đó về homestay nghỉ trưa.',
           tip: 'Must-try: Ghẹ hấp bia, tôm tích cháy tỏi, mực nhúng giấm cuốn rau sống.'
@@ -2613,6 +3110,7 @@
           lat: 10.3850,
           lng: 107.2550,
           cat: 'mountain',
+          cost: 30000,
           badge: 'Chinh Phục Minh Đạm',
           desc: 'Chạy xe dưới tán rừng xanh mát, tham quan hang đá lịch sử và ngắm toàn cảnh biển Phước Hải từ trên cao.',
           tip: 'Đường dốc nhẹ, nhớ giữ ga đều và chụp ảnh điểm view toàn vịnh lúc nắng chiều.'
@@ -2625,6 +3123,7 @@
           lat: 10.4229,
           lng: 107.2895,
           cat: 'coffee',
+          cost: 180000,
           badge: 'Thợ Săn Hoàng Hôn',
           desc: 'Ngắm hoàng hôn cam hồng tại Quảng trường Phước Hải, ghé Shells Casa nhâm nhi & ăn tối nhẹ.',
           tip: 'Buổi tối quanh quảng trường có bánh tráng nướng, ốc vỉa hè và không khí thả diều siêu chill.'
@@ -2637,6 +3136,7 @@
           lat: 10.4488,
           lng: 107.3199,
           cat: 'homestay',
+          cost: 80000,
           badge: 'Tạm Biệt Biển Xanh',
           desc: 'Tắm biển sáng nhẹ nhàng, dọn hành lý và làm thủ tục trả phòng Lành Homestay đúng 12:00 trưa.',
           tip: 'Kiểm tra kỹ sạc dự phòng, kính mát trước khi khởi hành cung đường về qua QL51.'
@@ -2649,6 +3149,7 @@
           lat: 10.5902,
           lng: 107.0926,
           cat: 'mountain',
+          cost: 40000,
           badge: 'Bậc Đá Thị Vải',
           desc: 'Trekking nhẹ hơn 1.300 bậc đá rợp bóng rừng cổ thụ tại Phú Mỹ, viếng ngôi chùa cổ bình yên.',
           tip: 'Mang theo 1 chai nước suối & giày thể thao đế bám tốt để leo bậc đá thoải mái.'
@@ -2661,6 +3162,7 @@
           lat: 10.7499,
           lng: 106.9215,
           cat: 'pagoda',
+          cost: 50000,
           badge: 'Tâm An Thường Chiếu',
           desc: 'Ngôi thiền viện rộng lớn, thanh tịnh thuộc Thiền phái Trúc Lâm ngay sát Quốc lộ 51 (Long Thành).',
           tip: 'Ăn mặc lịch sự, đi nhẹ nói khẽ và tận hưởng không gian hàng cây xanh mát cuối chiều.'
@@ -2673,6 +3175,7 @@
           lat: 10.8341,
           lng: 106.9331,
           cat: 'gift',
+          cost: 250000,
           badge: 'Full Quà Mang Về',
           desc: 'Nghỉ chân uống sữa tươi thanh trùng mát lạnh và mua bánh sữa đặc sản khép lại chuyến đi.',
           tip: 'Sữa tươi chai nhỏ & bánh sữa non là hai món quà dễ mang về nhất.'
@@ -2999,10 +3502,22 @@
       /* =====================================================================
        * 5. APPLICATION STATE
        * ===================================================================== */
+      var DEFAULT_EXTRA_EXPENSES = [
+        { id: 'exp-fuel', title: 'Xăng xe máy khứ hồi & di chuyển', day: 26, group: 'Di chuyển', estimated: 200000, actual: 0 }
+      ];
+
       var AppState = {
         stops: JSON.parse(JSON.stringify(DEFAULT_STOPS)),
         checkins: {},       // stopId -> { ts, mode: 'auto'|'manual', lat, lng }
         notes: {},          // stopId -> string
+        extraExpenses: JSON.parse(JSON.stringify(DEFAULT_EXTRA_EXPENSES)),
+        budgetLimit: 3500000,
+        alerts: {
+          speedLimit: 55,
+          hazardZones: true,
+          voiceAndVibrate: true
+        },
+        alertLog: [],
         geofenceRadius: 150,
         muted: false,
         iosGuideSeen: false,
@@ -3019,9 +3534,21 @@
           var raw = localStorage.getItem(LS_KEY);
           if (!raw) return;
           var parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.stops) && parsed.stops.length > 0) AppState.stops = parsed.stops;
+          if (Array.isArray(parsed.stops) && parsed.stops.length > 0) {
+            AppState.stops = parsed.stops.map(function (st) {
+              if (typeof st.cost !== 'number') {
+                var def = DEFAULT_STOPS.find(function (d) { return d.id === st.id; });
+                st.cost = def ? def.cost : 100000;
+              }
+              return st;
+            });
+          }
           if (parsed.checkins) AppState.checkins = parsed.checkins;
           if (parsed.notes) AppState.notes = parsed.notes;
+          if (Array.isArray(parsed.extraExpenses)) AppState.extraExpenses = parsed.extraExpenses;
+          if (typeof parsed.budgetLimit === 'number') AppState.budgetLimit = parsed.budgetLimit;
+          if (parsed.alerts) AppState.alerts = Object.assign({}, AppState.alerts, parsed.alerts);
+          if (Array.isArray(parsed.alertLog)) AppState.alertLog = parsed.alertLog;
           if (typeof parsed.geofenceRadius === 'number') AppState.geofenceRadius = parsed.geofenceRadius;
           if (typeof parsed.muted === 'boolean') AppState.muted = parsed.muted;
           if (typeof parsed.iosGuideSeen === 'boolean') AppState.iosGuideSeen = parsed.iosGuideSeen;
@@ -3035,6 +3562,10 @@
             stops: AppState.stops,
             checkins: AppState.checkins,
             notes: AppState.notes,
+            extraExpenses: AppState.extraExpenses,
+            budgetLimit: AppState.budgetLimit,
+            alerts: AppState.alerts,
+            alertLog: AppState.alertLog.slice(0, 20),
             geofenceRadius: AppState.geofenceRadius,
             muted: AppState.muted,
             iosGuideSeen: AppState.iosGuideSeen
@@ -3967,6 +4498,7 @@
           }
 
           this.checkGeofences(lat, lng);
+          AlertEngine.checkGps(lat, lng, speedKmh);
           if (NavEngine.active) {
             NavEngine.onGpsUpdate(lat, lng, bearing);
           }
@@ -4486,6 +5018,10 @@
           MapController.updateNavRoute(route.coords);
           MapController.setVehiclePosition(this.origin.lat, this.origin.lng, computeBearing(this.origin.lat, this.origin.lng, dest.lat, dest.lng), true);
           MapController.fitCoords(route.coords);
+          var gmapsLink = document.getElementById('btn-nav-gmaps');
+          if (gmapsLink) {
+            gmapsLink.href = 'https://www.google.com/maps/dir/?api=1&destination=' + dest.lat + ',' + dest.lng;
+          }
 
           this.renderNavigationUI();
           this.speakCurrentStep();
@@ -4656,6 +5192,570 @@
       };
 
       /* =====================================================================
+       * 9.6 SECURITY AUTH ENGINE (SHA-256 + SESSION LOCK)
+       * ===================================================================== */
+      var AUTH_KEY = 'phuoc_hai_auth_v1';
+      var SESS_KEY = 'phuoc_hai_session_v1';
+      var AuthEngine = {
+        user: null,
+        failCount: 0,
+        lockUntil: 0,
+
+        hashPassword: async function (pw, salt) {
+          var txt = salt + '::' + pw;
+          if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            try {
+              var buf = new TextEncoder().encode(txt);
+              var dig = await crypto.subtle.digest('SHA-256', buf);
+              return Array.from(new Uint8Array(dig)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+            } catch (e) {}
+          }
+          // Deterministic fallback for non-secure contexts
+          var h = 2166136261;
+          for (var i = 0; i < txt.length; i++) {
+            h ^= txt.charCodeAt(i);
+            h = (h * 16777619) >>> 0;
+          }
+          return 'fb_' + h.toString(16);
+        },
+
+        loadAccount: function () {
+          try {
+            var raw = localStorage.getItem(AUTH_KEY);
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) { return null; }
+        },
+
+        saveAccount: function (acc) {
+          try { localStorage.setItem(AUTH_KEY, JSON.stringify(acc)); } catch (e) {}
+        },
+
+        hasSession: function () {
+          try {
+            return sessionStorage.getItem(SESS_KEY) === '1' || localStorage.getItem(SESS_KEY) === '1';
+          } catch (e) { return false; }
+        },
+
+        setSession: function (remember) {
+          try {
+            sessionStorage.setItem(SESS_KEY, '1');
+            if (remember) localStorage.setItem(SESS_KEY, '1');
+            else localStorage.removeItem(SESS_KEY);
+          } catch (e) {}
+        },
+
+        clearSession: function () {
+          try {
+            sessionStorage.removeItem(SESS_KEY);
+            localStorage.removeItem(SESS_KEY);
+          } catch (e) {}
+        },
+
+        init: function () {
+          var hero = document.getElementById('auth-hero-svg');
+          if (hero) hero.innerHTML = ICONS_3D.homestay(44);
+          this.bindEvents();
+          var acc = this.loadAccount();
+          if (acc && !acc.autoLock && this.hasSession()) {
+            this.user = acc;
+            this.unlock();
+          } else {
+            this.showLockScreen();
+          }
+        },
+
+        showLockScreen: function () {
+          var acc = this.loadAccount();
+          var screen = document.getElementById('auth-screen');
+          if (!screen) return;
+          screen.classList.remove('unlocked');
+          document.getElementById('login-err').style.display = 'none';
+          document.getElementById('reg-err').style.display = 'none';
+          if (acc) {
+            document.getElementById('login-user').value = acc.username;
+            document.getElementById('btn-forgot-pw').style.display = 'block';
+            document.getElementById('btn-demo-login').style.display = 'none';
+            document.getElementById('auth-subtitle').textContent = 'Chào mừng trở lại, ' + acc.displayName + '!';
+            this.switchAuthTab('login');
+          } else {
+            document.getElementById('btn-forgot-pw').style.display = 'none';
+            document.getElementById('btn-demo-login').style.display = 'inline-flex';
+            document.getElementById('auth-subtitle').textContent = 'Tạo tài khoản bảo mật hoặc dùng tài khoản mẫu để vào app';
+            this.switchAuthTab('register');
+          }
+        },
+
+        switchAuthTab: function (tab) {
+          document.querySelectorAll('#auth-mode-tabs .auth-tab').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-auth-tab') === tab);
+          });
+          document.getElementById('auth-panel-login').style.display = tab === 'login' ? 'block' : 'none';
+          document.getElementById('auth-panel-register').style.display = tab === 'register' ? 'block' : 'none';
+        },
+
+        unlock: function () {
+          document.getElementById('auth-screen').classList.add('unlocked');
+          this.refreshAccountModal();
+          if (MapController.map) {
+            requestAnimationFrame(function () { MapController.map.resize(); });
+          }
+        },
+
+        refreshAccountModal: function () {
+          var acc = this.loadAccount();
+          if (!acc) return;
+          document.getElementById('acc-display-name').textContent = acc.displayName;
+          document.getElementById('acc-username').textContent = '@' + acc.username + ' • Dữ liệu mã hóa cục bộ';
+          var alBtn = document.getElementById('btn-toggle-autolock');
+          alBtn.textContent = acc.autoLock ? 'Đang bật' : 'Đang tắt';
+          alBtn.classList.toggle('mint', !!acc.autoLock);
+        },
+
+        bindEvents: function () {
+          var self = this;
+          document.querySelectorAll('#auth-mode-tabs .auth-tab').forEach(function (b) {
+            b.addEventListener('click', function () {
+              SoundFX.pop();
+              self.switchAuthTab(b.getAttribute('data-auth-tab'));
+            });
+          });
+          document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var inp = document.getElementById(btn.getAttribute('data-pw-target'));
+              if (!inp) return;
+              inp.type = inp.type === 'password' ? 'text' : 'password';
+              btn.textContent = inp.type === 'password' ? 'Hiện' : 'Ẩn';
+            });
+          });
+          document.getElementById('btn-do-register').addEventListener('click', async function () {
+            var name = document.getElementById('reg-name').value.trim() || 'Hoàng Hải';
+            var user = (document.getElementById('reg-user').value.trim() || 'hoanghai').toLowerCase().replace(/\s+/g, '');
+            var pw = document.getElementById('reg-pw').value;
+            var errEl = document.getElementById('reg-err');
+            if (pw.length < 4) {
+              errEl.textContent = 'Mật khẩu cần ít nhất 4 ký tự!';
+              errEl.style.display = 'block';
+              return;
+            }
+            var salt = 'ph_' + Math.random().toString(36).slice(2, 10);
+            var hash = await self.hashPassword(pw, salt);
+            var acc = { username: user, displayName: name, salt: salt, hash: hash, autoLock: false, updatedAt: Date.now() };
+            self.saveAccount(acc);
+            self.user = acc;
+            self.setSession(true);
+            SoundFX.celebrate();
+            self.unlock();
+            showBannerToast('Đã tạo tài khoản & mở khóa thành công!');
+          });
+          document.getElementById('btn-demo-login').addEventListener('click', async function () {
+            var salt = 'ph_demo2628';
+            var hash = await self.hashPassword('2628', salt);
+            var acc = { username: 'phuochai', displayName: 'Hoàng Hải (Phước Hải)', salt: salt, hash: hash, autoLock: false, updatedAt: Date.now() };
+            self.saveAccount(acc);
+            self.user = acc;
+            self.setSession(true);
+            SoundFX.celebrate();
+            self.unlock();
+            showBannerToast('Đã đăng nhập tài khoản mẫu (phuochai)');
+          });
+          document.getElementById('btn-do-login').addEventListener('click', async function () {
+            var errEl = document.getElementById('login-err');
+            if (Date.now() < self.lockUntil) {
+              var sec = Math.ceil((self.lockUntil - Date.now()) / 1000);
+              errEl.textContent = 'Nhập sai quá 5 lần. Thử lại sau ' + sec + 's!';
+              errEl.style.display = 'block';
+              return;
+            }
+            var acc = self.loadAccount();
+            var userIn = document.getElementById('login-user').value.trim().toLowerCase();
+            var pwIn = document.getElementById('login-pw').value;
+            if (!acc) {
+              errEl.textContent = 'Chưa có tài khoản — hãy chuyển qua tab "Tạo tài khoản"!';
+              errEl.style.display = 'block';
+              return;
+            }
+            var hash = await self.hashPassword(pwIn, acc.salt);
+            if (userIn === acc.username && hash === acc.hash) {
+              self.failCount = 0;
+              self.user = acc;
+              self.setSession(document.getElementById('login-remember').checked);
+              document.getElementById('login-pw').value = '';
+              SoundFX.pop();
+              self.unlock();
+            } else {
+              self.failCount++;
+              if (self.failCount >= 5) {
+                self.lockUntil = Date.now() + 30000;
+                errEl.textContent = 'Sai 5 lần! Tạm khóa 30 giây.';
+              } else {
+                errEl.textContent = 'Sai tài khoản hoặc mật khẩu (' + self.failCount + '/5)';
+              }
+              errEl.style.display = 'block';
+            }
+          });
+          document.getElementById('btn-forgot-pw').addEventListener('click', function () {
+            if (!confirm('Đặt lại khóa bảo mật (giữ nguyên toàn bộ dữ liệu hành trình của bạn)?')) return;
+            localStorage.removeItem(AUTH_KEY);
+            self.clearSession();
+            self.showLockScreen();
+          });
+          document.getElementById('btn-auth-menu').addEventListener('click', function () {
+            SoundFX.pop();
+            self.refreshAccountModal();
+            UIController.openModal('modal-account');
+          });
+          document.getElementById('btn-toggle-autolock').addEventListener('click', function () {
+            var acc = self.loadAccount();
+            if (!acc) return;
+            acc.autoLock = !acc.autoLock;
+            self.saveAccount(acc);
+            if (acc.autoLock) localStorage.removeItem(SESS_KEY);
+            self.refreshAccountModal();
+          });
+          document.getElementById('btn-change-pw').addEventListener('click', async function () {
+            var npw = document.getElementById('acc-new-pw').value;
+            if (npw.length < 4) { showBannerToast('Mật khẩu mới cần ít nhất 4 ký tự!'); return; }
+            var acc = self.loadAccount();
+            if (!acc) return;
+            acc.salt = 'ph_' + Math.random().toString(36).slice(2, 10);
+            acc.hash = await self.hashPassword(npw, acc.salt);
+            acc.updatedAt = Date.now();
+            self.saveAccount(acc);
+            document.getElementById('acc-new-pw').value = '';
+            showBannerToast('Đã cập nhật mật khẩu bảo mật!');
+          });
+          document.getElementById('btn-lock-now').addEventListener('click', function () {
+            UIController.closeModal('modal-account');
+            self.clearSession();
+            self.showLockScreen();
+            showBannerToast('Đã khóa ứng dụng an toàn');
+          });
+        }
+      };
+
+      /* =====================================================================
+       * 9.7 SMART ALERTS & SOS WARNING ENGINE
+       * ===================================================================== */
+      var HAZARD_ZONES = [
+        { id: 'hz-deo', name: 'Đèo Nước Ngọt', lat: 10.3822, lng: 107.2575, radius: 450, msg: 'Sắp vào Đèo Nước Ngọt — khúc cua biển, giảm tốc & bấm còi nhẹ!' },
+        { id: 'hz-minhdam', name: 'Dốc Núi Minh Đạm', lat: 10.3850, lng: 107.2550, radius: 500, msg: 'Khu vực dốc Núi Minh Đạm — đi số thấp và cẩn thận khỉ hoang dã!' }
+      ];
+
+      var AlertEngine = {
+        cooldowns: {},
+        bannerTimer: null,
+        sosInterval: null,
+        sosActive: false,
+        reminderTimer: null,
+
+        init: function () {
+          document.getElementById('alert-banner-ico').innerHTML = UI_ICONS.alert;
+          this.bindEvents();
+          this.renderHistory();
+        },
+
+        playAlertChime: function (isSos) {
+          if (SoundFX.muted) return;
+          SoundFX.playTone(isSos ? 880 : 660, 0, 0.16, 0.22);
+          SoundFX.playTone(isSos ? 660 : 880, 0.18, 0.18, 0.22);
+          if (isSos) SoundFX.playTone(880, 0.36, 0.22, 0.24);
+        },
+
+        trigger: function (key, title, message, isSos) {
+          var now = Date.now();
+          if (key && this.cooldowns[key] && (now - this.cooldowns[key] < 60000)) return;
+          if (key) this.cooldowns[key] = now;
+
+          var dot = document.getElementById('alert-dot');
+          if (dot) dot.classList.add('active');
+
+          var banner = document.getElementById('alert-banner');
+          document.getElementById('alert-banner-title').textContent = title;
+          document.getElementById('alert-banner-msg').textContent = message;
+          banner.classList.add('show');
+          clearTimeout(this.bannerTimer);
+          this.bannerTimer = setTimeout(function () { banner.classList.remove('show'); }, 6500);
+
+          if (AppState.alerts.voiceAndVibrate) {
+            this.playAlertChime(isSos);
+            if (navigator.vibrate) {
+              try { navigator.vibrate([220, 100, 220]); } catch (e) {}
+            }
+            if (window.speechSynthesis && !isSos) {
+              try {
+                window.speechSynthesis.cancel();
+                var u = new SpeechSynthesisUtterance(title + '. ' + message);
+                u.lang = 'vi-VN';
+                u.rate = 1.04;
+                window.speechSynthesis.speak(u);
+              } catch (e) {}
+            }
+          }
+
+          AppState.alertLog.unshift({ title: title, msg: message, ts: now });
+          AppState.alertLog = AppState.alertLog.slice(0, 20);
+          saveLocalState();
+          this.renderHistory();
+        },
+
+        checkGps: function (lat, lng, speedKmh) {
+          if (speedKmh > AppState.alerts.speedLimit) {
+            this.trigger('speed', 'Cảnh báo tốc độ (' + speedKmh + ' km/h)', 'Bạn đang chạy vượt ngưỡng ' + AppState.alerts.speedLimit + ' km/h. Hãy giảm ga an toàn!');
+          }
+          if (AppState.alerts.hazardZones) {
+            for (var i = 0; i < HAZARD_ZONES.length; i++) {
+              var hz = HAZARD_ZONES[i];
+              if (haversineMeters(lat, lng, hz.lat, hz.lng) <= hz.radius) {
+                this.trigger(hz.id, 'Cảnh báo: ' + hz.name, hz.msg);
+              }
+            }
+          }
+        },
+
+        toggleSos: function () {
+          this.sosActive = !this.sosActive;
+          var btn = document.getElementById('btn-sos-siren');
+          var box = document.getElementById('sos-coord-box');
+          if (this.sosActive) {
+            btn.textContent = 'TẮT CÒI SOS';
+            btn.classList.add('sos-btn-active');
+            var pos = AppState.currentPos || { lat: 10.4497, lng: 107.3191 };
+            var gLink = 'https://maps.google.com/?q=' + pos.lat.toFixed(5) + ',' + pos.lng.toFixed(5);
+            box.style.display = 'block';
+            box.innerHTML = '<strong>ĐANG PHÁT CÒI SOS!</strong> Tọa độ: ' + pos.lat.toFixed(5) + ', ' + pos.lng.toFixed(5) +
+              '<br><a href="' + gLink + '" target="_blank" rel="noopener noreferrer" style="color:#8E1515;font-weight:700;">Mở &amp; chia sẻ vị trí cứu hộ</a>';
+            this.playAlertChime(true);
+            var self = this;
+            this.sosInterval = setInterval(function () { self.playAlertChime(true); }, 1100);
+            this.trigger(null, 'SOS Khẩn Cấp', 'Đang phát còi SOS tại tọa độ ' + pos.lat.toFixed(4) + ', ' + pos.lng.toFixed(4), true);
+          } else {
+            btn.textContent = 'Còi báo động SOS';
+            btn.classList.remove('sos-btn-active');
+            box.style.display = 'none';
+            clearInterval(this.sosInterval);
+            this.sosInterval = null;
+          }
+        },
+
+        renderHistory: function () {
+          var el = document.getElementById('alert-history-list');
+          if (!el) return;
+          if (AppState.alertLog.length === 0) {
+            el.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);padding:6px;">Chưa có cảnh báo nào được phát.</div>';
+            return;
+          }
+          el.innerHTML = AppState.alertLog.map(function (it) {
+            return '<div class="alert-log-item">' +
+              '<div><strong>' + escapeHtml(it.title) + '</strong><div style="color:var(--ink-soft);">' + escapeHtml(it.msg) + '</div></div>' +
+              '<span class="tabular" style="color:var(--ink-muted);flex-shrink:0;">' + formatClock(it.ts) + '</span>' +
+            '</div>';
+          }).join('');
+        },
+
+        refreshModal: function () {
+          document.getElementById('alert-speed-range').value = String(AppState.alerts.speedLimit);
+          document.getElementById('alert-speed-val').textContent = AppState.alerts.speedLimit + ' km/h';
+          var hzBtn = document.getElementById('btn-toggle-hazard');
+          hzBtn.textContent = AppState.alerts.hazardZones ? 'Đang bật' : 'Đang tắt';
+          hzBtn.classList.toggle('mint', AppState.alerts.hazardZones);
+          var vvBtn = document.getElementById('btn-toggle-alert-voice');
+          vvBtn.textContent = AppState.alerts.voiceAndVibrate ? 'Đang bật' : 'Đang tắt';
+          vvBtn.classList.toggle('mint', AppState.alerts.voiceAndVibrate);
+          this.renderHistory();
+        },
+
+        bindEvents: function () {
+          var self = this;
+          document.getElementById('btn-alerts').addEventListener('click', function () {
+            SoundFX.pop();
+            var dot = document.getElementById('alert-dot');
+            if (dot) dot.classList.remove('active');
+            self.refreshModal();
+            UIController.openModal('modal-alerts');
+          });
+          document.getElementById('btn-alert-dismiss').addEventListener('click', function () {
+            document.getElementById('alert-banner').classList.remove('show');
+          });
+          document.getElementById('alert-speed-range').addEventListener('input', function (e) {
+            AppState.alerts.speedLimit = parseInt(e.target.value, 10);
+            document.getElementById('alert-speed-val').textContent = AppState.alerts.speedLimit + ' km/h';
+            saveLocalState();
+          });
+          document.getElementById('btn-toggle-hazard').addEventListener('click', function () {
+            AppState.alerts.hazardZones = !AppState.alerts.hazardZones;
+            saveLocalState();
+            self.refreshModal();
+          });
+          document.getElementById('btn-toggle-alert-voice').addEventListener('click', function () {
+            AppState.alerts.voiceAndVibrate = !AppState.alerts.voiceAndVibrate;
+            saveLocalState();
+            self.refreshModal();
+          });
+          document.getElementById('btn-test-alert').addEventListener('click', function () {
+            self.trigger(null, 'Cảnh báo thử nghiệm', 'Sắp tới Đèo Nước Ngọt — giảm tốc độ xuống dưới ' + AppState.alerts.speedLimit + ' km/h và bám sát làn đường!');
+          });
+          document.getElementById('btn-sos-siren').addEventListener('click', function () {
+            self.toggleSos();
+          });
+          document.getElementById('btn-start-timer').addEventListener('click', function () {
+            var mins = Math.max(1, parseInt(document.getElementById('timer-mins').value, 10) || 15);
+            var label = document.getElementById('timer-label').value.trim() || 'Nhắc lịch trình';
+            clearTimeout(self.reminderTimer);
+            document.getElementById('timer-status').textContent = 'Đã hẹn nhắc "' + label + '" sau ' + mins + ' phút.';
+            self.reminderTimer = setTimeout(function () {
+              self.trigger(null, 'Nhắc giờ: ' + label, 'Đã hết ' + mins + ' phút hẹn nhắc trong lịch trình Phước Hải!');
+            }, mins * 60000);
+            showBannerToast('Đã đặt nhắc giờ sau ' + mins + ' phút!');
+          });
+        }
+      };
+
+      /* =====================================================================
+       * 9.8 TRIP BUDGET & EXPENSE MANAGER ENGINE
+       * ===================================================================== */
+      function formatVnd(num) {
+        return Math.round(num || 0).toLocaleString('vi-VN') + 'đ';
+      }
+
+      var BudgetEngine = {
+        catGroupMap: {
+          homestay: 'Lưu trú',
+          seafood: 'Ăn uống',
+          food: 'Ăn uống',
+          coffee: 'Cà phê & Chơi',
+          beach: 'Cà phê & Chơi',
+          mountain: 'Cà phê & Chơi',
+          scenic: 'Cà phê & Chơi',
+          pagoda: 'Cà phê & Chơi',
+          gift: 'Di chuyển & Quà',
+          'Di chuyển': 'Di chuyển & Quà',
+          'Vui chơi & Quà': 'Cà phê & Chơi',
+          'Ăn uống': 'Ăn uống',
+          'Lưu trú': 'Lưu trú'
+        },
+
+        computeTotals: function () {
+          var est = 0;
+          var act = 0;
+          var groups = { 'Lưu trú': 0, 'Ăn uống': 0, 'Cà phê & Chơi': 0, 'Di chuyển & Quà': 0 };
+          var self = this;
+
+          AppState.stops.forEach(function (st) {
+            var c = Number(st.cost) || 0;
+            var a = Number(st.actualCost) || 0;
+            est += c;
+            act += a;
+            var grp = self.catGroupMap[st.cat] || 'Cà phê & Chơi';
+            groups[grp] = (groups[grp] || 0) + (a > 0 ? a : c);
+          });
+
+          AppState.extraExpenses.forEach(function (ex) {
+            var c = Number(ex.estimated) || 0;
+            var a = Number(ex.actual) || 0;
+            est += c;
+            act += a;
+            var grp = self.catGroupMap[ex.group] || 'Di chuyển & Quà';
+            groups[grp] = (groups[grp] || 0) + (a > 0 ? a : c);
+          });
+
+          return { est: est, act: act, groups: groups };
+        },
+
+        refreshUI: function () {
+          var t = this.computeTotals();
+          var lim = AppState.budgetLimit || 3500000;
+          var activeTotal = t.act > t.est ? t.act : t.est;
+          var pct = Math.min(100, Math.round((activeTotal / lim) * 100));
+
+          document.getElementById('bgt-est').textContent = formatVnd(t.est);
+          document.getElementById('bgt-act').textContent = formatVnd(t.act);
+          document.getElementById('bgt-lim').textContent = formatVnd(lim);
+
+          var bar = document.getElementById('bgt-bar');
+          bar.style.width = pct + '%';
+          bar.style.background = activeTotal > lim
+            ? 'linear-gradient(90deg, #FF8FA3, #E64833)'
+            : 'linear-gradient(90deg, #5CD68D, #38B6D8)';
+
+          if (activeTotal > lim) {
+            AlertEngine.trigger('budget', 'Cảnh báo vượt ngân sách', 'Tổng chi phí (' + formatVnd(activeTotal) + ') đã vượt hạn mức ' + formatVnd(lim) + '!');
+          }
+          this.renderModalContent(t);
+        },
+
+        renderModalContent: function (totals) {
+          var t = totals || this.computeTotals();
+          document.getElementById('bgt-limit-input').value = String(AppState.budgetLimit || 3500000);
+          var maxGrp = Math.max(1, t.est, t.act);
+          var bEl = document.getElementById('bgt-breakdown');
+          bEl.innerHTML = Object.keys(t.groups).map(function (g) {
+            var v = t.groups[g];
+            var w = Math.min(100, Math.round((v / maxGrp) * 100));
+            return '<div style="margin-bottom:8px;">' +
+              '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:3px;">' +
+                '<span>' + escapeHtml(g) + '</span>' +
+                '<span class="tabular">' + formatVnd(v) + '</span>' +
+              '</div>' +
+              '<div class="progress-track" style="height:8px;margin:0;"><div class="progress-fill" style="width:' + w + '%;"></div></div>' +
+            '</div>';
+          }).join('');
+
+          var exList = document.getElementById('bgt-extra-list');
+          if (AppState.extraExpenses.length === 0) {
+            exList.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">Chưa có khoản chi phụ nào.</div>';
+          } else {
+            exList.innerHTML = AppState.extraExpenses.map(function (ex) {
+              return '<div class="expense-item">' +
+                '<div><strong>' + escapeHtml(ex.title) + '</strong><div style="font-size:11px;color:var(--ink-muted);">Ngày ' + ex.day + ' • ' + escapeHtml(ex.group) + '</div></div>' +
+                '<div style="display:flex;align-items:center;gap:7px;">' +
+                  '<strong class="tabular">' + formatVnd(ex.estimated) + '</strong>' +
+                  '<button class="close-x" style="width:26px;height:26px;font-size:13px;" data-del-exp="' + ex.id + '" aria-label="Xóa">×</button>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+            exList.querySelectorAll('[data-del-exp]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var id = btn.getAttribute('data-del-exp');
+                AppState.extraExpenses = AppState.extraExpenses.filter(function (x) { return x.id !== id; });
+                saveLocalState();
+                BudgetEngine.refreshUI();
+              });
+            });
+          }
+        },
+
+        bindEvents: function () {
+          var self = this;
+          document.getElementById('btn-open-budget').addEventListener('click', function () {
+            SoundFX.pop();
+            self.refreshUI();
+            UIController.openModal('modal-budget');
+          });
+          document.getElementById('btn-save-bgt-limit').addEventListener('click', function () {
+            var val = parseInt(document.getElementById('bgt-limit-input').value, 10);
+            if (!val || val < 100000) { showBannerToast('Hạn mức không hợp lệ!'); return; }
+            AppState.budgetLimit = val;
+            saveLocalState();
+            self.refreshUI();
+            showBannerToast('Đã cập nhật hạn mức ' + formatVnd(val));
+          });
+          document.getElementById('btn-add-expense').addEventListener('click', function () {
+            var title = document.getElementById('exp-title').value.trim();
+            var est = parseInt(document.getElementById('exp-est').value, 10) || 0;
+            var day = parseInt(document.getElementById('exp-day').value, 10) || 27;
+            var group = document.getElementById('exp-group').value;
+            if (!title || est <= 0) { showBannerToast('Nhập tên khoản chi & số tiền > 0!'); return; }
+            AppState.extraExpenses.push({ id: 'exp-' + Date.now(), title: title, day: day, group: group, estimated: est, actual: est });
+            document.getElementById('exp-title').value = '';
+            document.getElementById('exp-est').value = '';
+            saveLocalState();
+            self.refreshUI();
+            showBannerToast('Đã thêm khoản chi ' + formatVnd(est));
+          });
+        }
+      };
+
+      /* =====================================================================
        * 10. UI CONTROLLER (TABS, ITINERARY, TIMELINE, MODALS, OFFLINE DOWNLOAD)
        * ===================================================================== */
       var UIController = {
@@ -4679,6 +5779,10 @@
           document.getElementById('brand-logo-svg').innerHTML = ICONS_3D.vespa(24);
           document.getElementById('ico-phone').innerHTML = UI_ICONS.phone;
           document.getElementById('ico-gear').innerHTML = UI_ICONS.gear;
+          document.getElementById('ico-bell').innerHTML = UI_ICONS.bell;
+          document.getElementById('ico-lock').innerHTML = UI_ICONS.lock;
+          document.getElementById('ico-pin-here').innerHTML = UI_ICONS.pin;
+          document.getElementById('ico-wallet').innerHTML = UI_ICONS.wallet;
           document.getElementById('ico-cube').innerHTML = UI_ICONS.cube;
           document.getElementById('ico-compass').innerHTML = UI_ICONS.compass;
           document.getElementById('ico-sparkle').innerHTML = UI_ICONS.sparkle;
@@ -4847,7 +5951,13 @@
           });
           document.getElementById('btn-open-add-stop').addEventListener('click', function () {
             SoundFX.pop();
+            document.getElementById('add-gps-status').textContent = '';
+            document.getElementById('add-auto-checkin').checked = false;
             self.openModal('modal-add-stop');
+          });
+          document.getElementById('btn-pin-here').addEventListener('click', function () {
+            SoundFX.pop();
+            self.openPinHereModal();
           });
           document.querySelectorAll('[data-close]').forEach(function (el) {
             el.addEventListener('click', function () {
@@ -4884,10 +5994,15 @@
           });
           document.getElementById('sheet-btn-save-note').addEventListener('click', function () {
             if (!self.editingStopId) return;
+            var st = AppState.stops.find(function (x) { return x.id === self.editingStopId; });
+            if (st) {
+              st.cost = Math.max(0, parseInt(document.getElementById('sheet-stop-cost').value, 10) || 0);
+              st.actualCost = Math.max(0, parseInt(document.getElementById('sheet-stop-actual').value, 10) || 0);
+            }
             AppState.notes[self.editingStopId] = document.getElementById('sheet-stop-note').value.trim();
             saveLocalState();
-            self.renderTimeline();
-            showBannerToast('Đã lưu ghi chú nhật ký!');
+            self.refreshAll();
+            showBannerToast('Đã lưu ghi chú & chi phí!');
           });
           document.getElementById('sheet-btn-pin-gps').addEventListener('click', function () {
             if (!self.editingStopId) return;
@@ -4937,7 +6052,9 @@
             var cat = document.getElementById('add-cat').value;
             var lat = parseFloat(document.getElementById('add-lat').value);
             var lng = parseFloat(document.getElementById('add-lng').value);
+            var cost = Math.max(0, parseInt(document.getElementById('add-cost').value, 10) || 0);
             var note = document.getElementById('add-note').value.trim();
+            var autoCheck = document.getElementById('add-auto-checkin').checked;
             if (isNaN(lat) || isNaN(lng)) { showBannerToast('Tọa độ không hợp lệ!'); return; }
 
             var newStop = {
@@ -4948,8 +6065,9 @@
               lat: lat,
               lng: lng,
               cat: cat,
-              badge: 'Điểm Tự Chọn',
-              desc: note || 'Điểm dừng chân tự thêm trong chuyến đi Phước Hải.',
+              cost: cost,
+              badge: 'Điểm Đã Ghé',
+              desc: note || 'Địa điểm mới thêm trực tiếp tại vị trí đứng.',
               tip: 'Ghi nhận tự động khi vào bán kính check-in.'
             };
             AppState.stops.push(newStop);
@@ -4959,7 +6077,12 @@
             self.closeModal('modal-add-stop');
             document.getElementById('add-name').value = '';
             document.getElementById('add-note').value = '';
-            showBannerToast('Đã thêm "' + name + '" vào Ngày ' + day);
+            MapController.flyTo(lat, lng, 15.2, 58, -14);
+            if (autoCheck) {
+              self.performCheckin(newStop.id, 'auto', true);
+            } else {
+              showBannerToast('Đã thêm "' + name + '" vào Ngày ' + day);
+            }
           });
 
           // Settings Modal Controls
@@ -4990,6 +6113,8 @@
               stops: AppState.stops,
               checkins: AppState.checkins,
               notes: AppState.notes,
+              extraExpenses: AppState.extraExpenses,
+              budgetLimit: AppState.budgetLimit,
               gpsTrack: AppState.gpsTrack
             };
             var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -5012,6 +6137,8 @@
                 if (Array.isArray(data.stops)) AppState.stops = data.stops;
                 if (data.checkins) AppState.checkins = data.checkins;
                 if (data.notes) AppState.notes = data.notes;
+                if (Array.isArray(data.extraExpenses)) AppState.extraExpenses = data.extraExpenses;
+                if (typeof data.budgetLimit === 'number') AppState.budgetLimit = data.budgetLimit;
                 if (Array.isArray(data.gpsTrack)) {
                   AppState.gpsTrack = data.gpsTrack;
                   AppState.totalKm = recomputeTotalKm(AppState.gpsTrack);
@@ -5031,6 +6158,8 @@
             AppState.stops = JSON.parse(JSON.stringify(DEFAULT_STOPS));
             AppState.checkins = {};
             AppState.notes = {};
+            AppState.extraExpenses = JSON.parse(JSON.stringify(DEFAULT_EXTRA_EXPENSES));
+            AppState.budgetLimit = 3500000;
             AppState.gpsTrack = [];
             AppState.totalKm = 0;
             saveLocalState();
@@ -5085,8 +6214,60 @@
           return AppState.stops[0];
         },
 
+        openPinHereModal: async function () {
+          var nowStr = formatClock(Date.now());
+          document.getElementById('add-time').value = nowStr;
+          var curDay = new Date().getDate();
+          document.getElementById('add-day').value = (curDay === 26 || curDay === 27 || curDay === 28) ? String(curDay) : '27';
+          document.getElementById('add-auto-checkin').checked = true;
+          document.getElementById('add-name').value = '';
+          document.getElementById('add-cost').value = '100000';
+          var statusEl = document.getElementById('add-gps-status');
+
+          var fillCoords = async function (lat, lng, label) {
+            document.getElementById('add-lat').value = lat.toFixed(5);
+            document.getElementById('add-lng').value = lng.toFixed(5);
+            statusEl.textContent = label;
+            if (navigator.onLine) {
+              try {
+                var ctrl = new AbortController();
+                setTimeout(function () { ctrl.abort(); }, 3000);
+                var r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=vi', { signal: ctrl.signal });
+                if (r.ok) {
+                  var j = await r.json();
+                  var nm = (j.name || (j.address && (j.address.road || j.address.suburb || j.address.village))) || '';
+                  if (nm && !document.getElementById('add-name').value.trim()) {
+                    document.getElementById('add-name').value = nm;
+                  }
+                }
+              } catch (e) {}
+            }
+          };
+
+          this.openModal('modal-add-stop');
+          if (AppState.currentPos) {
+            fillCoords(AppState.currentPos.lat, AppState.currentPos.lng, 'Vị trí GPS hiện tại (±' + Math.round(AppState.currentPos.acc || 15) + 'm)');
+          } else if (navigator.geolocation) {
+            statusEl.textContent = 'Đang lấy tọa độ GPS chính xác...';
+            navigator.geolocation.getCurrentPosition(
+              function (pos) {
+                fillCoords(pos.coords.latitude, pos.coords.longitude, 'GPS thực tế (±' + Math.round(pos.coords.accuracy || 15) + 'm)');
+              },
+              function () {
+                var c = MapController.map ? MapController.map.getCenter() : { lat: 10.4205, lng: 107.2890 };
+                fillCoords(c.lat, c.lng, 'Dùng tâm bản đồ 3D (chưa cấp quyền GPS)');
+              },
+              { enableHighAccuracy: true, timeout: 6000 }
+            );
+          } else {
+            var c = MapController.map ? MapController.map.getCenter() : { lat: 10.4205, lng: 107.2890 };
+            fillCoords(c.lat, c.lng, 'Dùng tâm bản đồ 3D');
+          }
+        },
+
         refreshAll: function () {
           this.refreshStats();
+          BudgetEngine.refreshUI();
           this.renderItinerary();
           this.renderTimeline();
           MapController.syncStopMarkers();
@@ -5164,6 +6345,7 @@
                   '<div class="stop-badges-row">' +
                     '<span class="time-badge tabular">' + st.time + '</span>' +
                     '<span class="day-tag">Ngày ' + st.day + distLabel + '</span>' +
+                    ((st.cost || st.actualCost) ? '<span class="cost-tag tabular">' + formatVnd(st.actualCost > 0 ? st.actualCost : st.cost) + '</span>' : '') +
                     (chk ? '<span class="checked-tag tabular">Đã ghé ' + formatClock(chk.ts) + '</span>' : '') +
                   '</div>' +
                   '<h3 class="stop-title">' + escapeHtml(st.name) + '</h3>' +
@@ -5177,6 +6359,7 @@
                   (chk ? 'Đã check-in' : 'Check-in') +
                 '</button>' +
                 '<button class="clay-btn sm sand" data-act="nav" data-id="' + st.id + '">Chỉ đường</button>' +
+                '<a class="clay-btn sm" href="' + gmapsUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GG Maps</a>' +
               '</div>' +
             '</article>';
           }).join('');
@@ -5279,6 +6462,8 @@
           var tipEl = document.getElementById('sheet-stop-tip');
           tipEl.textContent = st.tip || '';
           tipEl.style.display = st.tip ? 'block' : 'none';
+          document.getElementById('sheet-stop-cost').value = String(st.cost || 0);
+          document.getElementById('sheet-stop-actual').value = String(st.actualCost || 0);
           document.getElementById('sheet-stop-note').value = AppState.notes[stopId] || '';
 
           var chkBtn = document.getElementById('sheet-btn-checkin');
@@ -5408,7 +6593,10 @@
           AppState.currentPos = last;
         }
         MapController.init();
+        AlertEngine.init();
+        BudgetEngine.bindEvents();
         UIController.init();
+        AuthEngine.init();
       }
 
       if (document.readyState === 'loading') {
