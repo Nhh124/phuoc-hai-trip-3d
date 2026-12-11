@@ -1,0 +1,4639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Phước Hải 3D" />
+  <meta name="theme-color" content="#7BDFF2" />
+  <meta name="description" content="Nhật ký hành trình du lịch Phước Hải 3N2Đ phong cách Cute 3D, theo dõi GPS offline, tự động check-in và phát lại video timeline." />
+  <title>Phước Hải 3D • Nhật Ký Hành Trình 26–28</title>
+
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="" />
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="app-manifest" rel="manifest" href="" />
+
+  <!-- Cute Rounded Fonts (Fredoka + Quicksand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- MapLibre GL JS v4.7.1 -->
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!-- Synchronous iOS PNG Icon + Web App Manifest Generator -->
+  <script>
+    (function bootstrapPWA() {
+      var svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8BE7F7"/><stop offset="65%" stop-color="#C8F5FC"/><stop offset="100%" stop-color="#FFE6A7"/></linearGradient><radialGradient id="sun" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFF5B8"/><stop offset="100%" stop-color="#FFB703"/></radialGradient></defs><rect width="180" height="180" rx="42" fill="url(#bg)"/><circle cx="132" cy="46" r="22" fill="url(#sun)"/><path d="M18 128 Q90 92 162 128 L162 162 Q90 172 18 162 Z" fill="#5CD68D"/><rect x="52" y="72" width="76" height="54" rx="18" fill="#FFF9EC"/><path d="M42 82 L90 42 L138 82 Z" fill="#FF6B8B"/><rect x="78" y="96" width="24" height="30" rx="10" fill="#FF9F1C"/></svg>';
+      var fav = document.getElementById('app-favicon');
+      if (fav) fav.href = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgIcon);
+
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        var ctx = canvas.getContext('2d');
+        if (ctx) {
+          // Pastel sky to lagoon background
+          var bgGrad = ctx.createLinearGradient(0, 0, 0, 180);
+          bgGrad.addColorStop(0, '#7BDFF2');
+          bgGrad.addColorStop(0.62, '#C8F5FC');
+          bgGrad.addColorStop(1, '#FFE6A7');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, 180, 180);
+
+          // Cute clay sun
+          var sunGrad = ctx.createRadialGradient(130, 40, 4, 134, 44, 24);
+          sunGrad.addColorStop(0, '#FFF8C9');
+          sunGrad.addColorStop(1, '#FFB703');
+          ctx.fillStyle = sunGrad;
+          ctx.beginPath();
+          ctx.arc(134, 44, 22, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Fluffy clay clouds
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.beginPath();
+          ctx.arc(42, 46, 14, 0, Math.PI * 2);
+          ctx.arc(58, 42, 18, 0, Math.PI * 2);
+          ctx.arc(74, 47, 13, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sea wave ribbon
+          ctx.fillStyle = '#38B6D8';
+          ctx.beginPath();
+          ctx.moveTo(0, 128);
+          ctx.quadraticCurveTo(45, 114, 90, 128);
+          ctx.quadraticCurveTo(135, 142, 180, 126);
+          ctx.lineTo(180, 180);
+          ctx.lineTo(0, 180);
+          ctx.closePath();
+          ctx.fill();
+
+          // Sand island dome
+          ctx.fillStyle = '#FFD166';
+          ctx.beginPath();
+          ctx.ellipse(90, 146, 76, 32, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mint grass cap
+          ctx.fillStyle = '#5CD68D';
+          ctx.beginPath();
+          ctx.ellipse(90, 134, 62, 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mini clay homestay house
+          ctx.fillStyle = '#FFF9EC';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(56, 82, 68, 46, 14) : ctx.fillRect(56, 82, 68, 46);
+          ctx.fill();
+
+          // Coral clay roof
+          ctx.fillStyle = '#FF6B8B';
+          ctx.beginPath();
+          ctx.moveTo(46, 90);
+          ctx.lineTo(90, 54);
+          ctx.lineTo(134, 90);
+          ctx.closePath();
+          ctx.fill();
+
+          // Door & highlight
+          ctx.fillStyle = '#FF9F1C';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(80, 100, 20, 28, 8) : ctx.fillRect(80, 100, 20, 28);
+          ctx.fill();
+
+          // Mini scooter dot accent
+          ctx.fillStyle = '#FF6B8B';
+          ctx.beginPath();
+          ctx.arc(134, 138, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFF9EC';
+          ctx.beginPath();
+          ctx.arc(134, 138, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          var pngUrl = canvas.toDataURL('image/png');
+          var appleIcon = document.getElementById('apple-icon');
+          if (appleIcon) appleIcon.href = pngUrl;
+
+          var manifestObj = {
+            name: 'Phước Hải 3D — Nhật Ký Du Lịch',
+            short_name: 'Phước Hải 3D',
+            description: 'Bản đồ 3D dễ thương, theo dõi GPS offline và phát lại hành trình Phước Hải 26–28.',
+            start_url: './',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#FFF9EC',
+            theme_color: '#7BDFF2',
+            icons: [
+              { src: pngUrl, sizes: '180x180', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          var manifestLink = document.getElementById('app-manifest');
+          if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+        }
+      } catch (e) {
+        // Fallback silently on restricted canvas
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FFF9EC;
+      --bg-milk: #FFFDF7;
+      --bg-sky: #C2F0FC;
+      --sea-lagoon: #7BDFF2;
+      --sea-deep: #2FA8CC;
+      --sand-warm: #FFE6A7;
+      --sand-gold: #FFD166;
+      --peach: #FF8FA3;
+      --coral: #FF6B8B;
+      --coral-dark: #E04B6E;
+      --mint: #5CD68D;
+      --mint-deep: #2DA862;
+      --mint-soft: #D7FBE6;
+      --lavender: #B89EF5;
+      --lavender-soft: #EFE8FF;
+      --butter: #FFF3C4;
+      --ink: #3E2F44;
+      --ink-soft: #5E4D66;
+      --ink-muted: #705F79;
+
+      --clay-card:
+        0 14px 28px -10px rgba(62, 47, 68, 0.16),
+        0 5px 12px -3px rgba(62, 47, 68, 0.08),
+        inset 0 -5px 9px rgba(190, 168, 200, 0.28),
+        inset 0 4px 7px rgba(255, 255, 255, 0.96);
+
+      --clay-pill:
+        0 8px 18px -6px rgba(62, 47, 68, 0.18),
+        inset 0 -3px 6px rgba(190, 168, 200, 0.25),
+        inset 0 3px 5px rgba(255, 255, 255, 0.95);
+
+      --clay-coral:
+        0 10px 22px -6px rgba(255, 107, 139, 0.52),
+        inset 0 -5px 8px rgba(190, 42, 82, 0.28),
+        inset 0 4px 6px rgba(255, 232, 238, 0.85);
+
+      --clay-mint:
+        0 10px 22px -6px rgba(92, 214, 141, 0.48),
+        inset 0 -5px 8px rgba(32, 144, 82, 0.26),
+        inset 0 4px 6px rgba(230, 255, 240, 0.85);
+
+      --clay-sky:
+        0 10px 22px -6px rgba(47, 168, 204, 0.44),
+        inset 0 -5px 8px rgba(22, 118, 152, 0.25),
+        inset 0 4px 6px rgba(232, 252, 255, 0.88);
+
+      --clay-sand:
+        0 10px 22px -6px rgba(235, 178, 52, 0.44),
+        inset 0 -5px 8px rgba(188, 128, 18, 0.24),
+        inset 0 4px 6px rgba(255, 249, 224, 0.9);
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --safe-top: max(10px, env(safe-area-inset-top));
+      --safe-bottom: max(10px, env(safe-area-inset-bottom));
+      --font-display: 'Fredoka', 'SF Pro Rounded', ui-rounded, system-ui, sans-serif;
+      --font-body: 'Quicksand', 'SF Pro Rounded', ui-rounded, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: #FFD1DC;
+      color: var(--ink);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(160deg, #D4F6FE 0%, #FFF9EC 48%, #FFECC7 100%);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+
+    button {
+      font-family: var(--font-display);
+      color: var(--ink);
+      border: none;
+      background: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Clay Button Tactile Squish */
+    .clay-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.1;
+      transition: transform 0.24s var(--spring), box-shadow 0.2s ease, opacity 0.2s ease;
+      background: var(--bg-milk);
+      box-shadow: var(--clay-pill);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .clay-btn:active {
+      transform: scale(0.93) translateY(3px);
+    }
+
+    .clay-btn.primary {
+      background: linear-gradient(180deg, #FF8FA3 0%, #FF6B8B 100%);
+      color: #FFFFFF;
+      box-shadow: var(--clay-coral);
+    }
+
+    .clay-btn.mint {
+      background: linear-gradient(180deg, #74E3A1 0%, #4DC97E 100%);
+      color: #164A2D;
+      box-shadow: var(--clay-mint);
+    }
+
+    .clay-btn.sky {
+      background: linear-gradient(180deg, #98EAF9 0%, #58CBE6 100%);
+      color: #13485C;
+      box-shadow: var(--clay-sky);
+    }
+
+    .clay-btn.sand {
+      background: linear-gradient(180deg, #FFE8A3 0%, #FFD166 100%);
+      color: #5C3D00;
+      box-shadow: var(--clay-sand);
+    }
+
+    .clay-btn.sm {
+      padding: 8px 13px;
+      font-size: 13px;
+    }
+
+    .clay-btn.icon-only {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* App Shell (iPhone 12 full screen on mobile, centered cute frame on wide desktop) */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--bg-cream);
+    }
+
+    @media (min-width: 600px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      #app-shell {
+        max-width: 430px;
+        height: min(890px, calc(100dvh - 32px));
+        border-radius: 44px;
+        border: 7px solid #FFFFFF;
+        box-shadow:
+          0 28px 60px -15px rgba(62, 47, 68, 0.25),
+          0 0 0 2px rgba(255, 255, 255, 0.75);
+      }
+    }
+
+    /* Top Floating Bar */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: calc(var(--safe-top) + 4px) 12px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      transition: transform 0.3s var(--spring), opacity 0.25s ease;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.94);
+      box-shadow: var(--clay-pill);
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #8CE8FA, #FFD166);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.12), inset 0 2px 3px rgba(255, 255, 255, 0.8);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.05;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      display: inline-block;
+      box-shadow: 0 0 0 2px rgba(92, 214, 141, 0.3);
+    }
+
+    .status-dot.offline {
+      background: var(--sand-gold);
+      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.35);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-chip {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.94);
+      box-shadow: var(--clay-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: transform 0.22s var(--spring);
+    }
+
+    .mini-chip:active {
+      transform: scale(0.92) translateY(2px);
+    }
+
+    .mini-chip.icon {
+      width: 38px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Views Container */
+    .views-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Map Tab stays mounted so WebGL never dies */
+    #view-map {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+
+    #view-map.hidden-tab {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #map-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #B5EEFB 0%, #D9F7FE 52%, #FFF3D4 100%);
+    }
+
+    #map-container canvas.maplibregl-canvas {
+      filter: saturate(1.16) brightness(1.03) contrast(0.96);
+    }
+
+    /* Pastel sky atmosphere veil over tilted 3D horizon */
+    .map-sky-veil {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 110px;
+      background: linear-gradient(180deg, rgba(194, 240, 252, 0.85) 0%, rgba(194, 240, 252, 0.25) 55%, rgba(194, 240, 252, 0) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Diorama 3D Isometric Miniature Canvas */
+    #diorama-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: radial-gradient(circle at 50% 35%, #BFF1FD 0%, #83D9EE 55%, #55BFE0 100%);
+      display: none;
+      overflow: hidden;
+    }
+
+    #diorama-wrap.active {
+      display: block;
+    }
+
+    #diorama-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .maplibregl-ctrl-bottom-left,
+    .maplibregl-ctrl-bottom-right,
+    .maplibregl-ctrl-top-right {
+      display: none !important;
+    }
+
+    /* 3D Floating Clay Map Markers */
+    .clay-pin-wrap {
+      position: relative;
+      width: 54px;
+      height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+      transform-origin: bottom center;
+    }
+
+    .clay-pin-shadow {
+      width: 28px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(62, 47, 68, 0.25);
+      filter: blur(2px);
+      animation: shadowPulse 2.8s ease-in-out infinite;
+    }
+
+    .clay-pin-body {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 3px;
+      border-radius: 18px;
+      background: var(--bg-milk);
+      border: 3px solid #FFFFFF;
+      box-shadow:
+        0 8px 16px -4px rgba(62, 47, 68, 0.28),
+        inset 0 -4px 6px rgba(185, 165, 195, 0.35),
+        inset 0 3px 5px rgba(255, 255, 255, 0.98);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatBob 2.8s ease-in-out infinite;
+      transition: transform 0.24s var(--spring);
+    }
+
+    .clay-pin-wrap:active .clay-pin-body {
+      transform: scale(0.9);
+    }
+
+    .clay-pin-body.day-26 { background: linear-gradient(180deg, #FFF5F7 0%, #FFE0E7 100%); }
+    .clay-pin-body.day-27 { background: linear-gradient(180deg, #F0FCFF 0%, #D4F4FD 100%); }
+    .clay-pin-body.day-28 { background: linear-gradient(180deg, #F7F2FF 0%, #E7DAFF 100%); }
+
+    .clay-pin-body.checked {
+      border-color: #5CD68D;
+      box-shadow:
+        0 8px 16px -4px rgba(45, 168, 98, 0.38),
+        inset 0 -4px 6px rgba(92, 214, 141, 0.26),
+        inset 0 3px 5px rgba(255, 255, 255, 0.98);
+    }
+
+    .clay-pin-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--mint);
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(22, 74, 45, 0.3);
+    }
+
+    .clay-pin-num {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clay-pin-label {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #FFFDF7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(62, 47, 68, 0.16);
+      pointer-events: none;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #map-container:not(.zoomed-in) .clay-pin-wrap:not(.is-next) .clay-pin-label {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.9);
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(0.82); opacity: 0.45; }
+    }
+
+    /* Animated 3D Mini Vespa Marker */
+    .vespa-marker {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(62, 47, 68, 0.35));
+    }
+
+    .vespa-inner {
+      width: 50px;
+      height: 50px;
+      animation: vespaBounce 0.6s ease-in-out infinite;
+      transition: transform 0.16s linear;
+    }
+
+    @keyframes vespaBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.03); }
+    }
+
+    /* Map Floating HUD & Controls */
+    .map-side-controls {
+      position: absolute;
+      right: 12px;
+      top: calc(var(--safe-top) + 56px);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .map-bottom-hud {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--safe-bottom) + 84px);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    .map-bottom-hud > * {
+      pointer-events: auto;
+    }
+
+    .gps-telemetry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFDF7;
+      padding: 10px 12px;
+      border-radius: 26px;
+      box-shadow: var(--clay-card);
+    }
+
+    .telemetry-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .metric-pill {
+      display: flex;
+      flex-direction: column;
+      padding-right: 10px;
+      border-right: 1.5px dashed rgba(112, 95, 121, 0.25);
+    }
+
+    .metric-pill:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .next-stop-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFDF7;
+      padding: 9px 11px;
+      border-radius: 24px;
+      box-shadow: var(--clay-card);
+    }
+
+    .next-stop-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 15px;
+      background: var(--sand-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 5px rgba(210, 150, 30, 0.24), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .next-stop-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .next-stop-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .next-stop-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .wake-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #FFF3C4;
+      color: #6B4A00;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: var(--clay-pill);
+    }
+
+    .wake-badge.active {
+      display: inline-flex;
+    }
+
+    /* Scrollable Views (Tab 2 Itinerary & Tab 3 Video Timeline) */
+    .scroll-view {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: calc(var(--safe-top) + 58px) 14px calc(var(--safe-bottom) + 96px);
+      background: linear-gradient(180deg, #D5F6FE 0%, #FFF9EC 26%, #FFF5DC 100%);
+      display: none;
+      scrollbar-width: thin;
+      scrollbar-color: var(--peach) transparent;
+    }
+
+    .scroll-view.active {
+      display: block;
+      animation: viewPop 0.28s var(--spring);
+    }
+
+    @keyframes viewPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 2px 12px;
+    }
+
+    .section-head h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Day Filter Tabs */
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+
+    .day-pills::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-milk);
+      box-shadow: var(--clay-pill);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition: transform 0.22s var(--spring), background 0.2s ease;
+    }
+
+    .day-pill:active { transform: scale(0.93); }
+
+    .day-pill.active {
+      background: linear-gradient(180deg, #FF8FA3 0%, #FF6B8B 100%);
+      color: #FFFFFF;
+      box-shadow: var(--clay-coral);
+    }
+
+    /* Itinerary Journey Rail */
+    .itinerary-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 14px;
+    }
+
+    .itinerary-list::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-left: 3px dashed rgba(255, 143, 163, 0.65);
+    }
+
+    .stop-card {
+      position: relative;
+      background: var(--bg-milk);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: var(--clay-card);
+      transition: transform 0.22s var(--spring);
+    }
+
+    .stop-card::before {
+      content: '';
+      position: absolute;
+      left: -15px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 6px rgba(62, 47, 68, 0.22);
+    }
+
+    .stop-card.checked::before {
+      background: var(--mint);
+    }
+
+    .stop-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .stop-toy-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 20px;
+      background: var(--butter);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow:
+        inset 0 -4px 6px rgba(218, 175, 60, 0.22),
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        0 4px 10px rgba(62, 47, 68, 0.08);
+    }
+
+    .stop-toy-box.day-26 { background: #FFE4EA; }
+    .stop-toy-box.day-27 { background: #D9F6FE; }
+    .stop-toy-box.day-28 { background: #EFE6FF; }
+
+    .stop-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .time-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sand-warm);
+      color: #5C3D00;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .day-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: #4A3380;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .checked-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #165934;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .stop-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .stop-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .stop-tip {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 16px;
+      background: #FFF4DC;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #5E430B;
+    }
+
+    .stop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    /* Tab 3: Video Timeline & Badges */
+    .hero-diary-card {
+      background: linear-gradient(155deg, #FFFDF8 0%, #FFEBC4 100%);
+      border-radius: 30px;
+      padding: 16px;
+      box-shadow: var(--clay-card);
+      margin-bottom: 16px;
+    }
+
+    .diary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .diary-stat-box {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: inset 0 -3px 5px rgba(190, 168, 200, 0.2), inset 0 2px 4px #FFFFFF;
+    }
+
+    .diary-stat-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .diary-stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .replay-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .replay-cta-row .clay-btn {
+      width: 100%;
+      padding: 12px 10px;
+      font-size: 13.5px;
+    }
+
+    .sub-heading {
+      margin: 18px 2px 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sticker-shelf {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .sticker-slot {
+      background: var(--bg-milk);
+      border-radius: 20px;
+      padding: 9px 5px;
+      text-align: center;
+      box-shadow: var(--clay-pill);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.24s var(--spring);
+    }
+
+    .sticker-slot.locked {
+      opacity: 0.56;
+      filter: grayscale(0.75);
+      background: #F7EFE4;
+    }
+
+    .sticker-slot:not(.locked):active {
+      transform: scale(0.92) rotate(-3deg);
+    }
+
+    .sticker-name {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .timeline-diary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diary-entry-card {
+      background: var(--bg-milk);
+      border-radius: 26px;
+      padding: 13px 14px;
+      box-shadow: var(--clay-card);
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .diary-stamp {
+      width: 48px;
+      height: 54px;
+      border-radius: 16px;
+      background: #FFF6E0;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 5px 12px rgba(62, 47, 68, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-3deg);
+      flex-shrink: 0;
+    }
+
+    .diary-note-input {
+      width: 100%;
+      margin-top: 7px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(112, 95, 121, 0.22);
+      background: #FFFDF8;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      resize: none;
+    }
+
+    /* Floating 3-Tab Bottom Navigation */
+    .bottom-nav-wrap {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--safe-bottom) + 6px);
+      z-index: 45;
+      transition: transform 0.3s var(--spring), opacity 0.25s ease;
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      padding: 7px;
+      border-radius: 32px;
+      background: #FFFDF7;
+      box-shadow:
+        0 16px 32px -8px rgba(62, 47, 68, 0.24),
+        inset 0 -5px 8px rgba(190, 168, 200, 0.24),
+        inset 0 4px 6px #FFFFFF;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 6px;
+      border-radius: 25px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: transform 0.25s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-tab:active {
+      transform: scale(0.92);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(180deg, #FF8FA3 0%, #FF6B8B 100%);
+      color: #FFFFFF;
+      box-shadow: var(--clay-coral);
+      transform: translateY(-2px);
+    }
+
+    .nav-tab.active svg {
+      filter: drop-shadow(0 2px 4px rgba(120, 20, 45, 0.25));
+    }
+
+    /* Vertical Video Replay Studio Overlay (9:16 iPhone 12 Screen-Record Ready) */
+    #replay-studio {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      display: none;
+    }
+
+    #replay-studio.active {
+      display: block;
+    }
+
+    #app-shell.replay-mode .top-bar,
+    #app-shell.replay-mode .bottom-nav-wrap,
+    #app-shell.replay-mode .map-side-controls,
+    #app-shell.replay-mode .map-bottom-hud {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+
+    .replay-story-card {
+      position: absolute;
+      top: calc(var(--safe-top) + 8px);
+      left: 12px;
+      right: 12px;
+      pointer-events: auto;
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: 28px;
+      padding: 11px 14px;
+      box-shadow: var(--clay-card);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .replay-story-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: var(--sand-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 6px rgba(205, 145, 25, 0.25), inset 0 2px 4px #FFFFFF;
+    }
+
+    .replay-story-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .replay-story-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .replay-day-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FF8FA3 0%, #FF6B8B 100%);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .replay-clock {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .replay-stop-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .replay-sub-stats {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    /* Live Check-in Sticker Toast inside Replay */
+    .replay-toast {
+      position: absolute;
+      top: calc(var(--safe-top) + 94px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      opacity: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, #D7FBE6 0%, #9CF2BE 100%);
+      color: #144D2D;
+      border: 2.5px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 7px 13px;
+      box-shadow: var(--clay-mint);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: normal;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.32s var(--spring), opacity 0.25s ease;
+      width: max-content;
+      max-width: calc(100% - 24px);
+    }
+
+    .replay-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .replay-dock {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--safe-bottom) + 10px);
+      pointer-events: auto;
+      background: rgba(255, 253, 247, 0.96);
+      border-radius: 30px;
+      padding: 12px 14px;
+      box-shadow: var(--clay-card);
+      transition: transform 0.28s var(--spring), opacity 0.22s ease;
+    }
+
+    .replay-dock.rec-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(30px);
+    }
+
+    .replay-rec-hint {
+      position: absolute;
+      bottom: calc(var(--safe-bottom) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(62, 47, 68, 0.65);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: auto;
+      display: none;
+    }
+
+    #replay-studio.clean-rec .replay-rec-hint {
+      display: block;
+    }
+
+    .replay-scrubber {
+      width: 100%;
+      accent-color: var(--coral);
+      height: 7px;
+      margin: 4px 0 10px;
+      cursor: pointer;
+    }
+
+    .replay-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .replay-controls-row .clay-btn {
+      padding: 8px 10px;
+      font-size: 12.5px;
+      gap: 5px;
+    }
+
+    #btn-replay-playpause {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 10px;
+    }
+
+    .replay-scope-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* Modals & Bottom Sheets */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      background: rgba(62, 47, 68, 0.42);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      padding-bottom: calc(var(--safe-bottom) + 10px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .clay-sheet {
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--bg-milk);
+      border-radius: 32px;
+      padding: 18px 16px;
+      box-shadow:
+        0 24px 48px -12px rgba(62, 47, 68, 0.35),
+        inset 0 -6px 10px rgba(190, 168, 200, 0.28),
+        inset 0 4px 7px #FFFFFF;
+      animation: sheetUp 0.28s var(--spring);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(24px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #F4EAF7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .clay-input, .clay-select, .clay-textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid #EBDDF2;
+      background: #FFFDF8;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .clay-range {
+      width: 100%;
+      accent-color: var(--coral);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 20px;
+      background: #FFF8EA;
+      margin-bottom: 10px;
+    }
+
+    /* Check-in Celebration Card */
+    .celebrate-card {
+      text-align: center;
+      padding: 22px 18px;
+      background: linear-gradient(175deg, #FFFDF8 0%, #FFEBC7 100%);
+    }
+
+    .celebrate-badge-stage {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 32px;
+      background: linear-gradient(155deg, #D7FBE6 0%, #8CE8FA 100%);
+      border: 4px solid #FFFFFF;
+      box-shadow: var(--clay-mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: badgePop 0.55s var(--spring);
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.35) rotate(-14deg); }
+      65% { transform: scale(1.1) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .ios-step-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: #FFF7E4;
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .ios-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #EFE3F5;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5CD68D, #38B6D8);
+      transition: width 0.2s ease;
+    }
+
+    .banner-toast {
+      position: absolute;
+      top: calc(var(--safe-top) + 56px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 90;
+      background: rgba(62, 47, 68, 0.92);
+      color: #FFFFFF;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s var(--spring);
+      white-space: nowrap;
+      max-width: calc(100% - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .banner-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Floating Bar -->
+    <header class="top-bar">
+      <div class="brand-pill" id="btn-brand-info">
+        <div class="brand-logo" id="brand-logo-svg"></div>
+        <div class="brand-text">
+          <span class="brand-title">Phước Hải 3D</span>
+          <span class="brand-sub">
+            <span class="status-dot" id="net-dot"></span>
+            <span id="net-label">Sẵn sàng</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="mini-chip" id="btn-ios-guide" title="Hướng dẫn cài lên iPhone">
+          <span id="ico-phone"></span>
+          <span>iOS</span>
+        </button>
+        <button class="mini-chip icon" id="btn-settings" title="Cài đặt & Bản đồ Offline" aria-label="Cài đặt">
+          <span id="ico-gear"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Views Stage -->
+    <main class="views-stage">
+      <!-- TAB 1: 3D Map & Live GPS -->
+      <section id="view-map" aria-label="Bản đồ 3D">
+        <div id="map-container"></div>
+        <div class="map-sky-veil"></div>
+
+        <!-- Cute 3D Isometric Miniature Diorama Fallback / Toggle -->
+        <div id="diorama-wrap">
+          <canvas id="diorama-canvas"></canvas>
+        </div>
+
+        <!-- Right Map Side Controls -->
+        <div class="map-side-controls">
+          <button class="mini-chip" id="btn-toggle-map-mode" title="Đổi giữa Bản đồ 3D và Mô hình đất sét">
+            <span id="ico-cube"></span>
+            <span id="map-mode-label">Mô hình</span>
+          </button>
+          <button class="mini-chip icon" id="btn-recenter" title="Về giữa cung đường Phước Hải" aria-label="Về tâm bản đồ">
+            <span id="ico-compass"></span>
+          </button>
+          <button class="mini-chip" id="btn-quick-demo" title="Chạy thử hành trình 3 ngày">
+            <span id="ico-sparkle"></span>
+            <span>Demo</span>
+          </button>
+          <div class="wake-badge" id="wake-badge">
+            <span id="ico-sun"></span>
+            <span>Giữ sáng</span>
+          </div>
+        </div>
+
+        <!-- Bottom Floating GPS Telemetry + Next Stop -->
+        <div class="map-bottom-hud">
+          <div class="next-stop-card" id="next-stop-card">
+            <div class="next-stop-icon" id="next-stop-icon"></div>
+            <div class="next-stop-info">
+              <div class="next-stop-name" id="next-stop-name">Lành Homestay Phước Hải</div>
+              <div class="next-stop-meta tabular" id="next-stop-meta">19:00 – 20:00 • Ngày 26</div>
+            </div>
+            <button class="clay-btn sm mint" id="btn-quick-checkin">Check-in</button>
+          </div>
+
+          <div class="gps-telemetry-bar">
+            <div class="telemetry-metrics tabular">
+              <div class="metric-pill">
+                <span class="metric-val" id="hud-km">0.00 km</span>
+                <span class="metric-lbl">Quãng đường</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val" id="hud-checked">0/13</span>
+                <span class="metric-lbl">Đã check-in</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val" id="hud-speed">0 km/h</span>
+                <span class="metric-lbl" id="hud-gps-state">GPS nghỉ</span>
+              </div>
+            </div>
+            <button class="clay-btn primary" id="btn-gps-toggle">
+              <span id="ico-gps-btn"></span>
+              <span id="gps-btn-label">Bật GPS</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Itinerary Days 26-28 -->
+      <section id="view-itinerary" class="scroll-view" aria-label="Lịch trình 3 ngày">
+        <div class="section-head">
+          <div>
+            <h1>Lịch Trình 26 – 28</h1>
+            <p id="itin-progress-text">Đã ghé 0/13 điểm ăn chơi Phước Hải</p>
+          </div>
+          <button class="clay-btn sm sky" id="btn-open-add-stop">+ Thêm điểm</button>
+        </div>
+
+        <div class="day-pills" id="itin-day-pills">
+          <button class="day-pill active" data-day="all">Cả 3 ngày</button>
+          <button class="day-pill" data-day="26">Ngày 26</button>
+          <button class="day-pill" data-day="27">Ngày 27</button>
+          <button class="day-pill" data-day="28">Ngày 28</button>
+        </div>
+
+        <div class="itinerary-list" id="itinerary-list"></div>
+      </section>
+
+      <!-- TAB 3: Video Timeline & Diary -->
+      <section id="view-timeline" class="scroll-view" aria-label="Video Timeline và Nhật ký">
+        <div class="section-head">
+          <div>
+            <h1>Video Timeline</h1>
+            <p>Nhật ký du lịch &amp; quay video dọc TikTok/Reels</p>
+          </div>
+        </div>
+
+        <div class="hero-diary-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-family:var(--font-display);font-size:16px;">Hành Trình Biển Phước Hải</strong>
+            <span class="day-tag">26–28 • 3N2Đ</span>
+          </div>
+
+          <div class="diary-stats-grid tabular">
+            <div class="diary-stat-box">
+              <div class="diary-stat-num" id="tl-stat-km">0.00</div>
+              <div class="diary-stat-lbl">KM thực tế</div>
+            </div>
+            <div class="diary-stat-box">
+              <div class="diary-stat-num" id="tl-stat-checked">0/13</div>
+              <div class="diary-stat-lbl">Check-in</div>
+            </div>
+            <div class="diary-stat-box">
+              <div class="diary-stat-num" id="tl-stat-pts">0</div>
+              <div class="diary-stat-lbl">Điểm GPS</div>
+            </div>
+          </div>
+
+          <div class="replay-cta-row">
+            <button class="clay-btn primary" id="btn-start-replay">
+              <span id="ico-play-hero"></span>
+              <span>Phát lại (Replay)</span>
+            </button>
+            <button class="clay-btn sand" id="btn-start-demo">
+              <span id="ico-demo-hero"></span>
+              <span>Chạy thử (Demo)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sub-heading">
+          <span>Bộ Sưu Tập Huy Hiệu</span>
+          <span class="tabular" id="badge-count-lbl" style="font-size:12.5px;color:var(--ink-muted);">0/13</span>
+        </div>
+        <div class="sticker-shelf" id="sticker-shelf"></div>
+
+        <div class="sub-heading">
+          <span>Nhật Ký Từng Chặng</span>
+          <span style="font-size:12px;color:var(--ink-muted);">Chạm để ghi cảm nhận</span>
+        </div>
+        <div class="timeline-diary-list" id="timeline-diary-list"></div>
+      </section>
+    </main>
+
+    <!-- Bottom 3-Tab Navigation -->
+    <nav class="bottom-nav-wrap" aria-label="Điều hướng chính">
+      <div class="bottom-nav">
+        <button class="nav-tab active" data-tab="map">
+          <span id="ico-tab-map"></span>
+          <span>Bản đồ 3D</span>
+        </button>
+        <button class="nav-tab" data-tab="itinerary">
+          <span id="ico-tab-itin"></span>
+          <span>Lịch trình</span>
+        </button>
+        <button class="nav-tab" data-tab="timeline">
+          <span id="ico-tab-tl"></span>
+          <span>Video Timeline</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Vertical Video Replay Studio Overlay (9:16 iPhone 12 Screen Recording) -->
+    <div id="replay-studio" aria-label="Trình phát lại hành trình">
+      <div class="replay-story-card" id="replay-story-card">
+        <div class="replay-story-icon" id="replay-story-icon"></div>
+        <div class="replay-story-body">
+          <div class="replay-story-top">
+            <span class="replay-day-pill" id="replay-day-pill">NGÀY 26</span>
+            <span class="replay-clock tabular" id="replay-clock">19:00</span>
+          </div>
+          <div class="replay-stop-name" id="replay-stop-name">Lành Homestay Phước Hải</div>
+          <div class="replay-sub-stats tabular">
+            <span id="replay-km">0.0 km</span>
+            <span>•</span>
+            <span id="replay-checkins">0/13 điểm</span>
+            <span>•</span>
+            <span id="replay-mode-tag">Demo 3N2Đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="replay-toast" id="replay-toast">
+        <span id="replay-toast-ico"></span>
+        <span id="replay-toast-text">Check-in thành công!</span>
+      </div>
+
+      <div class="replay-dock" id="replay-dock">
+        <div class="replay-scope-row" id="replay-scope-row">
+          <button class="day-pill active" data-scope="all">Cả 3 ngày</button>
+          <button class="day-pill" data-scope="26">Ngày 26</button>
+          <button class="day-pill" data-scope="27">Ngày 27</button>
+          <button class="day-pill" data-scope="28">Ngày 28</button>
+        </div>
+        <input type="range" min="0" max="1000" value="0" class="replay-scrubber" id="replay-scrubber" aria-label="Thanh tua hành trình" />
+        <div class="replay-controls-row">
+          <button class="clay-btn sm" id="btn-replay-restart" title="Phát lại từ đầu">
+            <span id="ico-restart"></span>
+          </button>
+          <button class="clay-btn primary" id="btn-replay-playpause">
+            <span id="ico-playpause"></span>
+            <span id="lbl-playpause">Tạm dừng</span>
+          </button>
+          <button class="clay-btn sm sky tabular" id="btn-replay-speed">2x</button>
+          <button class="clay-btn sm sand" id="btn-replay-clean" title="Ẩn nút điều khiển để quay TikTok">
+            <span id="ico-cam"></span>
+            <span>Ẩn UI</span>
+          </button>
+          <button class="clay-btn sm" id="btn-replay-exit" aria-label="Đóng phát lại">Thoát</button>
+        </div>
+      </div>
+
+      <div class="replay-rec-hint" id="replay-rec-hint">Chạm vào bản đồ để hiện lại nút điều khiển</div>
+    </div>
+
+    <!-- Confetti Layer -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Toast Banner -->
+    <div class="banner-toast" id="banner-toast"></div>
+
+    <!-- Stop Detail Bottom Sheet -->
+    <div class="modal-backdrop" id="modal-stop">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <div class="stop-toy-box" id="sheet-stop-icon"></div>
+            <div style="min-width:0;">
+              <h2 class="sheet-title" id="sheet-stop-title">Địa điểm</h2>
+              <div style="font-size:12px;color:var(--ink-muted);" id="sheet-stop-sub">Ngày 26 • 19:00</div>
+            </div>
+          </div>
+          <button class="close-x" data-close="modal-stop" aria-label="Đóng">×</button>
+        </div>
+        <p id="sheet-stop-desc" style="font-size:13.5px;line-height:1.5;margin:0 0 10px;color:var(--ink-soft);"></p>
+        <div id="sheet-stop-tip" class="stop-tip" style="margin-bottom:12px;"></div>
+        <div class="form-group">
+          <label class="form-label" for="sheet-stop-note">Ghi chú kỷ niệm tại điểm này</label>
+          <textarea class="clay-textarea" id="sheet-stop-note" rows="2" placeholder="Ví dụ: Hàu nướng phô mai siêu béo, view gió mát..."></textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button class="clay-btn primary" style="flex:1;" id="sheet-btn-checkin">Check-in ngay</button>
+          <a class="clay-btn sky" id="sheet-btn-gmaps" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Chỉ đường</a>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="clay-btn sm" style="flex:1;" id="sheet-btn-pin-gps">Ghim vị trí GPS hiện tại</button>
+          <button class="clay-btn sm sand" id="sheet-btn-save-note">Lưu ghi chú</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Check-in Celebration Modal -->
+    <div class="modal-backdrop center" id="modal-celebrate">
+      <div class="clay-sheet celebrate-card">
+        <div class="celebrate-badge-stage" id="cel-icon"></div>
+        <h2 class="sheet-title" style="font-size:22px;margin-bottom:4px;" id="cel-title">Check-in Thành Công!</h2>
+        <div style="font-family:var(--font-display);font-size:14px;color:var(--coral-dark);margin-bottom:8px;" id="cel-badge-name">Huy hiệu: Chủ Nhà Biển Xanh</div>
+        <p style="font-size:13px;color:var(--ink-soft);margin:0 0 14px;" id="cel-time">Đã lưu lúc 19:15 • Tự động trong bán kính 150m</p>
+        <button class="clay-btn primary" style="width:100%;" data-close="modal-celebrate">Tuyệt vời!</button>
+      </div>
+    </div>
+
+    <!-- Add Custom Stop Modal -->
+    <div class="modal-backdrop" id="modal-add-stop">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Thêm Điểm Mới</h2>
+          <button class="close-x" data-close="modal-add-stop" aria-label="Đóng">×</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-name">Tên quán / điểm check-in</label>
+          <input class="clay-input" id="add-name" type="text" placeholder="VD: Quán Ốc Bờ Kè 68" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="form-group">
+            <label class="form-label" for="add-day">Ngày</label>
+            <select class="clay-select" id="add-day">
+              <option value="26">Ngày 26</option>
+              <option value="27" selected>Ngày 27</option>
+              <option value="28">Ngày 28</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-time">Khung giờ</label>
+            <input class="clay-input" id="add-time" type="text" value="16:00 – 17:00" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-cat">Biểu tượng 3D</label>
+          <select class="clay-select" id="add-cat">
+            <option value="seafood">Hải sản / Cua</option>
+            <option value="coffee">Cà phê view biển</option>
+            <option value="food">Quán ăn địa phương</option>
+            <option value="beach">Bãi biển / Làng chài</option>
+            <option value="mountain">Núi / Đèo</option>
+            <option value="pagoda">Chùa / Thiền viện</option>
+            <option value="homestay">Homestay</option>
+            <option value="gift">Quà / Trạm dừng</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="form-group">
+            <label class="form-label" for="add-lat">Vĩ độ (Lat)</label>
+            <input class="clay-input tabular" id="add-lat" type="number" step="0.0001" value="10.4205" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-lng">Kinh độ (Lng)</label>
+            <input class="clay-input tabular" id="add-lng" type="number" step="0.0001" value="107.2890" />
+          </div>
+        </div>
+        <button class="clay-btn sm sky" style="width:100%;margin-bottom:10px;" id="btn-add-use-gps">Lấy tọa độ GPS hiện tại</button>
+        <div class="form-group">
+          <label class="form-label" for="add-note">Ghi chú nhanh</label>
+          <input class="clay-input" id="add-note" type="text" placeholder="Món ngon hoặc góc chụp đẹp..." />
+        </div>
+        <button class="clay-btn primary" style="width:100%;" id="btn-save-new-stop">Lưu vào lịch trình</button>
+      </div>
+    </div>
+
+    <!-- Settings & Offline Map Cache Modal -->
+    <div class="modal-backdrop" id="modal-settings">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Cài Đặt &amp; Ngoại Tuyến</h2>
+          <button class="close-x" data-close="modal-settings" aria-label="Đóng">×</button>
+        </div>
+
+        <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--font-display);font-size:14px;">Bán kính tự động Check-in</span>
+            <strong class="tabular" id="set-radius-val" style="color:var(--coral-dark);">150 m</strong>
+          </div>
+          <input type="range" min="50" max="500" step="25" value="150" class="clay-range" id="set-radius-range" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-family:var(--font-display);font-size:14px;">Âm thanh dễ thương</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);">Chuông marimba khi check-in</div>
+          </div>
+          <button class="clay-btn sm mint" id="btn-toggle-sound">Đang bật</button>
+        </div>
+
+        <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-family:var(--font-display);font-size:14px;">Bộ nhớ bản đồ Offline</div>
+              <div style="font-size:11.5px;color:var(--ink-muted);" id="cache-tile-count">Đang kiểm tra tile đã lưu...</div>
+            </div>
+            <button class="clay-btn sm sky" id="btn-download-tiles">Tải Offline</button>
+          </div>
+          <div class="progress-track" id="tile-progress-wrap" style="display:none;">
+            <div class="progress-fill" id="tile-progress-fill"></div>
+          </div>
+          <div id="tile-progress-text" style="font-size:11.5px;color:var(--ink-muted);display:none;"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <button class="clay-btn sm" id="btn-export-json">Sao lưu JSON</button>
+          <button class="clay-btn sm" id="btn-import-json">Khôi phục JSON</button>
+        </div>
+        <input type="file" id="import-file-input" accept="application/json" style="display:none;" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <button class="clay-btn sm sand" id="btn-clear-tiles">Xóa cache tile</button>
+          <button class="clay-btn sm" style="color:#B91C1C;" id="btn-reset-trip">Đặt lại dữ liệu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iOS Add to Home Screen Guide Modal -->
+    <div class="modal-backdrop center" id="modal-ios">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Cài Lên Màn Hình iPhone 12</h2>
+          <button class="close-x" data-close="modal-ios" aria-label="Đóng">×</button>
+        </div>
+        <p style="font-size:13px;color:var(--ink-soft);margin:0 0 12px;">
+          Cài ứng dụng như app thật để dùng toàn màn hình, giữ dữ liệu GPS &amp; chạy mượt khi đi biển mất sóng:
+        </p>
+        <div class="ios-step-item">
+          <span class="ios-step-num">1</span>
+          <span>Mở trang này bằng trình duyệt <strong>Safari</strong> trên iPhone 12.</span>
+        </div>
+        <div class="ios-step-item">
+          <span class="ios-step-num">2</span>
+          <span>Chạm nút <strong>Chia sẻ (Share)</strong> hình ô vuông có mũi tên hướng lên ở thanh dưới cùng Safari.</span>
+        </div>
+        <div class="ios-step-item">
+          <span class="ios-step-num">3</span>
+          <span>Cuộn xuống chọn <strong>Thêm vào MH chính (Add to Home Screen)</strong> rồi bấm <strong>Thêm</strong>.</span>
+        </div>
+        <div class="ios-step-item" style="background:#E6FAEF;">
+          <span class="ios-step-num" style="background:var(--mint-deep);">4</span>
+          <span>Trước khi đi, bấm nút <strong>Cài đặt &rarr; Tải Offline</strong> để lưu sẵn bản đồ khu vực Phước Hải!</span>
+        </div>
+        <button class="clay-btn primary" style="width:100%;margin-top:8px;" id="btn-dismiss-ios">Đã hiểu, sẵn sàng đi biển!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. CRAFTED 3D CLAY SVG MINIATURES & UI ICONS
+       * ===================================================================== */
+      var ICONS_3D = {
+        homestay: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<defs><linearGradient id="hsRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF9FB2"/><stop offset="100%" stop-color="#FF5E7E"/></linearGradient>' +
+            '<linearGradient id="hsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF7"/><stop offset="100%" stop-color="#F7E5C8"/></linearGradient></defs>' +
+            '<ellipse cx="32" cy="57" rx="22" ry="5" fill="rgba(62,47,68,0.14)"/>' +
+            '<rect x="43" y="12" width="8" height="14" rx="4" fill="#FFD166"/>' +
+            '<circle cx="48" cy="8" r="3.5" fill="#FFFFFF" opacity="0.85"/>' +
+            '<rect x="13" y="27" width="38" height="27" rx="11" fill="url(#hsWall)"/>' +
+            '<path d="M8 31 C8 27 11 24 14 21 L29 9 C31 7.5 33 7.5 35 9 L50 21 C53 24 56 27 56 31 C56 34 53 35 50 35 L14 35 C11 35 8 34 8 31 Z" fill="url(#hsRoof)"/>' +
+            '<rect x="26" y="37" width="12" height="17" rx="6" fill="#FF9F1C"/>' +
+            '<circle cx="34.5" cy="46" r="1.6" fill="#FFF9EC"/>' +
+            '<path d="M29 22 C29 19.5 32 19.5 32 22 C32 19.5 35 19.5 35 22 C35 24.5 32 27 32 27 C32 27 29 24.5 29 22 Z" fill="#FFF9EC"/>' +
+            '</svg>';
+        },
+        seafood: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<defs><radialGradient id="crabBody" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#FF9E8A"/><stop offset="100%" stop-color="#FF595E"/></radialGradient></defs>' +
+            '<ellipse cx="32" cy="56" rx="20" ry="5" fill="rgba(62,47,68,0.14)"/>' +
+            '<path d="M16 41 L9 46 M17 46 L11 52 M48 41 L55 46 M47 46 L53 52" stroke="#FF595E" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<circle cx="14" cy="21" r="8" fill="#FF756B"/><circle cx="50" cy="21" r="8" fill="#FF756B"/>' +
+            '<path d="M10 15 L15 21 L18 14" stroke="#FFF3EB" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<path d="M54 15 L49 21 L46 14" stroke="#FFF3EB" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<ellipse cx="32" cy="38" rx="20" ry="15" fill="url(#crabBody)"/>' +
+            '<ellipse cx="26" cy="31" rx="7" ry="3.5" fill="#FFFFFF" opacity="0.35" transform="rotate(-18 26 31)"/>' +
+            '<circle cx="24" cy="27" r="4.5" fill="#FFFFFF"/><circle cx="40" cy="27" r="4.5" fill="#FFFFFF"/>' +
+            '<circle cx="24" cy="27" r="2.2" fill="#3E2F44"/><circle cx="40" cy="27" r="2.2" fill="#3E2F44"/>' +
+            '<path d="M27 40 Q32 45 37 40" stroke="#3E2F44" stroke-width="2.6" stroke-linecap="round"/>' +
+            '</svg>';
+        },
+        coffee: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<defs><linearGradient id="cupG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8D7B0"/><stop offset="100%" stop-color="#D99B66"/></linearGradient></defs>' +
+            '<ellipse cx="32" cy="57" rx="16" ry="4.5" fill="rgba(62,47,68,0.14)"/>' +
+            '<path d="M37 9 L44 26" stroke="#FF6B8B" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M19 26 L45 26 L41 53 C40.5 55 39 56 36 56 L28 56 C25 56 23.5 55 23 53 Z" fill="url(#cupG)"/>' +
+            '<path d="M18 26 C18 17 24 12 32 12 C40 12 46 17 46 26 Z" fill="#FFFDF7"/>' +
+            '<rect x="16" y="24" width="32" height="6" rx="3" fill="#7BDFF2"/>' +
+            '<circle cx="27" cy="40" r="2" fill="#3E2F44"/><circle cx="37" cy="40" r="2" fill="#3E2F44"/>' +
+            '<path d="M29 44 Q32 47 35 44" stroke="#3E2F44" stroke-width="2" stroke-linecap="round"/>' +
+            '</svg>';
+        },
+        mountain: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<defs><linearGradient id="mtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7EE8A6"/><stop offset="100%" stop-color="#3BB273"/></linearGradient></defs>' +
+            '<ellipse cx="32" cy="56" rx="24" ry="5" fill="rgba(62,47,68,0.14)"/>' +
+            '<path d="M8 51 C12 36 22 14 32 14 C42 14 52 36 56 51 C56 54 53 55 49 55 L15 55 C11 55 8 54 8 51 Z" fill="url(#mtG)"/>' +
+            '<path d="M25 26 Q32 14 39 26 Q35 29 32 27 Q29 29 25 26 Z" fill="#FFFDF7"/>' +
+            '<circle cx="17" cy="18" r="6" fill="#FFFFFF" opacity="0.92"/><circle cx="24" cy="17" r="7" fill="#FFFFFF" opacity="0.92"/>' +
+            '<circle cx="51" cy="24" r="5" fill="#FFFFFF" opacity="0.9"/>' +
+            '</svg>';
+        },
+        pagoda: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<defs><linearGradient id="pgGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE680"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>' +
+            '<ellipse cx="32" cy="57" rx="22" ry="4.5" fill="rgba(62,47,68,0.14)"/>' +
+            '<rect x="15" y="47" width="34" height="8" rx="4" fill="#FDE68A"/>' +
+            '<rect x="20" y="34" width="24" height="14" rx="4" fill="#FFFDF7"/>' +
+            '<path d="M10 36 Q32 23 54 36 L48 39 L16 39 Z" fill="url(#pgGold)"/>' +
+            '<rect x="24" y="21" width="16" height="10" rx="3" fill="#FFFDF7"/>' +
+            '<path d="M16 23 Q32 11 48 23 L43 26 L21 26 Z" fill="url(#pgGold)"/>' +
+            '<circle cx="32" cy="10" r="3.5" fill="#FF8FA3"/>' +
+            '</svg>';
+        },
+        beach: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<ellipse cx="32" cy="56" rx="22" ry="5" fill="rgba(62,47,68,0.14)"/>' +
+            '<path d="M8 46 Q20 39 32 46 Q44 53 56 46 L56 54 Q44 58 32 54 Q20 58 8 54 Z" fill="#58CBE6"/>' +
+            '<path d="M16 39 L48 39 C46 47 39 50 32 50 C25 50 18 47 16 39 Z" fill="#FFB703"/>' +
+            '<path d="M31 12 L31 39" stroke="#3E2F44" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M32 13 L48 34 L32 34 Z" fill="#FF8FA3"/>' +
+            '<path d="M30 17 L19 34 L30 34 Z" fill="#FFFDF7"/>' +
+            '</svg>';
+        },
+        food: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<ellipse cx="32" cy="56" rx="19" ry="4.5" fill="rgba(62,47,68,0.14)"/>' +
+            '<path d="M12 31 L52 31 C52 46 43 54 32 54 C21 54 12 46 12 31 Z" fill="#7BDFF2"/>' +
+            '<ellipse cx="32" cy="31" rx="20" ry="6" fill="#FFE6A7"/>' +
+            '<path d="M22 28 C25 22 33 22 35 28" stroke="#FF6B8B" stroke-width="5" stroke-linecap="round"/>' +
+            '<circle cx="40" cy="29" r="4" fill="#5CD68D"/>' +
+            '<path d="M23 16 Q21 11 24 8 M33 15 Q31 10 34 7 M42 17 Q40 12 43 9" stroke="#FF9F1C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>' +
+            '</svg>';
+        },
+        scenic: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<ellipse cx="32" cy="56" rx="22" ry="4.5" fill="rgba(62,47,68,0.14)"/>' +
+            '<path d="M10 47 Q26 32 54 45 L54 54 L10 54 Z" fill="#5CD68D"/>' +
+            '<rect x="26" y="19" width="12" height="27" rx="4" fill="#FFFDF7"/>' +
+            '<rect x="26" y="27" width="12" height="6" fill="#FF6B8B"/>' +
+            '<rect x="24" y="13" width="16" height="8" rx="4" fill="#FFD166"/>' +
+            '<circle cx="32" cy="17" r="2.5" fill="#FFFDF7"/>' +
+            '<path d="M10 50 Q21 45 32 50 Q43 55 54 50" stroke="#58CBE6" stroke-width="4" stroke-linecap="round"/>' +
+            '</svg>';
+        },
+        gift: function (size) {
+          var s = size || 34;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<ellipse cx="32" cy="57" rx="18" ry="4.5" fill="rgba(62,47,68,0.14)"/>' +
+            '<rect x="15" y="25" width="34" height="29" rx="9" fill="#FFFDF7"/>' +
+            '<rect x="13" y="21" width="38" height="9" rx="4.5" fill="#7BDFF2"/>' +
+            '<rect x="29" y="21" width="6" height="33" fill="#FF6B8B"/>' +
+            '<circle cx="26" cy="17" r="5" fill="#FF8FA3"/><circle cx="38" cy="17" r="5" fill="#FF8FA3"/>' +
+            '</svg>';
+        },
+        vespa: function (size) {
+          var s = size || 50;
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+            '<ellipse cx="32" cy="56" rx="20" ry="5" fill="rgba(62,47,68,0.22)"/>' +
+            '<circle cx="17" cy="46" r="8" fill="#3E2F44"/><circle cx="17" cy="46" r="3.5" fill="#FFF9EC"/>' +
+            '<circle cx="47" cy="46" r="8" fill="#3E2F44"/><circle cx="47" cy="46" r="3.5" fill="#FFF9EC"/>' +
+            '<path d="M12 43 C12 34 20 32 28 36 L38 36 L42 22 L49 22 L52 43 Z" fill="#5CD68D"/>' +
+            '<path d="M18 33 L32 33 C34 33 35 36 32 37 L18 37 Z" fill="#FF8FA3"/>' +
+            '<circle cx="51" cy="27" r="4" fill="#FFD166"/>' +
+            '<circle cx="33" cy="19" r="8" fill="#FF8FA3"/>' +
+            '<circle cx="35" cy="19" r="5.2" fill="#FFE6C7"/>' +
+            '<circle cx="36.5" cy="18.5" r="1.4" fill="#3E2F44"/>' +
+            '</svg>';
+        }
+      };
+
+      var UI_ICONS = {
+        map: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
+        list: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>',
+        video: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="4"/><polygon points="17 10 21 7 21 17 17 14"/></svg>',
+        phone: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>',
+        gear: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.44 1.07H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+        cube: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><polyline points="3 7 12 12 21 7"/><line x1="12" y1="12" x2="12" y2="22"/></svg>',
+        compass: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>',
+        sparkle: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.2L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.8L12 2z"/></svg>',
+        sun: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+        gps: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>',
+        play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+        pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>',
+        restart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+        cam: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+        check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+      };
+
+      /* =====================================================================
+       * 2. VERIFIED ITINERARY DATA (NGÀY 26 – 28) & COASTAL WAYPOINTS
+       * ===================================================================== */
+      var DEFAULT_STOPS = [
+        {
+          id: 'd26-homestay',
+          day: 26,
+          time: '19:00 – 20:00',
+          name: 'Lành Homestay Phước Hải',
+          lat: 10.4497,
+          lng: 107.3191,
+          cat: 'homestay',
+          badge: 'Chủ Nhà Biển Xanh',
+          desc: 'Nhận phòng, cất hành lý, nghỉ ngơi và chuẩn bị lên đồ ra bờ kè ăn tối.',
+          tip: 'Mẹo: Khi tới cổng Lành Homestay, bấm "Ghim vị trí GPS hiện tại" để lưu chuẩn tọa độ cổng homestay của bạn.'
+        },
+        {
+          id: 'd26-haisan',
+          day: 26,
+          time: '20:15 – 22:00',
+          name: 'Hàu Sữa Bé Chị (Bờ Kè)',
+          lat: 10.4188,
+          lng: 107.2882,
+          cat: 'seafood',
+          badge: 'Thánh Hàu Bờ Kè',
+          desc: 'Thiên đường hàu sữa 35k/kg nổi tiếng Google Maps & TikTok, ngồi hóng gió biển mát rượi.',
+          tip: 'Must-try: Hàu hấp 2 phút, hàu nướng phô mai, khoai môn sốt bơ, lẩu cá đuối (ngay bên cạnh có Thanh Hào & Chị Oanh).'
+        },
+        {
+          id: 'd27-langchai',
+          day: 27,
+          time: '06:00 – 07:30',
+          name: 'Làng Chài & Bãi Thuyền Thúng',
+          lat: 10.4215,
+          lng: 107.2906,
+          cat: 'beach',
+          badge: 'Đón Bình Minh Biển',
+          desc: 'Đón nắng sớm trên bãi cát, ngắm thuyền thúng cập bến với ghẹ, mực, cá tươi rói.',
+          tip: 'Góc quay TikTok đẹp nhất lúc 6h15 sáng khi nắng hắt vàng qua hàng thuyền thúng.'
+        },
+        {
+          id: 'd27-ansang',
+          day: 27,
+          time: '07:45 – 08:45',
+          name: 'Chợ Phước Hải (Bánh Canh Ghẹ)',
+          lat: 10.4183,
+          lng: 107.2868,
+          cat: 'food',
+          badge: 'Tín Đồ Ẩm Thực Quê',
+          desc: 'Ăn sáng chuẩn vị dân địa phương với giá siêu mềm ngay khu chợ trung tâm.',
+          tip: 'Must-try: Bánh canh ghẹ ngọt nước, bánh hỏi lòng heo hoặc bánh xèo hải sản giòn rụm.'
+        },
+        {
+          id: 'd27-cafe',
+          day: 27,
+          time: '09:00 – 10:45',
+          name: 'Tacerla Cafe (Trân Châu Beach)',
+          lat: 10.3967,
+          lng: 107.2681,
+          cat: 'coffee',
+          badge: 'Sống Ảo View Biển',
+          desc: 'Quán cà phê phong cách Địa Trung Hải sát mép sóng với cầu gỗ vươn ra biển cực hot.',
+          tip: 'Chụp ảnh cầu tàu & vườn nhiệt đới trước 10h30 để nắng dịu và màu biển xanh ngọc nhất.'
+        },
+        {
+          id: 'd27-deonuocngot',
+          day: 27,
+          time: '11:00 – 12:00',
+          name: 'Đèo Nước Ngọt (Cung Đèo Biển)',
+          lat: 10.3822,
+          lng: 107.2575,
+          cat: 'scenic',
+          badge: 'Phượt Thủ Đèo Biển',
+          desc: 'Cung đường ven biển ĐT44A uốn lượn 5km một bên núi xanh, một bên sóng vỗ nối Long Hải – Phước Hải.',
+          tip: 'Dừng khúc cua chữ S & Đèo Nước Ngọt Cafe để quay clip chạy xe cực điện ảnh.'
+        },
+        {
+          id: 'd27-antrua',
+          day: 27,
+          time: '12:30 – 14:00',
+          name: 'Hải Sản Thanh Hào / Như Ý',
+          lat: 10.4176,
+          lng: 107.2874,
+          cat: 'seafood',
+          badge: 'Tiệc Hải Sản Tươi',
+          desc: 'Ăn trưa hải sản chọn tại bể niêm yết giá rõ ràng dọc đường Trần Hưng Đạo, sau đó về homestay nghỉ trưa.',
+          tip: 'Must-try: Ghẹ hấp bia, tôm tích cháy tỏi, mực nhúng giấm cuốn rau sống.'
+        },
+        {
+          id: 'd27-minhdam',
+          day: 27,
+          time: '15:30 – 17:15',
+          name: 'Khu Di Tích Núi Minh Đạm',
+          lat: 10.3850,
+          lng: 107.2550,
+          cat: 'mountain',
+          badge: 'Chinh Phục Minh Đạm',
+          desc: 'Chạy xe dưới tán rừng xanh mát, tham quan hang đá lịch sử và ngắm toàn cảnh biển Phước Hải từ trên cao.',
+          tip: 'Đường dốc nhẹ, nhớ giữ ga đều và chụp ảnh điểm view toàn vịnh lúc nắng chiều.'
+        },
+        {
+          id: 'd27-hoanghon',
+          day: 27,
+          time: '17:30 – 20:30',
+          name: 'Quảng Trường & Shells Casa',
+          lat: 10.4229,
+          lng: 107.2895,
+          cat: 'coffee',
+          badge: 'Thợ Săn Hoàng Hôn',
+          desc: 'Ngắm hoàng hôn cam hồng tại Quảng trường Phước Hải, ghé Shells Casa nhâm nhi & ăn tối nhẹ.',
+          tip: 'Buổi tối quanh quảng trường có bánh tráng nướng, ốc vỉa hè và không khí thả diều siêu chill.'
+        },
+        {
+          id: 'd28-checkout',
+          day: 28,
+          time: '09:00 – 12:00',
+          name: 'Tắm Biển & Trả Phòng Lành',
+          lat: 10.4488,
+          lng: 107.3199,
+          cat: 'homestay',
+          badge: 'Tạm Biệt Biển Xanh',
+          desc: 'Tắm biển sáng nhẹ nhàng, dọn hành lý và làm thủ tục trả phòng Lành Homestay đúng 12:00 trưa.',
+          tip: 'Kiểm tra kỹ sạc dự phòng, kính mát trước khi khởi hành cung đường về qua QL51.'
+        },
+        {
+          id: 'd28-thivai',
+          day: 28,
+          time: '13:30 – 15:30',
+          name: 'Núi Thị Vải (Chùa Linh Sơn)',
+          lat: 10.5902,
+          lng: 107.0926,
+          cat: 'mountain',
+          badge: 'Bậc Đá Thị Vải',
+          desc: 'Trekking nhẹ hơn 1.300 bậc đá rợp bóng rừng cổ thụ tại Phú Mỹ, viếng ngôi chùa cổ bình yên.',
+          tip: 'Mang theo 1 chai nước suối & giày thể thao đế bám tốt để leo bậc đá thoải mái.'
+        },
+        {
+          id: 'd28-thuongchieu',
+          day: 28,
+          time: '16:00 – 17:15',
+          name: 'Thiền Viện Thường Chiếu',
+          lat: 10.7499,
+          lng: 106.9215,
+          cat: 'pagoda',
+          badge: 'Tâm An Thường Chiếu',
+          desc: 'Ngôi thiền viện rộng lớn, thanh tịnh thuộc Thiền phái Trúc Lâm ngay sát Quốc lộ 51 (Long Thành).',
+          tip: 'Ăn mặc lịch sự, đi nhẹ nói khẽ và tận hưởng không gian hàng cây xanh mát cuối chiều.'
+        },
+        {
+          id: 'd28-bosua',
+          day: 28,
+          time: '17:30 – 18:00',
+          name: 'Trạm Dừng Bò Sữa Long Thành',
+          lat: 10.8341,
+          lng: 106.9331,
+          cat: 'gift',
+          badge: 'Full Quà Mang Về',
+          desc: 'Nghỉ chân uống sữa tươi thanh trùng mát lạnh và mua bánh sữa đặc sản khép lại chuyến đi.',
+          tip: 'Sữa tươi chai nhỏ & bánh sữa non là hai món quà dễ mang về nhất.'
+        }
+      ];
+
+      // Realistic intermediate road waypoints between stops along ĐT44A & QL51
+      var ROUTE_SEGMENTS = {
+        'd26-homestay->d26-haisan': [[10.4430, 107.3110], [10.4320, 107.3000], [10.4240, 107.2925]],
+        'd26-haisan->d27-langchai': [[10.4202, 107.2896]],
+        'd27-langchai->d27-ansang': [[10.4198, 107.2882]],
+        'd27-ansang->d27-cafe': [[10.4125, 107.2815], [10.4040, 107.2740]],
+        'd27-cafe->d27-deonuocngot': [[10.3905, 107.2632], [10.3860, 107.2598]],
+        'd27-deonuocngot->d27-antrua': [[10.3910, 107.2635], [10.4050, 107.2750], [10.4140, 107.2840]],
+        'd27-antrua->d27-minhdam': [[10.4080, 107.2760], [10.3960, 107.2640]],
+        'd27-minhdam->d27-hoanghon': [[10.3965, 107.2670], [10.4105, 107.2810]],
+        'd27-hoanghon->d28-checkout': [[10.4310, 107.2985], [10.4420, 107.3100]],
+        'd28-checkout->d28-thivai': [[10.4560, 107.2750], [10.4820, 107.2050], [10.5280, 107.1420], [10.5740, 107.0950]],
+        'd28-thivai->d28-thuongchieu': [[10.6050, 107.0580], [10.6647, 107.0344], [10.7120, 106.9820]],
+        'd28-thuongchieu->d28-bosua': [[10.7850, 106.9350], [10.8120, 106.9340]]
+      };
+
+      /* =====================================================================
+       * 3. HELPERS (HAVERSINE, TIME, TOAST, SOUND FX, CONFETTI FX)
+       * ===================================================================== */
+      function haversineMeters(lat1, lng1, lat2, lng2) {
+        var R = 6371000;
+        var toRad = Math.PI / 180;
+        var dLat = (lat2 - lat1) * toRad;
+        var dLng = (lng2 - lng1) * toRad;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function formatMeters(m) {
+        if (m < 1000) return Math.round(m) + ' m';
+        return (m / 1000).toFixed(2) + ' km';
+      }
+
+      function computeBearing(lat1, lng1, lat2, lng2) {
+        var toRad = Math.PI / 180;
+        var y = Math.sin((lng2 - lng1) * toRad) * Math.cos(lat2 * toRad);
+        var x = Math.cos(lat1 * toRad) * Math.sin(lat2 * toRad) -
+          Math.sin(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.cos((lng2 - lng1) * toRad);
+        return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+      }
+
+      function buildCircleGeoJSON(lng, lat, radiusMeters, steps) {
+        var pts = [];
+        var count = steps || 36;
+        var latRad = lat * Math.PI / 180;
+        var dLat = radiusMeters / 111320;
+        var dLng = radiusMeters / (111320 * Math.cos(latRad));
+        for (var i = 0; i <= count; i++) {
+          var theta = (i / count) * Math.PI * 2;
+          pts.push([lng + dLng * Math.cos(theta), lat + dLat * Math.sin(theta)]);
+        }
+        return pts;
+      }
+
+      function formatClock(ts) {
+        var d = new Date(ts);
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mm = String(d.getMinutes()).padStart(2, '0');
+        return hh + ':' + mm;
+      }
+
+      var toastTimer = null;
+      function showBannerToast(msg) {
+        var el = document.getElementById('banner-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      var SoundFX = {
+        ctx: null,
+        muted: false,
+        playTone: function (freq, delay, dur, gainVal) {
+          if (this.muted) return;
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!this.ctx) this.ctx = new AC();
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            var now = this.ctx.currentTime + (delay || 0);
+            var osc = this.ctx.createOscillator();
+            var g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(gainVal || 0.14, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + (dur || 0.22));
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + (dur || 0.24));
+          } catch (e) {}
+        },
+        pop: function () {
+          this.playTone(523.25, 0, 0.12, 0.09);
+        },
+        celebrate: function () {
+          this.playTone(523.25, 0, 0.18, 0.13);
+          this.playTone(659.25, 0.08, 0.18, 0.13);
+          this.playTone(783.99, 0.16, 0.22, 0.14);
+          this.playTone(1046.5, 0.25, 0.34, 0.15);
+        }
+      };
+
+      var ConfettiFX = {
+        particles: [],
+        running: false,
+        burst: function (count) {
+          var canvas = document.getElementById('confetti-canvas');
+          if (!canvas) return;
+          var rect = canvas.parentElement.getBoundingClientRect();
+          canvas.width = rect.width * (window.devicePixelRatio || 1);
+          canvas.height = rect.height * (window.devicePixelRatio || 1);
+          var colors = ['#FF6B8B', '#7BDFF2', '#FFD166', '#5CD68D', '#B89EF5', '#FF9F1C'];
+          var n = count || 70;
+          for (var i = 0; i < n; i++) {
+            this.particles.push({
+              x: canvas.width * (0.25 + Math.random() * 0.5),
+              y: canvas.height * 0.35,
+              vx: (Math.random() - 0.5) * 14,
+              vy: -(4 + Math.random() * 12),
+              size: 6 + Math.random() * 8,
+              color: colors[i % colors.length],
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.22,
+              shape: i % 3,
+              life: 1
+            });
+          }
+          if (!this.running) {
+            this.running = true;
+            this.loop();
+          }
+        },
+        loop: function () {
+          var self = this;
+          var canvas = document.getElementById('confetti-canvas');
+          if (!canvas) { self.running = false; return; }
+          var ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (var i = self.particles.length - 1; i >= 0; i--) {
+            var p = self.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.36;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+            p.life -= 0.011;
+            if (p.life <= 0 || p.y > canvas.height + 40) {
+              self.particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === 0) {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.size * 0.5, -p.size * 0.32, p.size, p.size * 0.64);
+            }
+            ctx.restore();
+          }
+
+          if (self.particles.length > 0) {
+            requestAnimationFrame(function () { self.loop(); });
+          } else {
+            self.running = false;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+      };
+
+      /* =====================================================================
+       * 4. STORAGE (LOCALSTORAGE + INDEXEDDB FOR GPS, CHECKINS & OFFLINE TILES)
+       * ===================================================================== */
+      var LS_KEY = 'phuoc_hai_3d_trip_v1';
+      var StorageDB = {
+        db: null,
+        init: function () {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!window.indexedDB) { resolve(null); return; }
+            var req = indexedDB.open('PhuocHai3D_DB', 1);
+            req.onupgradeneeded = function (e) {
+              var db = e.target.result;
+              if (!db.objectStoreNames.contains('tiles')) db.createObjectStore('tiles');
+              if (!db.objectStoreNames.contains('gps_track')) db.createObjectStore('gps_track', { keyPath: 'ts' });
+            };
+            req.onsuccess = function (e) {
+              self.db = e.target.result;
+              resolve(self.db);
+            };
+            req.onerror = function () { resolve(null); };
+          });
+        },
+        getTile: function (key) {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db) { resolve(null); return; }
+            try {
+              var tx = self.db.transaction('tiles', 'readonly');
+              var req = tx.objectStore('tiles').get(key);
+              req.onsuccess = function () { resolve(req.result || null); };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        },
+        putTile: function (key, arrayBuffer) {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db || !arrayBuffer) { resolve(false); return; }
+            try {
+              var tx = self.db.transaction('tiles', 'readwrite');
+              tx.objectStore('tiles').put(arrayBuffer, key);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        },
+        countTiles: function () {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db) { resolve(0); return; }
+            try {
+              var tx = self.db.transaction('tiles', 'readonly');
+              var req = tx.objectStore('tiles').count();
+              req.onsuccess = function () { resolve(req.result || 0); };
+              req.onerror = function () { resolve(0); };
+            } catch (e) { resolve(0); }
+          });
+        },
+        clearTiles: function () {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db) { resolve(); return; }
+            try {
+              var tx = self.db.transaction('tiles', 'readwrite');
+              tx.objectStore('tiles').clear();
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { resolve(); };
+            } catch (e) { resolve(); }
+          });
+        },
+        addGpsPoint: function (pt) {
+          var self = this;
+          if (!self.db) return;
+          try {
+            var tx = self.db.transaction('gps_track', 'readwrite');
+            tx.objectStore('gps_track').put(pt);
+          } catch (e) {}
+        },
+        getAllGpsPoints: function () {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db) { resolve([]); return; }
+            try {
+              var tx = self.db.transaction('gps_track', 'readonly');
+              var req = tx.objectStore('gps_track').getAll();
+              req.onsuccess = function () {
+                var arr = req.result || [];
+                arr.sort(function (a, b) { return a.ts - b.ts; });
+                resolve(arr);
+              };
+              req.onerror = function () { resolve([]); };
+            } catch (e) { resolve([]); }
+          });
+        },
+        clearGpsPoints: function () {
+          var self = this;
+          return new Promise(function (resolve) {
+            if (!self.db) { resolve(); return; }
+            try {
+              var tx = self.db.transaction('gps_track', 'readwrite');
+              tx.objectStore('gps_track').clear();
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { resolve(); };
+            } catch (e) { resolve(); }
+          });
+        }
+      };
+
+      /* =====================================================================
+       * 5. APPLICATION STATE
+       * ===================================================================== */
+      var AppState = {
+        stops: JSON.parse(JSON.stringify(DEFAULT_STOPS)),
+        checkins: {},       // stopId -> { ts, mode: 'auto'|'manual', lat, lng }
+        notes: {},          // stopId -> string
+        geofenceRadius: 150,
+        muted: false,
+        iosGuideSeen: false,
+        gpsTrack: [],       // [{ lat, lng, ts, acc }]
+        totalKm: 0,
+        currentPos: null,
+        activeTab: 'map',
+        itinFilterDay: 'all',
+        mapMode: 'maplibre' // 'maplibre' | 'diorama'
+      };
+
+      function loadLocalState() {
+        try {
+          var raw = localStorage.getItem(LS_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.stops) && parsed.stops.length > 0) AppState.stops = parsed.stops;
+          if (parsed.checkins) AppState.checkins = parsed.checkins;
+          if (parsed.notes) AppState.notes = parsed.notes;
+          if (typeof parsed.geofenceRadius === 'number') AppState.geofenceRadius = parsed.geofenceRadius;
+          if (typeof parsed.muted === 'boolean') AppState.muted = parsed.muted;
+          if (typeof parsed.iosGuideSeen === 'boolean') AppState.iosGuideSeen = parsed.iosGuideSeen;
+          SoundFX.muted = AppState.muted;
+        } catch (e) {}
+      }
+
+      function saveLocalState() {
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify({
+            stops: AppState.stops,
+            checkins: AppState.checkins,
+            notes: AppState.notes,
+            geofenceRadius: AppState.geofenceRadius,
+            muted: AppState.muted,
+            iosGuideSeen: AppState.iosGuideSeen
+          }));
+        } catch (e) {}
+      }
+
+      function recomputeTotalKm(track) {
+        var sum = 0;
+        for (var i = 1; i < track.length; i++) {
+          sum += haversineMeters(track[i - 1].lat, track[i - 1].lng, track[i].lat, track[i].lng);
+        }
+        return sum / 1000;
+      }
+
+      function getPlannedRouteCoords() {
+        var coords = [];
+        for (var i = 0; i < AppState.stops.length; i++) {
+          var cur = AppState.stops[i];
+          coords.push([cur.lng, cur.lat]);
+          if (i < AppState.stops.length - 1) {
+            var nxt = AppState.stops[i + 1];
+            var seg = ROUTE_SEGMENTS[cur.id + '->' + nxt.id];
+            if (seg) {
+              for (var j = 0; j < seg.length; j++) {
+                coords.push([seg[j][1], seg[j][0]]);
+              }
+            }
+          }
+        }
+        return coords;
+      }
+
+      /* =====================================================================
+       * 6. CUTE 3D DIORAMA CANVAS ENGINE (FALLBACK + TOGGLE MODE)
+       * ===================================================================== */
+      var Diorama3D = {
+        canvas: null,
+        ctx: null,
+        active: false,
+        rafId: null,
+        centerLat: 10.425,
+        centerLng: 107.285,
+        zoom: 1.0,
+        drag: null,
+        hitZones: [],
+        vespaPos: null, // { lat, lng, bearing }
+        replayTrail: [],
+
+        init: function () {
+          var self = this;
+          this.canvas = document.getElementById('diorama-canvas');
+          if (!this.canvas) return;
+          this.ctx = this.canvas.getContext('2d');
+
+          var pointerDown = function (x, y) {
+            self.drag = { x: x, y: y, moved: false, cLat: self.centerLat, cLng: self.centerLng };
+          };
+          var pointerMove = function (x, y) {
+            if (!self.drag) return;
+            var dx = x - self.drag.x;
+            var dy = y - self.drag.y;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) self.drag.moved = true;
+            var scale = 0.00045 / self.zoom;
+            self.centerLng = self.drag.cLng - dx * scale;
+            self.centerLat = self.drag.cLat + dy * scale;
+          };
+          var pointerUp = function (x, y) {
+            if (self.drag && !self.drag.moved) {
+              self.handleTap(x, y);
+            }
+            self.drag = null;
+          };
+
+          this.canvas.addEventListener('pointerdown', function (e) {
+            var r = self.canvas.getBoundingClientRect();
+            pointerDown(e.clientX - r.left, e.clientY - r.top);
+          });
+          this.canvas.addEventListener('pointermove', function (e) {
+            if (!self.drag) return;
+            var r = self.canvas.getBoundingClientRect();
+            pointerMove(e.clientX - r.left, e.clientY - r.top);
+          });
+          this.canvas.addEventListener('pointerup', function (e) {
+            var r = self.canvas.getBoundingClientRect();
+            pointerUp(e.clientX - r.left, e.clientY - r.top);
+          });
+          this.canvas.addEventListener('wheel', function (e) {
+            e.preventDefault();
+            self.zoom = Math.max(0.25, Math.min(3.5, self.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+          }, { passive: false });
+        },
+        setActive: function (flag) {
+          this.active = flag;
+          var wrap = document.getElementById('diorama-wrap');
+          if (wrap) wrap.classList.toggle('active', flag);
+          if (flag && !this.rafId) this.loop();
+        },
+        focusOn: function (lat, lng, z) {
+          this.centerLat = lat;
+          this.centerLng = lng;
+          if (z) this.zoom = z;
+        },
+        project: function (lat, lng, w, h) {
+          // Slight isometric squash & diagonal feel
+          var scale = 2200 * this.zoom;
+          var dx = (lng - this.centerLng) * scale;
+          var dy = (this.centerLat - lat) * scale * 1.12;
+          return { x: w * 0.5 + dx, y: h * 0.48 + dy };
+        },
+        handleTap: function (x, y) {
+          for (var i = this.hitZones.length - 1; i >= 0; i--) {
+            var hz = this.hitZones[i];
+            var dist = Math.hypot(x - hz.x, y - hz.y);
+            if (dist < 28) {
+              SoundFX.pop();
+              UIController.openStopSheet(hz.id);
+              return;
+            }
+          }
+        },
+        loop: function () {
+          var self = this;
+          if (!self.active) { self.rafId = null; return; }
+          self.draw();
+          self.rafId = requestAnimationFrame(function () { self.loop(); });
+        },
+        draw: function () {
+          if (!this.canvas || !this.ctx) return;
+          var dpr = window.devicePixelRatio || 1;
+          var rect = this.canvas.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          if (this.canvas.width !== Math.round(rect.width * dpr) || this.canvas.height !== Math.round(rect.height * dpr)) {
+            this.canvas.width = Math.round(rect.width * dpr);
+            this.canvas.height = Math.round(rect.height * dpr);
+          }
+          var ctx = this.ctx;
+          var w = rect.width;
+          var h = rect.height;
+          ctx.save();
+          ctx.scale(dpr, dpr);
+
+          // 1. Pastel Ocean Backdrop
+          var seaGrad = ctx.createLinearGradient(0, 0, w, h);
+          seaGrad.addColorStop(0, '#9BEBF9');
+          seaGrad.addColorStop(0.55, '#68D2EB');
+          seaGrad.addColorStop(1, '#48BFE3');
+          ctx.fillStyle = seaGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          var t = Date.now() * 0.0016;
+          // Animated ocean sparkles & wave arcs
+          ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          for (var i = 0; i < 9; i++) {
+            var wx = ((i * 110 + t * 22) % (w + 80)) - 40;
+            var wy = h * 0.25 + (i * 73) % (h * 0.7);
+            ctx.beginPath();
+            ctx.moveTo(wx, wy);
+            ctx.quadraticCurveTo(wx + 16, wy - 5, wx + 32, wy);
+            ctx.stroke();
+          }
+
+          // 2. Stylized Clay Mainland & Coastline Polygon (Phước Hải -> Long Hải -> Phú Mỹ -> Long Thành)
+          var coastLatLng = [
+            [10.95, 106.75], [10.95, 107.45], [10.46, 107.45],
+            [10.452, 107.326], [10.435, 107.305], [10.418, 107.289],
+            [10.396, 107.269], [10.379, 107.258], [10.365, 107.228],
+            [10.415, 107.120], [10.560, 107.010], [10.750, 106.820]
+          ];
+          // Clay 3D thickness rim underneath land
+          ctx.fillStyle = '#E8BE68';
+          ctx.beginPath();
+          coastLatLng.forEach(function (pt, idx) {
+            var p = Diorama3D.project(pt[0], pt[1], w, h);
+            if (idx === 0) ctx.moveTo(p.x, p.y + 10);
+            else ctx.lineTo(p.x, p.y + 10);
+          });
+          ctx.closePath();
+          ctx.fill();
+
+          // Warm sandy shore
+          ctx.fillStyle = '#FFE7A8';
+          ctx.beginPath();
+          coastLatLng.forEach(function (pt, idx) {
+            var p = Diorama3D.project(pt[0], pt[1], w, h);
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fill();
+
+          // Mint inland terrain patch
+          var inlandLatLng = [
+            [10.95, 106.78], [10.95, 107.42], [10.47, 107.42],
+            [10.456, 107.318], [10.425, 107.284], [10.388, 107.246],
+            [10.376, 107.226], [10.425, 107.125], [10.575, 107.025], [10.76, 106.84]
+          ];
+          ctx.fillStyle = '#B8F2C6';
+          ctx.beginPath();
+          inlandLatLng.forEach(function (pt, idx) {
+            var p = Diorama3D.project(pt[0], pt[1], w, h);
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fill();
+
+          // 3. Cute 3D Clay Mountain Domes (Núi Minh Đạm & Núi Thị Vải)
+          var hills = [
+            { lat: 10.388, lng: 107.244, r: 28, name: 'Núi Minh Đạm' },
+            { lat: 10.592, lng: 107.095, r: 34, name: 'Núi Thị Vải' }
+          ];
+          hills.forEach(function (hl) {
+            var p = Diorama3D.project(hl.lat, hl.lng, w, h);
+            var rr = hl.r * Math.max(0.65, this.zoom);
+            ctx.fillStyle = '#6AD998';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rr, Math.PI, 0);
+            ctx.lineTo(p.x + rr, p.y + 4);
+            ctx.quadraticCurveTo(p.x, p.y + 12, p.x - rr, p.y + 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.6)';
+            ctx.beginPath();
+            ctx.arc(p.x - rr * 0.25, p.y - rr * 0.48, rr * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+          }, this);
+
+          // 4. Planned Pastel Dashed Route
+          var route = getPlannedRouteCoords();
+          if (route.length > 1) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            route.forEach(function (c, idx) {
+              var p = Diorama3D.project(c[1], c[0], w, h);
+              if (idx === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            });
+            ctx.stroke();
+
+            ctx.strokeStyle = '#FF8FA3';
+            ctx.lineWidth = 3.5;
+            ctx.setLineDash([8, 7]);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 5. Live GPS or Replay Trail
+          var trail = (this.replayTrail && this.replayTrail.length > 1)
+            ? this.replayTrail
+            : AppState.gpsTrack.map(function (g) { return [g.lng, g.lat]; });
+          if (trail.length > 1) {
+            ctx.save();
+            ctx.strokeStyle = '#2FA8CC';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            trail.forEach(function (c, idx) {
+              var p = Diorama3D.project(c[1], c[0], w, h);
+              if (idx === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            });
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 6. Stop Clay Pedestals + Collision-free Labels
+          this.hitZones = [];
+          var labelBoxes = [];
+          for (var sIdx = 0; sIdx < AppState.stops.length; sIdx++) {
+            var st = AppState.stops[sIdx];
+            var sp = this.project(st.lat, st.lng, w, h);
+            if (sp.x < -50 || sp.x > w + 50 || sp.y < -50 || sp.y > h + 50) continue;
+
+            var checked = !!AppState.checkins[st.id];
+            var bob = Math.sin(t * 2 + sIdx) * 3.5;
+
+            // Shadow
+            ctx.fillStyle = 'rgba(62,47,68,0.22)';
+            ctx.beginPath();
+            ctx.ellipse(sp.x, sp.y + 4, 14, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Clay token
+            ctx.fillStyle = checked ? '#5CD68D' : (st.day === 26 ? '#FF8FA3' : st.day === 27 ? '#58CBE6' : '#B89EF5');
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y - 12 + bob, 14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+
+            // Index number
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 11px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(sIdx + 1), sp.x, sp.y - 12 + bob);
+
+            // Tiny label pill (skip if overlapping an existing label)
+            ctx.font = '700 10.5px Quicksand, sans-serif';
+            var labelText = st.name.length > 18 ? st.name.slice(0, 17) + '…' : st.name;
+            var tw = ctx.measureText(labelText).width + 12;
+            var lx = sp.x - tw / 2;
+            var ly = sp.y - 38 + bob;
+            var collides = labelBoxes.some(function (b) {
+              return !(lx + tw < b.x - 4 || lx > b.x + b.w + 4 || ly + 16 < b.y - 2 || ly > b.y + 18);
+            });
+            if (!collides) {
+              labelBoxes.push({ x: lx, y: ly, w: tw });
+              ctx.fillStyle = 'rgba(255,253,247,0.95)';
+              ctx.beginPath();
+              if (ctx.roundRect) ctx.roundRect(lx, ly, tw, 16, 8);
+              else ctx.rect(lx, ly, tw, 16);
+              ctx.fill();
+              ctx.fillStyle = '#3E2F44';
+              ctx.fillText(labelText, sp.x, ly + 8);
+            }
+
+            this.hitZones.push({ id: st.id, x: sp.x, y: sp.y - 12 });
+          }
+
+          // 7. Animated Vespa Dot in Diorama
+          var vPos = this.vespaPos || (AppState.currentPos ? { lat: AppState.currentPos.lat, lng: AppState.currentPos.lng } : null);
+          if (vPos) {
+            var vp = this.project(vPos.lat, vPos.lng, w, h);
+            var vbob = Math.sin(t * 7) * 2;
+            ctx.fillStyle = '#FF6B8B';
+            ctx.beginPath();
+            ctx.arc(vp.x, vp.y - 6 + vbob, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+            ctx.fillStyle = '#FFF9EC';
+            ctx.beginPath();
+            ctx.arc(vp.x, vp.y - 6 + vbob, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+      };
+
+      /* =====================================================================
+       * 7. MAPLIBRE 3D TILTED MAP + OFFLINE TILE PROTOCOL
+       * ===================================================================== */
+      var blankTileCache = null;
+      function makeFallbackPastelTile() {
+        if (blankTileCache) return Promise.resolve(blankTileCache);
+        return new Promise(function (resolve) {
+          try {
+            var c = document.createElement('canvas');
+            c.width = 256; c.height = 256;
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#EBF8FA';
+            ctx.fillRect(0, 0, 256, 256);
+            ctx.strokeStyle = 'rgba(123, 223, 242, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, 128); ctx.lineTo(256, 128);
+            ctx.moveTo(128, 0); ctx.lineTo(128, 256);
+            ctx.stroke();
+            c.toBlob(function (blob) {
+              if (!blob) { resolve(new ArrayBuffer(0)); return; }
+              blob.arrayBuffer().then(function (buf) {
+                blankTileCache = buf;
+                resolve(buf);
+              });
+            }, 'image/png');
+          } catch (e) {
+            resolve(new ArrayBuffer(0));
+          }
+        });
+      }
+
+      var MapController = {
+        map: null,
+        ready: false,
+        markers: {},
+        vehicleMarker: null,
+        vehicleInnerEl: null,
+
+        init: function () {
+          var self = this;
+          Diorama3D.init();
+
+          if (typeof window.maplibregl === 'undefined') {
+            self.switchMode('diorama', true);
+            return;
+          }
+
+          try {
+            maplibregl.addProtocol('cached', async function (params, abortController) {
+              var tileKey = params.url.replace('cached://', '');
+              var dbKey = 'esri/' + tileKey;
+              // 1. Try IndexedDB first
+              var cachedBuf = await StorageDB.getTile(dbKey);
+              if (cachedBuf) {
+                return { data: cachedBuf };
+              }
+              // 2. If online, fetch Esri World Street Map (fallback OSM)
+              if (navigator.onLine) {
+                var parts = tileKey.split('/');
+                var z = parts[0], x = parts[1], y = parts[2];
+                var urls = [
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x,
+                  'https://tile.openstreetmap.org/' + tileKey + '.png'
+                ];
+                for (var u = 0; u < urls.length; u++) {
+                  try {
+                    var resp = await fetch(urls[u], { signal: abortController.signal, mode: 'cors' });
+                    if (resp.ok) {
+                      var buf = await resp.arrayBuffer();
+                      StorageDB.putTile(dbKey, buf);
+                      return { data: buf };
+                    }
+                  } catch (err) {
+                    if (err && err.name === 'AbortError') throw err;
+                  }
+                }
+              }
+              // 3. Graceful pastel offline fallback tile
+              var fallback = await makeFallbackPastelTile();
+              return { data: fallback };
+            });
+
+            this.map = new maplibregl.Map({
+              container: 'map-container',
+              center: [107.289, 10.415],
+              zoom: 12.6,
+              pitch: 56,
+              bearing: -16,
+              maxPitch: 70,
+              attributionControl: false,
+              style: {
+                version: 8,
+                sources: {
+                  pastelTiles: {
+                    type: 'raster',
+                    tiles: ['cached://{z}/{x}/{y}'],
+                    tileSize: 256,
+                    maxzoom: 18
+                  }
+                },
+                layers: [
+                  {
+                    id: 'pastel-base',
+                    type: 'raster',
+                    source: 'pastelTiles',
+                    paint: { 'raster-fade-duration': 200 }
+                  }
+                ]
+              }
+            });
+
+            this.map.on('load', function () {
+              self.ready = true;
+              self.setupLayers();
+              self.syncStopMarkers();
+              self.updateRouteSources();
+              self.initVehicleMarker();
+              var updateZoomClass = function () {
+                var el = document.getElementById('map-container');
+                if (el && self.map) el.classList.toggle('zoomed-in', self.map.getZoom() >= 13.8);
+              };
+              self.map.on('zoom', updateZoomClass);
+              updateZoomClass();
+            });
+
+            this.map.on('error', function () {
+              // Keep running gracefully; if style failed completely without ready, use diorama
+              if (!self.ready) {
+                self.switchMode('diorama', true);
+              }
+            });
+          } catch (e) {
+            self.switchMode('diorama', true);
+          }
+        },
+
+        setupLayers: function () {
+          var map = this.map;
+          map.addSource('geofences', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('planned-route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('live-gps', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('replay-trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+
+          map.addLayer({
+            id: 'geofence-fill',
+            type: 'fill',
+            source: 'geofences',
+            paint: {
+              'fill-color': ['case', ['get', 'checked'], '#5CD68D', '#FF8FA3'],
+              'fill-opacity': 0.14
+            }
+          });
+
+          map.addLayer({
+            id: 'geofence-line',
+            type: 'line',
+            source: 'geofences',
+            paint: {
+              'line-color': ['case', ['get', 'checked'], '#2DA862', '#FF6B8B'],
+              'line-width': 2,
+              'line-dasharray': [2, 2],
+              'line-opacity': 0.65
+            }
+          });
+
+          map.addLayer({
+            id: 'planned-route-casing',
+            type: 'line',
+            source: 'planned-route',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#FFFDF7', 'line-width': 8, 'line-opacity': 0.88 }
+          });
+
+          map.addLayer({
+            id: 'planned-route-line',
+            type: 'line',
+            source: 'planned-route',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#FF8FA3',
+              'line-width': 4.5,
+              'line-dasharray': [2, 1.8]
+            }
+          });
+
+          map.addLayer({
+            id: 'live-gps-casing',
+            type: 'line',
+            source: 'live-gps',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#FFFFFF', 'line-width': 9, 'line-opacity': 0.9 }
+          });
+
+          map.addLayer({
+            id: 'live-gps-line',
+            type: 'line',
+            source: 'live-gps',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#2FA8CC', 'line-width': 5.5 }
+          });
+
+          map.addLayer({
+            id: 'replay-trail-casing',
+            type: 'line',
+            source: 'replay-trail',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#FFFFFF', 'line-width': 10, 'line-opacity': 0.92 }
+          });
+
+          map.addLayer({
+            id: 'replay-trail-line',
+            type: 'line',
+            source: 'replay-trail',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#FF6B8B', 'line-width': 6 }
+          });
+        },
+
+        updateRouteSources: function () {
+          if (!this.ready || !this.map) return;
+          var plannedCoords = getPlannedRouteCoords();
+          var pSrc = this.map.getSource('planned-route');
+          if (pSrc) {
+            pSrc.setData({
+              type: 'Feature',
+              geometry: { type: 'LineString', coordinates: plannedCoords }
+            });
+          }
+
+          var gFeatures = AppState.stops.map(function (st) {
+            return {
+              type: 'Feature',
+              properties: { id: st.id, checked: !!AppState.checkins[st.id] },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [buildCircleGeoJSON(st.lng, st.lat, AppState.geofenceRadius)]
+              }
+            };
+          });
+          var gSrc = this.map.getSource('geofences');
+          if (gSrc) gSrc.setData({ type: 'FeatureCollection', features: gFeatures });
+
+          var gpsCoords = AppState.gpsTrack.map(function (p) { return [p.lng, p.lat]; });
+          var lSrc = this.map.getSource('live-gps');
+          if (lSrc) {
+            lSrc.setData({
+              type: 'Feature',
+              geometry: { type: 'LineString', coordinates: gpsCoords }
+            });
+          }
+        },
+
+        updateReplayTrail: function (coords) {
+          Diorama3D.replayTrail = coords || [];
+          if (!this.ready || !this.map) return;
+          var rSrc = this.map.getSource('replay-trail');
+          if (rSrc) {
+            rSrc.setData({
+              type: 'Feature',
+              geometry: { type: 'LineString', coordinates: coords || [] }
+            });
+          }
+        },
+
+        syncStopMarkers: function () {
+          var self = this;
+          if (!this.ready || !this.map) return;
+          Object.keys(this.markers).forEach(function (k) {
+            self.markers[k].remove();
+          });
+          this.markers = {};
+
+          var nextStop = UIController.getNextUncheckedStop();
+          AppState.stops.forEach(function (st, idx) {
+            var checked = !!AppState.checkins[st.id];
+            var wrap = document.createElement('div');
+            wrap.className = 'clay-pin-wrap' + (nextStop && nextStop.id === st.id ? ' is-next' : '');
+            var delay = (idx % 5) * 0.35;
+
+            var lbl = document.createElement('div');
+            lbl.className = 'clay-pin-label';
+            lbl.textContent = st.name;
+
+            var body = document.createElement('div');
+            body.className = 'clay-pin-body day-' + st.day + (checked ? ' checked' : '');
+            body.style.animationDelay = delay + 's';
+            body.innerHTML = (ICONS_3D[st.cat] || ICONS_3D.scenic)(30);
+
+            var num = document.createElement('div');
+            num.className = 'clay-pin-num';
+            num.textContent = String(idx + 1);
+            body.appendChild(num);
+
+            if (checked) {
+              var badge = document.createElement('div');
+              badge.className = 'clay-pin-badge';
+              badge.innerHTML = UI_ICONS.check;
+              body.appendChild(badge);
+            }
+
+            var shadow = document.createElement('div');
+            shadow.className = 'clay-pin-shadow';
+            shadow.style.animationDelay = delay + 's';
+
+            wrap.appendChild(lbl);
+            wrap.appendChild(body);
+            wrap.appendChild(shadow);
+
+            wrap.addEventListener('click', function (e) {
+              e.stopPropagation();
+              SoundFX.pop();
+              UIController.openStopSheet(st.id);
+            });
+
+            var m = new maplibregl.Marker({ element: wrap, anchor: 'bottom' })
+              .setLngLat([st.lng, st.lat])
+              .addTo(self.map);
+            self.markers[st.id] = m;
+          });
+        },
+
+        initVehicleMarker: function () {
+          if (!this.ready || !this.map) return;
+          if (this.vehicleMarker) return;
+          var el = document.createElement('div');
+          el.className = 'vespa-marker';
+          el.style.display = 'none';
+          var inner = document.createElement('div');
+          inner.className = 'vespa-inner';
+          inner.innerHTML = ICONS_3D.vespa(48);
+          el.appendChild(inner);
+          this.vehicleInnerEl = inner;
+          this.vehicleMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
+            .setLngLat([107.3191, 10.4497])
+            .addTo(this.map);
+        },
+
+        setVehiclePosition: function (lat, lng, bearing, visible) {
+          Diorama3D.vespaPos = visible ? { lat: lat, lng: lng, bearing: bearing || 0 } : null;
+          if (!this.vehicleMarker) return;
+          var el = this.vehicleMarker.getElement();
+          el.style.display = visible ? 'flex' : 'none';
+          if (visible) {
+            this.vehicleMarker.setLngLat([lng, lat]);
+            if (this.vehicleInnerEl && typeof bearing === 'number') {
+              // Flip horizontally when heading west
+              var flip = (bearing > 180) ? -1 : 1;
+              this.vehicleInnerEl.style.transform = 'scaleX(' + flip + ')';
+            }
+          }
+        },
+
+        flyTo: function (lat, lng, zoom, pitch, bearing) {
+          Diorama3D.focusOn(lat, lng, zoom ? (zoom > 13 ? 1.5 : 0.75) : 1.1);
+          if (this.ready && this.map) {
+            this.map.flyTo({
+              center: [lng, lat],
+              zoom: zoom || 14.5,
+              pitch: typeof pitch === 'number' ? pitch : 58,
+              bearing: typeof bearing === 'number' ? bearing : -12,
+              duration: 900
+            });
+          }
+        },
+
+        jumpCamera: function (lat, lng, zoom, pitch, bearing) {
+          Diorama3D.focusOn(lat, lng, zoom && zoom < 12 ? 0.48 : 1.15);
+          if (this.ready && this.map) {
+            this.map.jumpTo({
+              center: [lng, lat],
+              zoom: zoom || 13.8,
+              pitch: typeof pitch === 'number' ? pitch : 58,
+              bearing: typeof bearing === 'number' ? bearing : -14
+            });
+          }
+        },
+
+        switchMode: function (mode, silent) {
+          AppState.mapMode = mode;
+          var isDiorama = (mode === 'diorama');
+          Diorama3D.setActive(isDiorama);
+          var lbl = document.getElementById('map-mode-label');
+          if (lbl) lbl.textContent = isDiorama ? '3D Map' : 'Mô hình';
+          if (!isDiorama && this.map) {
+            var self = this;
+            requestAnimationFrame(function () { self.map.resize(); });
+          }
+          if (!silent) {
+            showBannerToast(isDiorama ? 'Đã chuyển sang Mô hình đất sét 3D' : 'Đã chuyển sang Bản đồ nghiêng 3D');
+          }
+        }
+      };
+
+      /* =====================================================================
+       * 8. LIVE GPS TRACKING, GEOFENCING & WAKE LOCK
+       * ===================================================================== */
+      var GpsEngine = {
+        watchId: null,
+        active: false,
+        wakeLock: null,
+
+        requestWakeLock: async function () {
+          if (!('wakeLock' in navigator)) return;
+          try {
+            this.wakeLock = await navigator.wakeLock.request('screen');
+            var wb = document.getElementById('wake-badge');
+            if (wb) wb.classList.add('active');
+            var self = this;
+            this.wakeLock.addEventListener('release', function () {
+              self.wakeLock = null;
+              var el = document.getElementById('wake-badge');
+              if (el) el.classList.remove('active');
+            });
+          } catch (e) {}
+        },
+
+        releaseWakeLock: function () {
+          if (this.wakeLock) {
+            try { this.wakeLock.release(); } catch (e) {}
+            this.wakeLock = null;
+          }
+          var wb = document.getElementById('wake-badge');
+          if (wb) wb.classList.remove('active');
+        },
+
+        toggle: function () {
+          if (this.active) this.stop();
+          else this.start();
+        },
+
+        start: function () {
+          if (!navigator.geolocation) {
+            showBannerToast('Trình duyệt không hỗ trợ GPS, hãy dùng nút Demo!');
+            return;
+          }
+          var self = this;
+          this.active = true;
+          this.updateButtonUI();
+          this.requestWakeLock();
+          showBannerToast('Đang bắt tín hiệu GPS Phước Hải...');
+
+          this.watchId = navigator.geolocation.watchPosition(
+            function (pos) { self.onPosition(pos); },
+            function (err) {
+              var stateEl = document.getElementById('hud-gps-state');
+              if (stateEl) stateEl.textContent = 'Lỗi GPS';
+              showBannerToast(err.code === 1 ? 'Vui lòng cấp quyền Vị trí để ghi lộ trình!' : 'Đang tìm sóng GPS...');
+            },
+            { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+          );
+        },
+
+        stop: function () {
+          if (this.watchId !== null && navigator.geolocation) {
+            navigator.geolocation.clearWatch(this.watchId);
+          }
+          this.watchId = null;
+          this.active = false;
+          this.releaseWakeLock();
+          this.updateButtonUI();
+          showBannerToast('Đã tạm dừng ghi GPS (dữ liệu đã lưu an toàn)');
+        },
+
+        updateButtonUI: function () {
+          var btn = document.getElementById('btn-gps-toggle');
+          var lbl = document.getElementById('gps-btn-label');
+          var st = document.getElementById('hud-gps-state');
+          if (btn && lbl) {
+            lbl.textContent = this.active ? 'Dừng GPS' : 'Bật GPS';
+            btn.classList.toggle('mint', this.active);
+            btn.classList.toggle('primary', !this.active);
+          }
+          if (st && !this.active) st.textContent = 'GPS nghỉ';
+        },
+
+        onPosition: function (pos) {
+          var lat = pos.coords.latitude;
+          var lng = pos.coords.longitude;
+          var acc = pos.coords.accuracy || 20;
+          var speedKmh = pos.coords.speed ? Math.round(pos.coords.speed * 3.6) : 0;
+
+          var stateEl = document.getElementById('hud-gps-state');
+          if (stateEl) stateEl.textContent = '±' + Math.round(acc) + 'm';
+          var spdEl = document.getElementById('hud-speed');
+          if (spdEl) spdEl.textContent = speedKmh + ' km/h';
+
+          // Filter extreme jitter if already tracking
+          if (AppState.gpsTrack.length > 0 && acc > 90) return;
+
+          var prev = AppState.gpsTrack[AppState.gpsTrack.length - 1];
+          var bearing = prev ? computeBearing(prev.lat, prev.lng, lat, lng) : 0;
+          var distFromPrev = prev ? haversineMeters(prev.lat, prev.lng, lat, lng) : 999;
+
+          AppState.currentPos = { lat: lat, lng: lng, ts: Date.now(), acc: acc };
+          MapController.setVehiclePosition(lat, lng, bearing, true);
+
+          if (!prev || distFromPrev >= 6) {
+            var pt = { lat: lat, lng: lng, ts: Date.now(), acc: acc };
+            AppState.gpsTrack.push(pt);
+            StorageDB.addGpsPoint(pt);
+            AppState.totalKm = recomputeTotalKm(AppState.gpsTrack);
+            MapController.updateRouteSources();
+            if (AppState.gpsTrack.length === 1) {
+              MapController.flyTo(lat, lng, 15, 56, -15);
+            }
+          }
+
+          this.checkGeofences(lat, lng);
+          UIController.refreshStats();
+        },
+
+        checkGeofences: function (lat, lng) {
+          for (var i = 0; i < AppState.stops.length; i++) {
+            var st = AppState.stops[i];
+            if (AppState.checkins[st.id]) continue;
+            var d = haversineMeters(lat, lng, st.lat, st.lng);
+            if (d <= AppState.geofenceRadius) {
+              UIController.performCheckin(st.id, 'auto', true);
+              break;
+            }
+          }
+        }
+      };
+
+      /* =====================================================================
+       * 9. VERTICAL VIDEO REPLAY & DEMO ENGINE
+       * ===================================================================== */
+      var ReplayEngine = {
+        active: false,
+        playing: false,
+        mode: 'demo',     // 'demo' | 'gps'
+        scope: 'all',     // 'all' | '26' | '27' | '28'
+        speed: 2,
+        progress: 0,      // 0..1
+        points: [],       // [{ lat, lng, day, timeStr, stopId, cumKm }]
+        totalDistKm: 0,
+        lastTime: 0,
+        rafId: null,
+        triggeredStops: {},
+        toastTimer: null,
+        cleanMode: false,
+
+        buildDataset: function (mode, scope) {
+          var filteredStops = AppState.stops.filter(function (st) {
+            return scope === 'all' || String(st.day) === String(scope);
+          });
+          if (filteredStops.length === 0) filteredStops = AppState.stops;
+
+          if (mode === 'gps' && AppState.gpsTrack.length >= 2) {
+            var pts = [];
+            var accKm = 0;
+            for (var i = 0; i < AppState.gpsTrack.length; i++) {
+              var g = AppState.gpsTrack[i];
+              if (i > 0) {
+                accKm += haversineMeters(AppState.gpsTrack[i - 1].lat, AppState.gpsTrack[i - 1].lng, g.lat, g.lng) / 1000;
+              }
+              // Match nearest stop within 250m
+              var nearStop = null;
+              for (var s = 0; s < filteredStops.length; s++) {
+                if (haversineMeters(g.lat, g.lng, filteredStops[s].lat, filteredStops[s].lng) < 250) {
+                  nearStop = filteredStops[s];
+                  break;
+                }
+              }
+              pts.push({
+                lat: g.lat,
+                lng: g.lng,
+                day: nearStop ? nearStop.day : 27,
+                timeStr: formatClock(g.ts),
+                stop: nearStop,
+                cumKm: accKm
+              });
+            }
+            this.points = pts;
+            this.totalDistKm = accKm;
+            return;
+          }
+
+          // Build rich simulated route through stops + coastal/highway waypoints
+          var rawWaypoints = [];
+          for (var k = 0; k < filteredStops.length; k++) {
+            var cur = filteredStops[k];
+            var startMin = this.parseStartMinutes(cur.time);
+            rawWaypoints.push({ lat: cur.lat, lng: cur.lng, day: cur.day, mins: startMin, stop: cur });
+            if (k < filteredStops.length - 1) {
+              var nxt = filteredStops[k + 1];
+              var seg = ROUTE_SEGMENTS[cur.id + '->' + nxt.id] || [];
+              var nxtMin = this.parseStartMinutes(nxt.time);
+              for (var w = 0; w < seg.length; w++) {
+                var frac = (w + 1) / (seg.length + 1);
+                rawWaypoints.push({
+                  lat: seg[w][0],
+                  lng: seg[w][1],
+                  day: cur.day,
+                  mins: Math.round(startMin + (nxtMin - startMin) * frac),
+                  stop: null
+                });
+              }
+            }
+          }
+
+          // Densify path into smooth evenly-spaced interpolation nodes
+          var dense = [];
+          var cum = 0;
+          for (var r = 0; r < rawWaypoints.length; r++) {
+            var a = rawWaypoints[r];
+            if (r === 0) {
+              dense.push({ lat: a.lat, lng: a.lng, day: a.day, timeStr: this.minsToClock(a.mins), stop: a.stop, cumKm: 0 });
+              continue;
+            }
+            var prev = rawWaypoints[r - 1];
+            var segMeters = haversineMeters(prev.lat, prev.lng, a.lat, a.lng);
+            var steps = Math.max(4, Math.min(35, Math.round(segMeters / 220)));
+            for (var stp = 1; stp <= steps; stp++) {
+              var f = stp / steps;
+              var iLat = prev.lat + (a.lat - prev.lat) * f;
+              var iLng = prev.lng + (a.lng - prev.lng) * f;
+              var lastD = dense[dense.length - 1];
+              cum += haversineMeters(lastD.lat, lastD.lng, iLat, iLng) / 1000;
+              var mVal = Math.round(prev.mins + (a.mins - prev.mins) * f);
+              dense.push({
+                lat: iLat,
+                lng: iLng,
+                day: stp === steps ? a.day : prev.day,
+                timeStr: this.minsToClock(mVal),
+                stop: stp === steps ? a.stop : null,
+                cumKm: cum
+              });
+            }
+          }
+          this.points = dense;
+          this.totalDistKm = cum;
+        },
+
+        parseStartMinutes: function (timeStr) {
+          var m = (timeStr || '').match(/(\d{1,2}):(\d{2})/);
+          if (!m) return 9 * 60;
+          return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        },
+
+        minsToClock: function (mins) {
+          var norm = ((mins % 1440) + 1440) % 1440;
+          var hh = String(Math.floor(norm / 60)).padStart(2, '0');
+          var mm = String(norm % 60).padStart(2, '0');
+          return hh + ':' + mm;
+        },
+
+        start: function (mode, scope) {
+          this.mode = mode || 'demo';
+          this.scope = scope || 'all';
+          if (this.mode === 'gps' && AppState.gpsTrack.length < 2) {
+            showBannerToast('Chưa có vệt GPS thực tế — đang phát mô phỏng cung đường chuẩn!');
+          }
+          this.buildDataset(this.mode, this.scope);
+          this.active = true;
+          this.playing = true;
+          this.progress = 0;
+          this.triggeredStops = {};
+          this.cleanMode = false;
+          this.lastTime = performance.now();
+
+          UIController.switchTab('map');
+          document.getElementById('app-shell').classList.add('replay-mode');
+          var studio = document.getElementById('replay-studio');
+          studio.classList.add('active');
+          studio.classList.remove('clean-rec');
+          document.getElementById('replay-dock').classList.remove('rec-hidden');
+          document.getElementById('replay-mode-tag').textContent =
+            (this.mode === 'gps' && AppState.gpsTrack.length >= 2) ? 'GPS Thực Tế' : 'Demo 3N2Đ';
+
+          var scopeBtns = document.querySelectorAll('#replay-scope-row .day-pill');
+          scopeBtns.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-scope') === ReplayEngine.scope);
+          });
+
+          GpsEngine.requestWakeLock();
+          this.updatePlayPauseBtn();
+          this.renderFrame(true);
+          this.loop();
+        },
+
+        stop: function () {
+          this.active = false;
+          this.playing = false;
+          if (this.rafId) cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+          document.getElementById('app-shell').classList.remove('replay-mode');
+          var studio = document.getElementById('replay-studio');
+          studio.classList.remove('active', 'clean-rec');
+          MapController.updateReplayTrail([]);
+          if (!GpsEngine.active) {
+            GpsEngine.releaseWakeLock();
+            if (!AppState.currentPos) MapController.setVehiclePosition(0, 0, 0, false);
+          }
+        },
+
+        togglePlay: function () {
+          if (this.progress >= 1) {
+            this.progress = 0;
+            this.triggeredStops = {};
+          }
+          this.playing = !this.playing;
+          this.lastTime = performance.now();
+          this.updatePlayPauseBtn();
+          if (this.playing && !this.rafId) this.loop();
+        },
+
+        restart: function () {
+          this.progress = 0;
+          this.triggeredStops = {};
+          this.playing = true;
+          this.lastTime = performance.now();
+          this.updatePlayPauseBtn();
+          this.renderFrame(true);
+          if (!this.rafId) this.loop();
+        },
+
+        cycleSpeed: function () {
+          var speeds = [1, 2, 4];
+          var idx = speeds.indexOf(this.speed);
+          this.speed = speeds[(idx + 1) % speeds.length];
+          document.getElementById('btn-replay-speed').textContent = this.speed + 'x';
+          SoundFX.pop();
+        },
+
+        setCleanMode: function (flag) {
+          this.cleanMode = flag;
+          document.getElementById('replay-studio').classList.toggle('clean-rec', flag);
+          document.getElementById('replay-dock').classList.toggle('rec-hidden', flag);
+        },
+
+        updatePlayPauseBtn: function () {
+          var ico = document.getElementById('ico-playpause');
+          var lbl = document.getElementById('lbl-playpause');
+          if (ico) ico.innerHTML = this.playing ? UI_ICONS.pause : UI_ICONS.play;
+          if (lbl) lbl.textContent = this.playing ? 'Tạm dừng' : (this.progress >= 1 ? 'Xem lại' : 'Tiếp tục');
+        },
+
+        loop: function () {
+          var self = this;
+          if (!self.active) { self.rafId = null; return; }
+          var now = performance.now();
+          var dt = Math.min(0.08, (now - self.lastTime) / 1000);
+          self.lastTime = now;
+
+          if (self.playing) {
+            var durationSec = 26 / self.speed;
+            self.progress = Math.min(1, self.progress + dt / durationSec);
+            self.renderFrame(false);
+            if (self.progress >= 1) {
+              self.playing = false;
+              self.updatePlayPauseBtn();
+              ConfettiFX.burst(65);
+              SoundFX.celebrate();
+            }
+          }
+          self.rafId = requestAnimationFrame(function () { self.loop(); });
+        },
+
+        renderFrame: function (forceJump) {
+          if (!this.points || this.points.length === 0) return;
+          var idxFloat = this.progress * (this.points.length - 1);
+          var i0 = Math.floor(idxFloat);
+          var i1 = Math.min(this.points.length - 1, i0 + 1);
+          var t = idxFloat - i0;
+          var p0 = this.points[i0];
+          var p1 = this.points[i1];
+
+          var lat = p0.lat + (p1.lat - p0.lat) * t;
+          var lng = p0.lng + (p1.lng - p0.lng) * t;
+          var km = p0.cumKm + (p1.cumKm - p0.cumKm) * t;
+          var bearing = (i0 !== i1) ? computeBearing(p0.lat, p0.lng, p1.lat, p1.lng) : 0;
+
+          // Update trail behind scooter
+          var trailCoords = [];
+          for (var j = 0; j <= i0; j++) {
+            trailCoords.push([this.points[j].lng, this.points[j].lat]);
+          }
+          trailCoords.push([lng, lat]);
+          MapController.updateReplayTrail(trailCoords);
+          MapController.setVehiclePosition(lat, lng, bearing, true);
+
+          // Dynamic cinematic zoom: closer inside Phuoc Hai town, wider along QL51 highway
+          var isHighway = lat > 10.48;
+          var camZoom = isHighway ? 11.4 : 13.8;
+          var camBearing = (bearing * 0.18 - 18);
+          MapController.jumpCamera(lat, lng, camZoom, 58, camBearing);
+
+          // Update Story Telemetry Card
+          document.getElementById('replay-scrubber').value = String(Math.round(this.progress * 1000));
+          document.getElementById('replay-day-pill').textContent = 'NGÀY ' + p0.day;
+          document.getElementById('replay-clock').textContent = p0.timeStr;
+          document.getElementById('replay-km').textContent = km.toFixed(1) + ' km';
+
+          // Find current or most recent stop passed
+          var activeStop = null;
+          var passedCount = 0;
+          for (var k = 0; k <= i0; k++) {
+            if (this.points[k].stop) {
+              activeStop = this.points[k].stop;
+              passedCount++;
+              if (!this.triggeredStops[activeStop.id] && !forceJump) {
+                this.triggeredStops[activeStop.id] = true;
+                this.showStopToast(activeStop);
+              }
+            }
+          }
+          if (!activeStop) activeStop = AppState.stops[0];
+
+          document.getElementById('replay-stop-name').textContent = activeStop.name;
+          document.getElementById('replay-story-icon').innerHTML = (ICONS_3D[activeStop.cat] || ICONS_3D.scenic)(32);
+          document.getElementById('replay-checkins').textContent = passedCount + '/' + AppState.stops.length + ' điểm';
+        },
+
+        showStopToast: function (stop) {
+          var toast = document.getElementById('replay-toast');
+          var ico = document.getElementById('replay-toast-ico');
+          var txt = document.getElementById('replay-toast-text');
+          if (!toast || !txt) return;
+          ico.innerHTML = (ICONS_3D[stop.cat] || ICONS_3D.scenic)(22);
+          txt.textContent = stop.name + ' • ' + stop.badge;
+          toast.classList.add('show');
+          ConfettiFX.burst(28);
+          SoundFX.pop();
+          clearTimeout(this.toastTimer);
+          this.toastTimer = setTimeout(function () {
+            toast.classList.remove('show');
+          }, 2100);
+        }
+      };
+
+      /* =====================================================================
+       * 10. UI CONTROLLER (TABS, ITINERARY, TIMELINE, MODALS, OFFLINE DOWNLOAD)
+       * ===================================================================== */
+      var UIController = {
+        editingStopId: null,
+
+        init: function () {
+          this.mountStaticIcons();
+          this.bindEvents();
+          this.refreshAll();
+          this.updateOnlineStatus();
+
+          // Show iOS guide automatically on iPhone Safari when not installed standalone
+          var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+          var isStandalone = !!window.navigator.standalone;
+          if (isIos && !isStandalone && !AppState.iosGuideSeen) {
+            setTimeout(function () { UIController.openModal('modal-ios'); }, 900);
+          }
+        },
+
+        mountStaticIcons: function () {
+          document.getElementById('brand-logo-svg').innerHTML = ICONS_3D.vespa(24);
+          document.getElementById('ico-phone').innerHTML = UI_ICONS.phone;
+          document.getElementById('ico-gear').innerHTML = UI_ICONS.gear;
+          document.getElementById('ico-cube').innerHTML = UI_ICONS.cube;
+          document.getElementById('ico-compass').innerHTML = UI_ICONS.compass;
+          document.getElementById('ico-sparkle').innerHTML = UI_ICONS.sparkle;
+          document.getElementById('ico-sun').innerHTML = UI_ICONS.sun;
+          document.getElementById('ico-gps-btn').innerHTML = UI_ICONS.gps;
+          document.getElementById('ico-tab-map').innerHTML = UI_ICONS.map;
+          document.getElementById('ico-tab-itin').innerHTML = UI_ICONS.list;
+          document.getElementById('ico-tab-tl').innerHTML = UI_ICONS.video;
+          document.getElementById('ico-play-hero').innerHTML = UI_ICONS.play;
+          document.getElementById('ico-demo-hero').innerHTML = UI_ICONS.sparkle;
+          document.getElementById('ico-restart').innerHTML = UI_ICONS.restart;
+          document.getElementById('ico-playpause').innerHTML = UI_ICONS.pause;
+          document.getElementById('ico-cam').innerHTML = UI_ICONS.cam;
+        },
+
+        bindEvents: function () {
+          var self = this;
+
+          // Bottom Navigation
+          document.querySelectorAll('.nav-tab').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+              SoundFX.pop();
+              self.switchTab(tab.getAttribute('data-tab'));
+            });
+          });
+
+          // Map Controls
+          document.getElementById('btn-toggle-map-mode').addEventListener('click', function () {
+            SoundFX.pop();
+            MapController.switchMode(AppState.mapMode === 'maplibre' ? 'diorama' : 'maplibre');
+          });
+          document.getElementById('btn-recenter').addEventListener('click', function () {
+            SoundFX.pop();
+            if (AppState.currentPos) {
+              MapController.flyTo(AppState.currentPos.lat, AppState.currentPos.lng, 15, 56, -15);
+            } else {
+              MapController.flyTo(10.418, 107.288, 12.6, 56, -16);
+            }
+          });
+          document.getElementById('btn-quick-demo').addEventListener('click', function () {
+            SoundFX.pop();
+            ReplayEngine.start('demo', 'all');
+          });
+          document.getElementById('btn-gps-toggle').addEventListener('click', function () {
+            SoundFX.pop();
+            GpsEngine.toggle();
+          });
+          document.getElementById('btn-quick-checkin').addEventListener('click', function () {
+            var next = self.getNextUncheckedStop();
+            if (next) self.performCheckin(next.id, 'manual', true);
+            else showBannerToast('Bạn đã check-in đủ toàn bộ 13 điểm!');
+          });
+          document.getElementById('next-stop-card').addEventListener('click', function (e) {
+            if (e.target.closest('button')) return;
+            var next = self.getNextUncheckedStop();
+            if (next) MapController.flyTo(next.lat, next.lng, 15.2, 58, -12);
+          });
+
+          // Itinerary Day Pills
+          document.querySelectorAll('#itin-day-pills .day-pill').forEach(function (pill) {
+            pill.addEventListener('click', function () {
+              SoundFX.pop();
+              document.querySelectorAll('#itin-day-pills .day-pill').forEach(function (p) { p.classList.remove('active'); });
+              pill.classList.add('active');
+              AppState.itinFilterDay = pill.getAttribute('data-day');
+              self.renderItinerary();
+            });
+          });
+
+          // Tab 3 Replay & Demo Buttons
+          document.getElementById('btn-start-replay').addEventListener('click', function () {
+            SoundFX.pop();
+            ReplayEngine.start('gps', 'all');
+          });
+          document.getElementById('btn-start-demo').addEventListener('click', function () {
+            SoundFX.pop();
+            ReplayEngine.start('demo', 'all');
+          });
+
+          // Replay Studio Controls
+          document.getElementById('btn-replay-playpause').addEventListener('click', function () {
+            ReplayEngine.togglePlay();
+          });
+          document.getElementById('btn-replay-restart').addEventListener('click', function () {
+            ReplayEngine.restart();
+          });
+          document.getElementById('btn-replay-speed').addEventListener('click', function () {
+            ReplayEngine.cycleSpeed();
+          });
+          document.getElementById('btn-replay-clean').addEventListener('click', function () {
+            SoundFX.pop();
+            ReplayEngine.setCleanMode(true);
+          });
+          document.getElementById('btn-replay-exit').addEventListener('click', function () {
+            SoundFX.pop();
+            ReplayEngine.stop();
+          });
+          document.getElementById('replay-rec-hint').addEventListener('click', function () {
+            ReplayEngine.setCleanMode(false);
+          });
+          document.getElementById('map-container').addEventListener('click', function () {
+            if (ReplayEngine.active && ReplayEngine.cleanMode) {
+              ReplayEngine.setCleanMode(false);
+            }
+          });
+          document.getElementById('diorama-canvas').addEventListener('click', function () {
+            if (ReplayEngine.active && ReplayEngine.cleanMode) {
+              ReplayEngine.setCleanMode(false);
+            }
+          });
+          document.getElementById('replay-scrubber').addEventListener('input', function (e) {
+            ReplayEngine.playing = false;
+            ReplayEngine.progress = Number(e.target.value) / 1000;
+            ReplayEngine.updatePlayPauseBtn();
+            ReplayEngine.renderFrame(true);
+          });
+          document.querySelectorAll('#replay-scope-row .day-pill').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              ReplayEngine.start(ReplayEngine.mode, btn.getAttribute('data-scope'));
+            });
+          });
+
+          // Modals open/close
+          document.getElementById('btn-ios-guide').addEventListener('click', function () {
+            SoundFX.pop();
+            self.openModal('modal-ios');
+          });
+          document.getElementById('btn-dismiss-ios').addEventListener('click', function () {
+            AppState.iosGuideSeen = true;
+            saveLocalState();
+            self.closeModal('modal-ios');
+          });
+          document.getElementById('btn-settings').addEventListener('click', function () {
+            SoundFX.pop();
+            self.refreshSettingsModal();
+            self.openModal('modal-settings');
+          });
+          document.getElementById('btn-open-add-stop').addEventListener('click', function () {
+            SoundFX.pop();
+            self.openModal('modal-add-stop');
+          });
+          document.querySelectorAll('[data-close]').forEach(function (el) {
+            el.addEventListener('click', function () {
+              self.closeModal(el.getAttribute('data-close'));
+            });
+          });
+          document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+            bd.addEventListener('click', function (e) {
+              if (e.target === bd) self.closeModal(bd.id);
+            });
+          });
+
+          // Stop Detail Sheet Actions
+          document.getElementById('sheet-btn-checkin').addEventListener('click', function () {
+            if (!self.editingStopId) return;
+            var isChecked = !!AppState.checkins[self.editingStopId];
+            if (isChecked) {
+              delete AppState.checkins[self.editingStopId];
+              saveLocalState();
+              self.refreshAll();
+              self.closeModal('modal-stop');
+              showBannerToast('Đã bỏ check-in điểm này');
+            } else {
+              self.closeModal('modal-stop');
+              self.performCheckin(self.editingStopId, 'manual', true);
+            }
+          });
+          document.getElementById('sheet-btn-save-note').addEventListener('click', function () {
+            if (!self.editingStopId) return;
+            AppState.notes[self.editingStopId] = document.getElementById('sheet-stop-note').value.trim();
+            saveLocalState();
+            self.renderTimeline();
+            showBannerToast('Đã lưu ghi chú nhật ký!');
+          });
+          document.getElementById('sheet-btn-pin-gps').addEventListener('click', function () {
+            if (!self.editingStopId) return;
+            var applyCoord = function (lat, lng) {
+              var st = AppState.stops.find(function (x) { return x.id === self.editingStopId; });
+              if (!st) return;
+              st.lat = Number(lat.toFixed(6));
+              st.lng = Number(lng.toFixed(6));
+              saveLocalState();
+              self.refreshAll();
+              MapController.flyTo(st.lat, st.lng, 15.5, 56, -15);
+              showBannerToast('Đã cập nhật vị trí thực tế cho ' + st.name);
+            };
+            if (AppState.currentPos) {
+              applyCoord(AppState.currentPos.lat, AppState.currentPos.lng);
+            } else if (navigator.geolocation) {
+              showBannerToast('Đang lấy GPS hiện tại...');
+              navigator.geolocation.getCurrentPosition(function (pos) {
+                applyCoord(pos.coords.latitude, pos.coords.longitude);
+              }, function () {
+                showBannerToast('Chưa lấy được GPS. Hãy bật quyền Vị trí!');
+              }, { enableHighAccuracy: true, timeout: 8000 });
+            }
+          });
+
+          // Add Stop Form
+          document.getElementById('btn-add-use-gps').addEventListener('click', function () {
+            if (AppState.currentPos) {
+              document.getElementById('add-lat').value = AppState.currentPos.lat.toFixed(5);
+              document.getElementById('add-lng').value = AppState.currentPos.lng.toFixed(5);
+              showBannerToast('Đã điền tọa độ GPS hiện tại');
+            } else if (navigator.geolocation) {
+              navigator.geolocation.getCurrentPosition(function (pos) {
+                document.getElementById('add-lat').value = pos.coords.latitude.toFixed(5);
+                document.getElementById('add-lng').value = pos.coords.longitude.toFixed(5);
+                showBannerToast('Đã điền tọa độ GPS hiện tại');
+              }, function () {
+                showBannerToast('Không lấy được GPS, giữ tọa độ mẫu Phước Hải');
+              });
+            }
+          });
+          document.getElementById('btn-save-new-stop').addEventListener('click', function () {
+            var name = document.getElementById('add-name').value.trim();
+            if (!name) { showBannerToast('Vui lòng nhập tên địa điểm!'); return; }
+            var day = parseInt(document.getElementById('add-day').value, 10);
+            var time = document.getElementById('add-time').value.trim() || '16:00';
+            var cat = document.getElementById('add-cat').value;
+            var lat = parseFloat(document.getElementById('add-lat').value);
+            var lng = parseFloat(document.getElementById('add-lng').value);
+            var note = document.getElementById('add-note').value.trim();
+            if (isNaN(lat) || isNaN(lng)) { showBannerToast('Tọa độ không hợp lệ!'); return; }
+
+            var newStop = {
+              id: 'custom-' + Date.now(),
+              day: day,
+              time: time,
+              name: name,
+              lat: lat,
+              lng: lng,
+              cat: cat,
+              badge: 'Điểm Tự Chọn',
+              desc: note || 'Điểm dừng chân tự thêm trong chuyến đi Phước Hải.',
+              tip: 'Ghi nhận tự động khi vào bán kính check-in.'
+            };
+            AppState.stops.push(newStop);
+            AppState.stops.sort(function (a, b) { return a.day - b.day; });
+            saveLocalState();
+            self.refreshAll();
+            self.closeModal('modal-add-stop');
+            document.getElementById('add-name').value = '';
+            document.getElementById('add-note').value = '';
+            showBannerToast('Đã thêm "' + name + '" vào Ngày ' + day);
+          });
+
+          // Settings Modal Controls
+          document.getElementById('set-radius-range').addEventListener('input', function (e) {
+            AppState.geofenceRadius = parseInt(e.target.value, 10);
+            document.getElementById('set-radius-val').textContent = AppState.geofenceRadius + ' m';
+            saveLocalState();
+            MapController.updateRouteSources();
+          });
+          document.getElementById('btn-toggle-sound').addEventListener('click', function () {
+            AppState.muted = !AppState.muted;
+            SoundFX.muted = AppState.muted;
+            saveLocalState();
+            self.refreshSettingsModal();
+            if (!AppState.muted) SoundFX.pop();
+          });
+          document.getElementById('btn-download-tiles').addEventListener('click', function () {
+            self.downloadOfflineTiles();
+          });
+          document.getElementById('btn-clear-tiles').addEventListener('click', async function () {
+            await StorageDB.clearTiles();
+            self.refreshSettingsModal();
+            showBannerToast('Đã xóa bộ nhớ đệm bản đồ');
+          });
+          document.getElementById('btn-export-json').addEventListener('click', function () {
+            var payload = {
+              exportedAt: new Date().toISOString(),
+              stops: AppState.stops,
+              checkins: AppState.checkins,
+              notes: AppState.notes,
+              gpsTrack: AppState.gpsTrack
+            };
+            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'phuoc-hai-trip-backup.json';
+            a.click();
+            showBannerToast('Đã tải file sao lưu JSON!');
+          });
+          document.getElementById('btn-import-json').addEventListener('click', function () {
+            document.getElementById('import-file-input').click();
+          });
+          document.getElementById('import-file-input').addEventListener('change', function (e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var data = JSON.parse(reader.result);
+                if (Array.isArray(data.stops)) AppState.stops = data.stops;
+                if (data.checkins) AppState.checkins = data.checkins;
+                if (data.notes) AppState.notes = data.notes;
+                if (Array.isArray(data.gpsTrack)) {
+                  AppState.gpsTrack = data.gpsTrack;
+                  AppState.totalKm = recomputeTotalKm(AppState.gpsTrack);
+                  data.gpsTrack.forEach(function (pt) { StorageDB.addGpsPoint(pt); });
+                }
+                saveLocalState();
+                self.refreshAll();
+                showBannerToast('Khôi phục dữ liệu thành công!');
+              } catch (err) {
+                showBannerToast('File JSON không hợp lệ!');
+              }
+            };
+            reader.readAsText(file);
+          });
+          document.getElementById('btn-reset-trip').addEventListener('click', async function () {
+            if (!confirm('Xóa toàn bộ check-in, ghi chú và vệt GPS đã ghi?')) return;
+            AppState.stops = JSON.parse(JSON.stringify(DEFAULT_STOPS));
+            AppState.checkins = {};
+            AppState.notes = {};
+            AppState.gpsTrack = [];
+            AppState.totalKm = 0;
+            saveLocalState();
+            await StorageDB.clearGpsPoints();
+            self.refreshAll();
+            self.closeModal('modal-settings');
+            showBannerToast('Đã đặt lại dữ liệu hành trình gốc');
+          });
+
+          // Network & Visibility Listeners
+          window.addEventListener('online', function () { self.updateOnlineStatus(); });
+          window.addEventListener('offline', function () { self.updateOnlineStatus(); });
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible' && (GpsEngine.active || ReplayEngine.active)) {
+              GpsEngine.requestWakeLock();
+            }
+          });
+        },
+
+        updateOnlineStatus: function () {
+          var dot = document.getElementById('net-dot');
+          var lbl = document.getElementById('net-label');
+          var on = navigator.onLine;
+          if (dot) dot.classList.toggle('offline', !on);
+          if (lbl) lbl.textContent = on ? 'Trực tuyến' : 'Ngoại tuyến';
+        },
+
+        switchTab: function (tabName) {
+          AppState.activeTab = tabName;
+          document.querySelectorAll('.nav-tab').forEach(function (el) {
+            el.classList.toggle('active', el.getAttribute('data-tab') === tabName);
+          });
+          var mapView = document.getElementById('view-map');
+          var itinView = document.getElementById('view-itinerary');
+          var tlView = document.getElementById('view-timeline');
+
+          mapView.classList.toggle('hidden-tab', tabName !== 'map');
+          itinView.classList.toggle('active', tabName === 'itinerary');
+          tlView.classList.toggle('active', tabName === 'timeline');
+
+          if (tabName === 'map' && MapController.map) {
+            requestAnimationFrame(function () { MapController.map.resize(); });
+          }
+          if (tabName === 'itinerary') this.renderItinerary();
+          if (tabName === 'timeline') this.renderTimeline();
+        },
+
+        getNextUncheckedStop: function () {
+          for (var i = 0; i < AppState.stops.length; i++) {
+            if (!AppState.checkins[AppState.stops[i].id]) return AppState.stops[i];
+          }
+          return AppState.stops[0];
+        },
+
+        refreshAll: function () {
+          this.refreshStats();
+          this.renderItinerary();
+          this.renderTimeline();
+          MapController.syncStopMarkers();
+          MapController.updateRouteSources();
+        },
+
+        refreshStats: function () {
+          var checkedCount = Object.keys(AppState.checkins).length;
+          var total = AppState.stops.length;
+          document.getElementById('hud-km').textContent = AppState.totalKm.toFixed(2) + ' km';
+          document.getElementById('hud-checked').textContent = checkedCount + '/' + total;
+          document.getElementById('itin-progress-text').textContent = 'Đã ghé ' + checkedCount + '/' + total + ' điểm ăn chơi Phước Hải';
+
+          document.getElementById('tl-stat-km').textContent = AppState.totalKm.toFixed(2);
+          document.getElementById('tl-stat-checked').textContent = checkedCount + '/' + total;
+          document.getElementById('tl-stat-pts').textContent = String(AppState.gpsTrack.length);
+          document.getElementById('badge-count-lbl').textContent = checkedCount + '/' + total;
+
+          var next = this.getNextUncheckedStop();
+          if (next) {
+            document.getElementById('next-stop-icon').innerHTML = (ICONS_3D[next.cat] || ICONS_3D.scenic)(26);
+            document.getElementById('next-stop-name').textContent = next.name;
+            var distStr = AppState.currentPos
+              ? ' • Cách ' + formatMeters(haversineMeters(AppState.currentPos.lat, AppState.currentPos.lng, next.lat, next.lng))
+              : '';
+            document.getElementById('next-stop-meta').textContent = next.time + ' • Ngày ' + next.day + distStr;
+          }
+        },
+
+        performCheckin: function (stopId, mode, showCelebration) {
+          var st = AppState.stops.find(function (s) { return s.id === stopId; });
+          if (!st) return;
+          var nowTs = Date.now();
+          AppState.checkins[stopId] = {
+            ts: nowTs,
+            mode: mode || 'manual',
+            lat: AppState.currentPos ? AppState.currentPos.lat : st.lat,
+            lng: AppState.currentPos ? AppState.currentPos.lng : st.lng
+          };
+          saveLocalState();
+          this.refreshAll();
+
+          if (showCelebration) {
+            ConfettiFX.burst(75);
+            SoundFX.celebrate();
+            document.getElementById('cel-icon').innerHTML = (ICONS_3D[st.cat] || ICONS_3D.scenic)(56);
+            document.getElementById('cel-title').textContent = st.name;
+            document.getElementById('cel-badge-name').textContent = 'Huy hiệu mở khóa: ' + st.badge;
+            document.getElementById('cel-time').textContent =
+              'Check-in lúc ' + formatClock(nowTs) + ' • ' +
+              (mode === 'auto' ? 'Tự động trong bán kính ' + AppState.geofenceRadius + 'm' : 'Check-in thủ công');
+            this.openModal('modal-celebrate');
+          }
+        },
+
+        renderItinerary: function () {
+          var self = this;
+          var list = document.getElementById('itinerary-list');
+          if (!list) return;
+          var dayFilter = AppState.itinFilterDay;
+          var stops = AppState.stops.filter(function (s) {
+            return dayFilter === 'all' || String(s.day) === String(dayFilter);
+          });
+
+          list.innerHTML = stops.map(function (st) {
+            var chk = AppState.checkins[st.id];
+            var distLabel = AppState.currentPos
+              ? ' • ' + formatMeters(haversineMeters(AppState.currentPos.lat, AppState.currentPos.lng, st.lat, st.lng))
+              : '';
+            var gmapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lng;
+            return '<article class="stop-card ' + (chk ? 'checked' : '') + '">' +
+              '<div class="stop-card-top">' +
+                '<div class="stop-toy-box day-' + st.day + '">' + (ICONS_3D[st.cat] || ICONS_3D.scenic)(36) + '</div>' +
+                '<div class="stop-main">' +
+                  '<div class="stop-badges-row">' +
+                    '<span class="time-badge tabular">' + st.time + '</span>' +
+                    '<span class="day-tag">Ngày ' + st.day + distLabel + '</span>' +
+                    (chk ? '<span class="checked-tag tabular">Đã ghé ' + formatClock(chk.ts) + '</span>' : '') +
+                  '</div>' +
+                  '<h3 class="stop-title">' + escapeHtml(st.name) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<p class="stop-desc">' + escapeHtml(st.desc) + '</p>' +
+              (st.tip ? '<div class="stop-tip">' + escapeHtml(st.tip) + '</div>' : '') +
+              '<div class="stop-actions">' +
+                '<button class="clay-btn sm sky" data-act="focus" data-id="' + st.id + '">Xem bản đồ</button>' +
+                '<button class="clay-btn sm ' + (chk ? 'mint' : 'primary') + '" data-act="checkin" data-id="' + st.id + '">' +
+                  (chk ? 'Đã check-in' : 'Check-in') +
+                '</button>' +
+                '<a class="clay-btn sm" href="' + gmapsUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Chỉ đường</a>' +
+              '</div>' +
+            '</article>';
+          }).join('');
+
+          list.querySelectorAll('[data-act="focus"]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              var id = btn.getAttribute('data-id');
+              var st = AppState.stops.find(function (s) { return s.id === id; });
+              if (!st) return;
+              self.switchTab('map');
+              MapController.flyTo(st.lat, st.lng, 15.2, 58, -14);
+            });
+          });
+          list.querySelectorAll('[data-act="checkin"]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-id');
+              if (AppState.checkins[id]) {
+                self.openStopSheet(id);
+              } else {
+                self.performCheckin(id, 'manual', true);
+              }
+            });
+          });
+        },
+
+        renderTimeline: function () {
+          var self = this;
+          var shelf = document.getElementById('sticker-shelf');
+          var diary = document.getElementById('timeline-diary-list');
+          if (!shelf || !diary) return;
+
+          shelf.innerHTML = AppState.stops.map(function (st) {
+            var unlocked = !!AppState.checkins[st.id];
+            return '<button class="sticker-slot ' + (unlocked ? '' : 'locked') + '" data-stop="' + st.id + '" title="' + escapeHtml(st.badge) + '">' +
+              (ICONS_3D[st.cat] || ICONS_3D.scenic)(32) +
+              '<span class="sticker-name">' + escapeHtml(st.badge) + '</span>' +
+            '</button>';
+          }).join('');
+
+          shelf.querySelectorAll('.sticker-slot').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              self.openStopSheet(btn.getAttribute('data-stop'));
+            });
+          });
+
+          diary.innerHTML = AppState.stops.map(function (st, idx) {
+            var chk = AppState.checkins[st.id];
+            var noteVal = AppState.notes[st.id] || '';
+            return '<div class="diary-entry-card">' +
+              '<div class="diary-stamp">' +
+                (ICONS_3D[st.cat] || ICONS_3D.scenic)(28) +
+                '<span class="tabular" style="font-family:var(--font-display);font-size:10px;color:var(--ink-muted);">#' + (idx + 1) + '</span>' +
+              '</div>' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+                  '<span class="day-tag">Ngày ' + st.day + ' • ' + st.time + '</span>' +
+                  (chk
+                    ? '<span class="checked-tag tabular">' + formatClock(chk.ts) + '</span>'
+                    : '<button class="clay-btn sm" style="padding:4px 9px;font-size:11px;" data-tl-chk="' + st.id + '">Check-in</button>') +
+                '</div>' +
+                '<div style="font-family:var(--font-display);font-weight:700;font-size:15px;margin-top:4px;">' + escapeHtml(st.name) + '</div>' +
+                '<textarea class="diary-note-input" rows="2" data-note-id="' + st.id + '" placeholder="Ghi lại kỷ niệm hoặc món ngon tại đây...">' + escapeHtml(noteVal) + '</textarea>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          diary.querySelectorAll('[data-tl-chk]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.performCheckin(btn.getAttribute('data-tl-chk'), 'manual', true);
+            });
+          });
+          diary.querySelectorAll('[data-note-id]').forEach(function (ta) {
+            ta.addEventListener('change', function () {
+              AppState.notes[ta.getAttribute('data-note-id')] = ta.value.trim();
+              saveLocalState();
+              showBannerToast('Đã lưu nhật ký!');
+            });
+          });
+        },
+
+        openStopSheet: function (stopId) {
+          var st = AppState.stops.find(function (s) { return s.id === stopId; });
+          if (!st) return;
+          this.editingStopId = stopId;
+          var chk = AppState.checkins[stopId];
+
+          document.getElementById('sheet-stop-icon').innerHTML = (ICONS_3D[st.cat] || ICONS_3D.scenic)(36);
+          document.getElementById('sheet-stop-title').textContent = st.name;
+          document.getElementById('sheet-stop-sub').textContent =
+            'Ngày ' + st.day + ' • ' + st.time + (chk ? ' • Đã ghé lúc ' + formatClock(chk.ts) : '');
+          document.getElementById('sheet-stop-desc').textContent = st.desc;
+          var tipEl = document.getElementById('sheet-stop-tip');
+          tipEl.textContent = st.tip || '';
+          tipEl.style.display = st.tip ? 'block' : 'none';
+          document.getElementById('sheet-stop-note').value = AppState.notes[stopId] || '';
+
+          var chkBtn = document.getElementById('sheet-btn-checkin');
+          chkBtn.textContent = chk ? 'Bỏ check-in' : 'Check-in ngay';
+          chkBtn.classList.toggle('mint', !!chk);
+          chkBtn.classList.toggle('primary', !chk);
+
+          document.getElementById('sheet-btn-gmaps').href =
+            'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lng;
+
+          this.openModal('modal-stop');
+        },
+
+        refreshSettingsModal: async function () {
+          document.getElementById('set-radius-range').value = String(AppState.geofenceRadius);
+          document.getElementById('set-radius-val').textContent = AppState.geofenceRadius + ' m';
+          var sndBtn = document.getElementById('btn-toggle-sound');
+          sndBtn.textContent = AppState.muted ? 'Đang tắt' : 'Đang bật';
+          sndBtn.classList.toggle('mint', !AppState.muted);
+
+          var count = await StorageDB.countTiles();
+          document.getElementById('cache-tile-count').textContent = count + ' mảnh bản đồ đã lưu offline';
+        },
+
+        downloadOfflineTiles: async function () {
+          if (!navigator.onLine) {
+            showBannerToast('Bạn đang ngoại tuyến — hãy bật mạng để tải trước bản đồ!');
+            return;
+          }
+          var lngLatToTile = function (lng, lat, z) {
+            var x = Math.floor((lng + 180) / 360 * Math.pow(2, z));
+            var latRad = lat * Math.PI / 180;
+            var y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * Math.pow(2, z));
+            return { x: x, y: y };
+          };
+
+          var keys = [];
+          var seen = {};
+          var pushBox = function (minLat, maxLat, minLng, maxLng, z) {
+            var tl = lngLatToTile(minLng, maxLat, z);
+            var br = lngLatToTile(maxLng, minLat, z);
+            for (var x = tl.x; x <= br.x; x++) {
+              for (var y = tl.y; y <= br.y; y++) {
+                var k = z + '/' + x + '/' + y;
+                if (!seen[k]) { seen[k] = true; keys.push(k); }
+              }
+            }
+          };
+
+          // Corridor QL51 -> Phuoc Hai (z10-z12)
+          pushBox(10.36, 10.85, 106.90, 107.34, 10);
+          pushBox(10.36, 10.85, 106.90, 107.34, 11);
+          pushBox(10.36, 10.85, 106.90, 107.34, 12);
+          // Detailed Phuoc Hai & Minh Dam & Deo Nuoc Ngot (z13-z14)
+          pushBox(10.375, 10.460, 107.245, 107.330, 13);
+          pushBox(10.375, 10.460, 107.245, 107.330, 14);
+
+          var wrap = document.getElementById('tile-progress-wrap');
+          var fill = document.getElementById('tile-progress-fill');
+          var txt = document.getElementById('tile-progress-text');
+          wrap.style.display = 'block';
+          txt.style.display = 'block';
+
+          var done = 0;
+          var batch = 6;
+          for (var i = 0; i < keys.length; i += batch) {
+            var slice = keys.slice(i, i + batch);
+            await Promise.all(slice.map(async function (k) {
+              var dbKey = 'esri/' + k;
+              var exists = await StorageDB.getTile(dbKey);
+              if (!exists) {
+                var parts = k.split('/');
+                var z = parts[0], x = parts[1], y = parts[2];
+                try {
+                  var resp = await fetch('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x, { mode: 'cors' });
+                  if (resp.ok) {
+                    var buf = await resp.arrayBuffer();
+                    await StorageDB.putTile(dbKey, buf);
+                  }
+                } catch (e) {}
+              }
+              done++;
+            }));
+            var pct = Math.round((done / keys.length) * 100);
+            fill.style.width = pct + '%';
+            txt.textContent = 'Đang lưu ' + done + '/' + keys.length + ' mảnh bản đồ (' + pct + '%)';
+          }
+          this.refreshSettingsModal();
+          showBannerToast('Đã tải xong bản đồ Offline Phước Hải!');
+        },
+
+        openModal: function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.add('open');
+        },
+        closeModal: function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.remove('open');
+        }
+      };
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* =====================================================================
+       * 11. BOOTSTRAP APPLICATION
+       * ===================================================================== */
+      async function boot() {
+        loadLocalState();
+        await StorageDB.init();
+        var savedTrack = await StorageDB.getAllGpsPoints();
+        if (savedTrack && savedTrack.length > 0) {
+          AppState.gpsTrack = savedTrack;
+          AppState.totalKm = recomputeTotalKm(savedTrack);
+          var last = savedTrack[savedTrack.length - 1];
+          AppState.currentPos = last;
+        }
+        MapController.init();
+        UIController.init();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
