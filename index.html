@@ -2927,18 +2927,18 @@
         <div class="auth-hero-badge" id="auth-hero-svg"></div>
         <h1 style="margin:0;text-align:center;font-family:var(--font-display);font-size:23px;color:var(--ink);">Phước Hải 3D</h1>
         <p style="margin:4px 0 14px;text-align:center;font-size:12.5px;color:var(--ink-muted);" id="auth-subtitle">
-          Bảo vệ lộ trình GPS &amp; chi phí chuyến đi của bạn
+          Chọn tài khoản để mở khóa hành trình của bạn
         </p>
 
-        <div class="auth-tabs" id="auth-mode-tabs">
-          <button class="auth-tab active" data-auth-tab="login">Đăng nhập</button>
-          <button class="auth-tab" data-auth-tab="register">Tạo tài khoản</button>
+        <div class="auth-tabs" id="auth-profile-pills">
+          <button type="button" class="auth-tab active" data-preset-user="hoanghai">Hoàng Hải</button>
+          <button type="button" class="auth-tab" data-preset-user="myduyen">Mỹ Duyên</button>
         </div>
 
         <div id="auth-panel-login">
           <div class="form-group">
             <label class="form-label" for="login-user">Tên tài khoản</label>
-            <input class="clay-input" id="login-user" type="text" autocomplete="username" placeholder="VD: hoanghai" />
+            <input class="clay-input" id="login-user" type="text" autocomplete="username" value="hoanghai" placeholder="hoanghai hoặc myduyen" />
           </div>
           <div class="form-group">
             <label class="form-label" for="login-pw">Mật khẩu / Mã PIN</label>
@@ -2953,28 +2953,6 @@
           </label>
           <div id="login-err" style="display:none;color:#C81E1E;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center;"></div>
           <button class="clay-btn primary" style="width:100%;padding:12px;" id="btn-do-login">Mở khóa hành trình</button>
-          <button class="clay-btn sm sand" style="width:100%;margin-top:8px;" id="btn-demo-login">Dùng nhanh tài khoản mẫu (phuochai / 2628)</button>
-          <button type="button" id="btn-forgot-pw" style="width:100%;margin-top:10px;font-size:12px;font-weight:700;color:var(--ink-muted);display:none;">Quên mật khẩu? Đặt lại khóa bảo mật</button>
-        </div>
-
-        <div id="auth-panel-register" style="display:none;">
-          <div class="form-group">
-            <label class="form-label" for="reg-name">Tên hiển thị</label>
-            <input class="clay-input" id="reg-name" type="text" placeholder="VD: Hoàng Hải" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="reg-user">Tên tài khoản (viết liền)</label>
-            <input class="clay-input" id="reg-user" type="text" placeholder="VD: hoanghai" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="reg-pw">Mật khẩu / Mã PIN (từ 4 ký tự)</label>
-            <div class="pw-wrap">
-              <input class="clay-input" id="reg-pw" type="password" placeholder="Tạo mật khẩu bảo mật..." />
-              <button type="button" class="pw-toggle" data-pw-target="reg-pw">Hiện</button>
-            </div>
-          </div>
-          <div id="reg-err" style="display:none;color:#C81E1E;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center;"></div>
-          <button class="clay-btn mint" style="width:100%;padding:12px;" id="btn-do-register">Tạo tài khoản &amp; Vào app</button>
         </div>
       </div>
     </div>
@@ -5334,10 +5312,15 @@
       };
 
       /* =====================================================================
-       * 9.6 SECURITY AUTH ENGINE (SHA-256 + SESSION LOCK)
+       * 9.6 SECURITY AUTH ENGINE (2 PRESET ACCOUNTS: HOÀNG HẢI & MỸ DUYÊN)
        * ===================================================================== */
-      var AUTH_KEY = 'phuoc_hai_auth_v1';
-      var SESS_KEY = 'phuoc_hai_session_v1';
+      var AUTH_KEY = 'phuoc_hai_accounts_v2';
+      var SESS_KEY = 'phuoc_hai_session_v2';
+      var PRESET_USERS = [
+        { username: 'hoanghai', displayName: 'Hoàng Hải', defaultPw: '2628', aliases: ['hoanghai', 'hoàng hải', 'hoang hai'] },
+        { username: 'myduyen', displayName: 'Mỹ Duyên', defaultPw: '2628', aliases: ['myduyen', 'mỹ duyên', 'my duyen'] }
+      ];
+
       var AuthEngine = {
         user: null,
         failCount: 0,
@@ -5352,7 +5335,6 @@
               return Array.from(new Uint8Array(dig)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
             } catch (e) {}
           }
-          // Deterministic fallback for non-secure contexts
           var h = 2166136261;
           for (var i = 0; i < txt.length; i++) {
             h ^= txt.charCodeAt(i);
@@ -5361,27 +5343,44 @@
           return 'fb_' + h.toString(16);
         },
 
-        loadAccount: function () {
+        loadOverrides: function () {
           try {
             var raw = localStorage.getItem(AUTH_KEY);
-            return raw ? JSON.parse(raw) : null;
+            return raw ? JSON.parse(raw) : {};
+          } catch (e) { return {}; }
+        },
+
+        saveOverrides: function (map) {
+          try { localStorage.setItem(AUTH_KEY, JSON.stringify(map)); } catch (e) {}
+        },
+
+        findAccount: function (inputUser) {
+          var q = String(inputUser || '').trim().toLowerCase();
+          var base = PRESET_USERS.find(function (u) {
+            return u.username === q || u.aliases.indexOf(q) !== -1;
+          });
+          if (!base) return null;
+          var ov = this.loadOverrides()[base.username] || {};
+          return {
+            username: base.username,
+            displayName: base.displayName,
+            defaultPw: base.defaultPw,
+            salt: ov.salt || null,
+            hash: ov.hash || null,
+            autoLock: !!ov.autoLock
+          };
+        },
+
+        getSessionUser: function () {
+          try {
+            return sessionStorage.getItem(SESS_KEY) || localStorage.getItem(SESS_KEY) || null;
           } catch (e) { return null; }
         },
 
-        saveAccount: function (acc) {
-          try { localStorage.setItem(AUTH_KEY, JSON.stringify(acc)); } catch (e) {}
-        },
-
-        hasSession: function () {
+        setSession: function (username, remember) {
           try {
-            return sessionStorage.getItem(SESS_KEY) === '1' || localStorage.getItem(SESS_KEY) === '1';
-          } catch (e) { return false; }
-        },
-
-        setSession: function (remember) {
-          try {
-            sessionStorage.setItem(SESS_KEY, '1');
-            if (remember) localStorage.setItem(SESS_KEY, '1');
+            sessionStorage.setItem(SESS_KEY, username);
+            if (remember) localStorage.setItem(SESS_KEY, username);
             else localStorage.removeItem(SESS_KEY);
           } catch (e) {}
         },
@@ -5397,42 +5396,30 @@
           var hero = document.getElementById('auth-hero-svg');
           if (hero) hero.innerHTML = ICONS_3D.homestay(44);
           this.bindEvents();
-          var acc = this.loadAccount();
-          if (acc && !acc.autoLock && this.hasSession()) {
+          var sessUser = this.getSessionUser();
+          var acc = sessUser ? this.findAccount(sessUser) : null;
+          if (acc && !acc.autoLock) {
             this.user = acc;
             this.unlock();
           } else {
-            this.showLockScreen();
+            this.showLockScreen(acc ? acc.username : 'hoanghai');
           }
         },
 
-        showLockScreen: function () {
-          var acc = this.loadAccount();
+        selectProfilePill: function (username) {
+          document.querySelectorAll('#auth-profile-pills .auth-tab').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-preset-user') === username);
+          });
+          var inp = document.getElementById('login-user');
+          if (inp) inp.value = username;
+        },
+
+        showLockScreen: function (defaultUser) {
           var screen = document.getElementById('auth-screen');
           if (!screen) return;
           screen.classList.remove('unlocked');
           document.getElementById('login-err').style.display = 'none';
-          document.getElementById('reg-err').style.display = 'none';
-          if (acc) {
-            document.getElementById('login-user').value = acc.username;
-            document.getElementById('btn-forgot-pw').style.display = 'block';
-            document.getElementById('btn-demo-login').style.display = 'none';
-            document.getElementById('auth-subtitle').textContent = 'Chào mừng trở lại, ' + acc.displayName + '!';
-            this.switchAuthTab('login');
-          } else {
-            document.getElementById('btn-forgot-pw').style.display = 'none';
-            document.getElementById('btn-demo-login').style.display = 'inline-flex';
-            document.getElementById('auth-subtitle').textContent = 'Tạo tài khoản bảo mật hoặc dùng tài khoản mẫu để vào app';
-            this.switchAuthTab('register');
-          }
-        },
-
-        switchAuthTab: function (tab) {
-          document.querySelectorAll('#auth-mode-tabs .auth-tab').forEach(function (b) {
-            b.classList.toggle('active', b.getAttribute('data-auth-tab') === tab);
-          });
-          document.getElementById('auth-panel-login').style.display = tab === 'login' ? 'block' : 'none';
-          document.getElementById('auth-panel-register').style.display = tab === 'register' ? 'block' : 'none';
+          this.selectProfilePill(defaultUser || 'hoanghai');
         },
 
         unlock: function () {
@@ -5444,8 +5431,9 @@
         },
 
         refreshAccountModal: function () {
-          var acc = this.loadAccount();
-          if (!acc) return;
+          if (!this.user) return;
+          var acc = this.findAccount(this.user.username) || this.user;
+          this.user = acc;
           document.getElementById('acc-display-name').textContent = acc.displayName;
           document.getElementById('acc-username').textContent = '@' + acc.username + ' • Dữ liệu mã hóa cục bộ';
           var alBtn = document.getElementById('btn-toggle-autolock');
@@ -5453,12 +5441,55 @@
           alBtn.classList.toggle('mint', !!acc.autoLock);
         },
 
+        attemptLogin: async function () {
+          var errEl = document.getElementById('login-err');
+          if (Date.now() < this.lockUntil) {
+            var sec = Math.ceil((this.lockUntil - Date.now()) / 1000);
+            errEl.textContent = 'Nhập sai quá 5 lần. Thử lại sau ' + sec + 's!';
+            errEl.style.display = 'block';
+            return;
+          }
+          var userIn = document.getElementById('login-user').value;
+          var pwIn = document.getElementById('login-pw').value;
+          var acc = this.findAccount(userIn);
+          var ok = false;
+          if (acc) {
+            if (acc.hash && acc.salt) {
+              var h = await this.hashPassword(pwIn, acc.salt);
+              ok = (h === acc.hash);
+            } else {
+              ok = (pwIn === acc.defaultPw);
+            }
+          }
+          if (ok) {
+            this.failCount = 0;
+            this.user = acc;
+            this.setSession(acc.username, document.getElementById('login-remember').checked);
+            document.getElementById('login-pw').value = '';
+            SoundFX.pop();
+            this.unlock();
+            showBannerToast('Xin chào ' + acc.displayName + '!');
+          } else {
+            this.failCount++;
+            if (this.failCount >= 5) {
+              this.lockUntil = Date.now() + 30000;
+              errEl.textContent = 'Sai 5 lần! Tạm khóa 30 giây.';
+            } else {
+              errEl.textContent = 'Sai tên tài khoản hoặc mật khẩu (' + this.failCount + '/5)';
+            }
+            errEl.style.display = 'block';
+          }
+        },
+
         bindEvents: function () {
           var self = this;
-          document.querySelectorAll('#auth-mode-tabs .auth-tab').forEach(function (b) {
+          document.querySelectorAll('#auth-profile-pills .auth-tab').forEach(function (b) {
             b.addEventListener('click', function () {
               SoundFX.pop();
-              self.switchAuthTab(b.getAttribute('data-auth-tab'));
+              var u = b.getAttribute('data-preset-user');
+              self.selectProfilePill(u);
+              document.getElementById('login-err').style.display = 'none';
+              document.getElementById('login-pw').focus();
             });
           });
           document.querySelectorAll('.pw-toggle').forEach(function (btn) {
@@ -5469,77 +5500,14 @@
               btn.textContent = inp.type === 'password' ? 'Hiện' : 'Ẩn';
             });
           });
-          document.getElementById('btn-do-register').addEventListener('click', async function () {
-            var name = document.getElementById('reg-name').value.trim() || 'Hoàng Hải';
-            var user = (document.getElementById('reg-user').value.trim() || 'hoanghai').toLowerCase().replace(/\s+/g, '');
-            var pw = document.getElementById('reg-pw').value;
-            var errEl = document.getElementById('reg-err');
-            if (pw.length < 4) {
-              errEl.textContent = 'Mật khẩu cần ít nhất 4 ký tự!';
-              errEl.style.display = 'block';
-              return;
-            }
-            var salt = 'ph_' + Math.random().toString(36).slice(2, 10);
-            var hash = await self.hashPassword(pw, salt);
-            var acc = { username: user, displayName: name, salt: salt, hash: hash, autoLock: false, updatedAt: Date.now() };
-            self.saveAccount(acc);
-            self.user = acc;
-            self.setSession(true);
-            SoundFX.celebrate();
-            self.unlock();
-            showBannerToast('Đã tạo tài khoản & mở khóa thành công!');
+          document.getElementById('btn-do-login').addEventListener('click', function () {
+            self.attemptLogin();
           });
-          document.getElementById('btn-demo-login').addEventListener('click', async function () {
-            var salt = 'ph_demo2628';
-            var hash = await self.hashPassword('2628', salt);
-            var acc = { username: 'phuochai', displayName: 'Hoàng Hải (Phước Hải)', salt: salt, hash: hash, autoLock: false, updatedAt: Date.now() };
-            self.saveAccount(acc);
-            self.user = acc;
-            self.setSession(true);
-            SoundFX.celebrate();
-            self.unlock();
-            showBannerToast('Đã đăng nhập tài khoản mẫu (phuochai)');
-          });
-          document.getElementById('btn-do-login').addEventListener('click', async function () {
-            var errEl = document.getElementById('login-err');
-            if (Date.now() < self.lockUntil) {
-              var sec = Math.ceil((self.lockUntil - Date.now()) / 1000);
-              errEl.textContent = 'Nhập sai quá 5 lần. Thử lại sau ' + sec + 's!';
-              errEl.style.display = 'block';
-              return;
+          document.getElementById('login-pw').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              self.attemptLogin();
             }
-            var acc = self.loadAccount();
-            var userIn = document.getElementById('login-user').value.trim().toLowerCase();
-            var pwIn = document.getElementById('login-pw').value;
-            if (!acc) {
-              errEl.textContent = 'Chưa có tài khoản — hãy chuyển qua tab "Tạo tài khoản"!';
-              errEl.style.display = 'block';
-              return;
-            }
-            var hash = await self.hashPassword(pwIn, acc.salt);
-            if (userIn === acc.username && hash === acc.hash) {
-              self.failCount = 0;
-              self.user = acc;
-              self.setSession(document.getElementById('login-remember').checked);
-              document.getElementById('login-pw').value = '';
-              SoundFX.pop();
-              self.unlock();
-            } else {
-              self.failCount++;
-              if (self.failCount >= 5) {
-                self.lockUntil = Date.now() + 30000;
-                errEl.textContent = 'Sai 5 lần! Tạm khóa 30 giây.';
-              } else {
-                errEl.textContent = 'Sai tài khoản hoặc mật khẩu (' + self.failCount + '/5)';
-              }
-              errEl.style.display = 'block';
-            }
-          });
-          document.getElementById('btn-forgot-pw').addEventListener('click', function () {
-            if (!confirm('Đặt lại khóa bảo mật (giữ nguyên toàn bộ dữ liệu hành trình của bạn)?')) return;
-            localStorage.removeItem(AUTH_KEY);
-            self.clearSession();
-            self.showLockScreen();
           });
           document.getElementById('btn-auth-menu').addEventListener('click', function () {
             SoundFX.pop();
@@ -5547,29 +5515,37 @@
             UIController.openModal('modal-account');
           });
           document.getElementById('btn-toggle-autolock').addEventListener('click', function () {
-            var acc = self.loadAccount();
-            if (!acc) return;
-            acc.autoLock = !acc.autoLock;
-            self.saveAccount(acc);
-            if (acc.autoLock) localStorage.removeItem(SESS_KEY);
+            if (!self.user) return;
+            var map = self.loadOverrides();
+            var cur = map[self.user.username] || {};
+            cur.autoLock = !cur.autoLock;
+            map[self.user.username] = cur;
+            self.saveOverrides(map);
+            if (cur.autoLock) localStorage.removeItem(SESS_KEY);
             self.refreshAccountModal();
           });
           document.getElementById('btn-change-pw').addEventListener('click', async function () {
             var npw = document.getElementById('acc-new-pw').value;
             if (npw.length < 4) { showBannerToast('Mật khẩu mới cần ít nhất 4 ký tự!'); return; }
-            var acc = self.loadAccount();
-            if (!acc) return;
-            acc.salt = 'ph_' + Math.random().toString(36).slice(2, 10);
-            acc.hash = await self.hashPassword(npw, acc.salt);
-            acc.updatedAt = Date.now();
-            self.saveAccount(acc);
+            if (!self.user) return;
+            var salt = 'ph_' + Math.random().toString(36).slice(2, 10);
+            var hash = await self.hashPassword(npw, salt);
+            var map = self.loadOverrides();
+            var cur = map[self.user.username] || {};
+            cur.salt = salt;
+            cur.hash = hash;
+            cur.updatedAt = Date.now();
+            map[self.user.username] = cur;
+            self.saveOverrides(map);
             document.getElementById('acc-new-pw').value = '';
-            showBannerToast('Đã cập nhật mật khẩu bảo mật!');
+            showBannerToast('Đã đổi mật khẩu cho ' + self.user.displayName + '!');
           });
           document.getElementById('btn-lock-now').addEventListener('click', function () {
+            var lastU = self.user ? self.user.username : 'hoanghai';
             UIController.closeModal('modal-account');
             self.clearSession();
-            self.showLockScreen();
+            self.user = null;
+            self.showLockScreen(lastU);
             showBannerToast('Đã khóa ứng dụng an toàn');
           });
         }
