@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; manifest-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://server.arcgisonline.com https://tile.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; manifest-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://server.arcgisonline.com https://a.tile.openstreetmap.fr https://tile.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'self';" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1740,11 +1740,19 @@
       display: block;
     }
 
-    .nav-top-banner {
+    .nav-top-stack {
       position: absolute;
       top: calc(var(--safe-top) + 6px);
       left: 12px;
       right: 12px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-top-banner {
+      position: relative;
       pointer-events: auto;
       background: linear-gradient(180deg, #2FA8CC 0%, #1E89AD 100%);
       color: #FFFFFF;
@@ -1755,6 +1763,142 @@
       align-items: center;
       gap: 10px;
       animation: sheetUp 0.25s var(--spring);
+    }
+
+    .nav-next-turn-pill {
+      display: none;
+      align-self: flex-start;
+      pointer-events: auto;
+      background: #146A87;
+      color: #E8FAFF;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(15, 76, 98, 0.28);
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .nav-next-turn-pill.visible {
+      display: inline-flex;
+    }
+
+    .nav-next-turn-pill span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-reroute-pill {
+      display: none;
+      pointer-events: auto;
+      background: #FFF0CC;
+      color: #7A4200;
+      border: 2px solid #FFB703;
+      border-radius: 16px;
+      padding: 6px 12px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(122, 66, 0, 0.18);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-reroute-pill.visible {
+      display: flex;
+    }
+
+    .nav-reroute-pill.ok {
+      background: #DFFAE9;
+      color: #165934;
+      border-color: #5CD68D;
+    }
+
+    .nav-map-tools {
+      position: absolute;
+      right: 12px;
+      bottom: calc(var(--safe-bottom) + 232px);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      z-index: 48;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #nav-overlay.steps-open .nav-map-tools {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(16px);
+    }
+
+    .nav-tool-btn {
+      min-width: 38px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #FFFDF7;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: var(--clay-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    .nav-tool-btn.active {
+      background: #E2F7FD;
+      color: #0F5E7A;
+    }
+
+    .nav-tool-btn:active {
+      transform: scale(0.92);
+    }
+
+    .nav-ab-marker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .nav-ab-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50% 50% 50% 4px;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(45, 36, 56, 0.32);
+    }
+
+    .nav-ab-badge.ab-a {
+      background: linear-gradient(180deg, #5CD68D 0%, #2DA862 100%);
+    }
+
+    .nav-ab-badge.ab-b {
+      background: linear-gradient(180deg, #FF8FA3 0%, #E04B6E 100%);
+    }
+
+    .nav-ab-badge span {
+      transform: rotate(45deg);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
     }
 
     .nav-turn-box {
@@ -1797,11 +1941,13 @@
     .nav-route-sub {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.9);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 2px;
+      cursor: pointer;
+      text-decoration: underline dotted rgba(255, 255, 255, 0.65);
     }
 
     .nav-top-btns {
@@ -2033,6 +2179,94 @@
 
     .nav-alt-pill.active .nav-alt-tag {
       color: #0F5E7A;
+    }
+
+    .nav-steps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .ab-planner-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ab-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #FAF5EB;
+      padding: 10px;
+      border-radius: 20px;
+    }
+
+    .ab-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .ab-dot.a {
+      background: #2DA862;
+    }
+
+    .ab-dot.b {
+      background: #E04B6E;
+    }
+
+    .ab-swap-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: -4px 0;
+      padding: 0 6px;
+    }
+
+    .ab-swap-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #E4F8FE;
+      color: #125872;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: var(--clay-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ab-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ab-preset-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #FFF3D6;
+      color: #6B4600;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 3px 6px rgba(62, 47, 68, 0.08);
     }
 
     .nav-alt-meta {
@@ -2404,6 +2638,10 @@
             <span id="ico-cube"></span>
             <span id="map-mode-label">Mô hình</span>
           </button>
+          <button class="mini-chip" id="btn-open-route-planner" title="Chọn điểm đi A và điểm đến B" style="background:#E2F7FD;color:#0F5E7A;">
+            <span id="ico-route-ab"></span>
+            <span>A → B</span>
+          </button>
           <button class="mini-chip" id="btn-pin-here" title="Thêm địa điểm ngay tại vị trí đang đứng" style="background:#FFF3C4;color:#5C3D00;">
             <span id="ico-pin-here"></span>
             <span>Ghim đây</span>
@@ -2632,17 +2870,28 @@
 
     <!-- In-App 3D Turn-by-Turn Navigation Overlay -->
     <div id="nav-overlay" aria-label="Dẫn đường trực tiếp trong ứng dụng">
-      <div class="nav-top-banner" id="nav-top-banner">
-        <div class="nav-turn-box" id="nav-turn-icon"></div>
-        <div class="nav-turn-body">
-          <div class="nav-turn-dist tabular" id="nav-turn-dist">Đang tìm đường...</div>
-          <div class="nav-turn-text" id="nav-turn-text">Kết nối tuyến đường thật trên bản đồ 3D</div>
-          <div class="nav-route-sub" id="nav-route-sub">Từ điểm trước &rarr; Đích đến</div>
+      <div class="nav-top-stack">
+        <div class="nav-top-banner" id="nav-top-banner">
+          <div class="nav-turn-box" id="nav-turn-icon"></div>
+          <div class="nav-turn-body">
+            <div class="nav-turn-dist tabular" id="nav-turn-dist">Đang tìm đường...</div>
+            <div class="nav-turn-text" id="nav-turn-text">Kết nối tuyến đường thật trên bản đồ 3D</div>
+            <div class="nav-route-sub" id="nav-route-sub" title="Chạm để đổi điểm A → B">Từ điểm trước &rarr; Đích đến</div>
+          </div>
+          <div class="nav-top-btns">
+            <button class="nav-top-mini" id="btn-nav-voice" title="Đọc chỉ đường tiếng Việt" aria-label="Âm thanh chỉ đường"></button>
+            <button class="nav-top-mini" id="btn-nav-close" title="Đóng chỉ đường" aria-label="Đóng chỉ đường">×</button>
+          </div>
         </div>
-        <div class="nav-top-btns">
-          <button class="nav-top-mini" id="btn-nav-voice" title="Đọc chỉ đường tiếng Việt" aria-label="Âm thanh chỉ đường"></button>
-          <button class="nav-top-mini" id="btn-nav-close" title="Đóng chỉ đường" aria-label="Đóng chỉ đường">×</button>
-        </div>
+        <div class="nav-next-turn-pill" id="nav-next-turn-pill"></div>
+        <div class="nav-reroute-pill" id="nav-reroute-pill" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="nav-map-tools" id="nav-map-tools">
+        <button type="button" class="nav-tool-btn active" id="btn-nav-mapstyle" title="Đổi nền bản đồ (Chi tiết / Vệ tinh / Pastel)">Chi tiết</button>
+        <button type="button" class="nav-tool-btn" id="btn-nav-overview" title="Xem toàn tuyến hoặc zoom cận cảnh">Toàn tuyến</button>
+        <button type="button" class="nav-tool-btn" id="btn-nav-zoom-in" aria-label="Phóng to bản đồ">+</button>
+        <button type="button" class="nav-tool-btn" id="btn-nav-zoom-out" aria-label="Thu nhỏ bản đồ">−</button>
       </div>
 
       <div class="nav-bottom-dock" id="nav-bottom-dock">
@@ -2654,7 +2903,7 @@
               <div class="nav-dest-name" id="nav-dest-name">Hàu Sữa Bé Chị</div>
               <div style="font-size:11px;color:var(--ink-muted);display:flex;align-items:center;flex-wrap:wrap;">
                 <span id="nav-source-badge">Đường thật OSRM</span>
-                <button class="nav-origin-chip" id="btn-nav-origin" title="Đổi điểm xuất phát">Từ điểm trước</button>
+                <button class="nav-origin-chip" id="btn-nav-origin" title="Đổi điểm bắt đầu A và điểm đến B">Điểm A</button>
               </div>
             </div>
           </div>
@@ -2810,6 +3059,76 @@
           <span>Check-in ngay tại điểm vừa ghim</span>
         </label>
         <button class="clay-btn primary" style="width:100%;" id="btn-save-new-stop">Lưu vào lịch trình</button>
+      </div>
+    </div>
+
+    <!-- A -> B Route Planner Modal -->
+    <div class="modal-backdrop" id="modal-route-ab" role="dialog" aria-modal="true" aria-label="Chọn điểm bắt đầu A và kết thúc B">
+      <div class="clay-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Chỉ Đường Điểm A → B</h2>
+          <button class="close-x" data-close="modal-route-ab" aria-label="Đóng">×</button>
+        </div>
+
+        <div class="ab-planner-box">
+          <div class="ab-row">
+            <div class="ab-dot a">A</div>
+            <div style="flex:1;min-width:0;">
+              <label class="form-label" for="ab-origin-select" style="margin-bottom:4px;">Điểm bắt đầu (A)</label>
+              <select class="clay-select" id="ab-origin-select"></select>
+              <div id="ab-origin-search-wrap" style="display:none;margin-top:6px;">
+                <div style="display:flex;gap:6px;">
+                  <input class="clay-input" id="ab-origin-query" type="text" placeholder="Tìm địa chỉ xuất phát..." style="padding:7px 10px;font-size:12px;" />
+                  <button type="button" class="clay-btn sm sand" id="btn-ab-origin-search">Tìm</button>
+                </div>
+                <div class="search-results-box" id="ab-origin-results"></div>
+                <div id="ab-origin-picked" style="font-size:11.5px;color:var(--mint-deep);font-weight:700;margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ab-swap-wrap">
+            <span style="font-size:11.5px;color:var(--ink-muted);font-weight:700;">Tự động tính lại khi đi sai đường</span>
+            <button type="button" class="ab-swap-btn" id="btn-ab-swap" title="Đảo chiều A và B" aria-label="Đảo chiều A và B">⇅</button>
+          </div>
+
+          <div class="ab-row">
+            <div class="ab-dot b">B</div>
+            <div style="flex:1;min-width:0;">
+              <label class="form-label" for="ab-dest-select" style="margin-bottom:4px;">Điểm kết thúc (B)</label>
+              <select class="clay-select" id="ab-dest-select"></select>
+              <div id="ab-dest-search-wrap" style="display:none;margin-top:6px;">
+                <div style="display:flex;gap:6px;">
+                  <input class="clay-input" id="ab-dest-query" type="text" placeholder="Tìm quán ăn hoặc điểm đến..." style="padding:7px 10px;font-size:12px;" />
+                  <button type="button" class="clay-btn sm sand" id="btn-ab-dest-search">Tìm</button>
+                </div>
+                <div class="search-results-box" id="ab-dest-results"></div>
+                <div id="ab-dest-picked" style="font-size:11.5px;color:var(--coral-dark);font-weight:700;margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-label" style="margin-bottom:5px;">Phương tiện gợi ý ưu tiên</div>
+            <div class="auth-tabs" id="ab-mode-pills" style="margin-bottom:0;">
+              <button type="button" class="auth-tab active" data-ab-mode="auto">Tất cả tuyến</button>
+              <button type="button" class="auth-tab" data-ab-mode="motorbike">Xe máy</button>
+              <button type="button" class="auth-tab" data-ab-mode="car">Ô tô</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-label" style="margin-bottom:5px;">Gợi ý nhanh tại Phước Hải</div>
+            <div class="ab-presets" id="ab-preset-chips">
+              <button type="button" class="ab-preset-chip" data-a="d26-homestay" data-b="d26-haisan">Homestay → Hàu Sữa Bé Chị</button>
+              <button type="button" class="ab-preset-chip" data-a="d26-homestay" data-b="d27-cafe">Homestay → Tacerla Cafe</button>
+              <button type="button" class="ab-preset-chip" data-a="d26-homestay" data-b="d27-deonuocngot">Homestay → Đèo Nước Ngọt</button>
+              <button type="button" class="ab-preset-chip" data-a="d27-minhdam" data-b="d28-thivai">Minh Đạm → Núi Thị Vải</button>
+            </div>
+          </div>
+
+          <button type="button" class="clay-btn primary" style="width:100%;padding:12px;" id="btn-ab-go">Tìm đường A → B</button>
+        </div>
       </div>
     </div>
 
@@ -3237,6 +3556,7 @@
         lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
         pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
         wallet: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h5"/><circle cx="17" cy="12.5" r="1" fill="#6B4700"/></svg>',
+        route: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h4a4 4 0 0 0 4-4v-1a3 3 0 0 0-3-3h-2a3 3 0 0 1-3-3V6h6"/></svg>',
         alert: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
       };
 
@@ -3460,12 +3780,16 @@
         return mins + ' phút';
       }
 
-      function distanceToPolylineMeters(lat, lng, coords) {
-        if (!coords || coords.length === 0) return Infinity;
+      function projectPointToPolyline(lat, lng, coords) {
+        if (!coords || coords.length === 0) {
+          return { distMeters: Infinity, nearestCoord: null, segmentHeading: 0 };
+        }
         var latScale = 111320;
         var lngScale = 111320 * Math.cos(lat * Math.PI / 180);
         var minD2 = Infinity;
-        var stride = Math.max(1, Math.floor(coords.length / 240));
+        var nearestCoord = coords[0];
+        var bestSeg = [coords[0], coords[Math.min(1, coords.length - 1)]];
+        var stride = Math.max(1, Math.floor(coords.length / 300));
         var checkSeg = function (a, b) {
           var ax = (a[0] - lng) * lngScale;
           var ay = (a[1] - lat) * latScale;
@@ -3478,18 +3802,32 @@
           var px = ax + t * dx;
           var py = ay + t * dy;
           var d2 = px * px + py * py;
-          if (d2 < minD2) minD2 = d2;
+          if (d2 < minD2) {
+            minD2 = d2;
+            nearestCoord = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+            bestSeg = [a, b];
+          }
         };
         if (coords.length === 1) {
           checkSeg(coords[0], coords[0]);
-          return Math.sqrt(minD2);
+          return { distMeters: Math.sqrt(minD2), nearestCoord: nearestCoord, segmentHeading: 0 };
         }
         for (var i = 0; i < coords.length - 1; i += stride) {
           var nextIdx = Math.min(coords.length - 1, i + stride);
           checkSeg(coords[i], coords[nextIdx]);
         }
         checkSeg(coords[coords.length - 2], coords[coords.length - 1]);
-        return Math.sqrt(minD2);
+        var heading = computeBearing(bestSeg[0][1], bestSeg[0][0], bestSeg[1][1], bestSeg[1][0]);
+        return { distMeters: Math.sqrt(minD2), nearestCoord: nearestCoord, segmentHeading: heading };
+      }
+
+      function distanceToPolylineMeters(lat, lng, coords) {
+        return projectPointToPolyline(lat, lng, coords).distMeters;
+      }
+
+      function angleDiffDeg(a, b) {
+        var d = Math.abs((a - b) % 360);
+        return d > 180 ? 360 - d : d;
       }
 
       function computeBearing(lat1, lng1, lat2, lng2) {
@@ -3564,6 +3902,10 @@
           this.playTone(659.25, 0.08, 0.18, 0.13);
           this.playTone(783.99, 0.16, 0.22, 0.14);
           this.playTone(1046.5, 0.25, 0.34, 0.15);
+        },
+        reroute: function () {
+          this.playTone(587.33, 0, 0.14, 0.12);
+          this.playTone(440.0, 0.12, 0.2, 0.12);
         }
       };
 
@@ -4023,7 +4365,8 @@
         currentPos: null,
         activeTab: 'map',
         itinFilterDay: 'all',
-        mapMode: 'maplibre' // 'maplibre' | 'diorama'
+        mapMode: 'maplibre', // 'maplibre' | 'diorama'
+        mapTileStyle: 'esri' // 'esri' | 'osm' | 'sat'
       };
 
       function loadLocalState() {
@@ -4511,8 +4854,37 @@
         map: null,
         ready: false,
         markers: {},
+        navMarkerA: null,
+        navMarkerB: null,
         vehicleMarker: null,
         vehicleInnerEl: null,
+
+        createArrowImageData: function () {
+          var c = document.createElement('canvas');
+          c.width = 24;
+          c.height = 24;
+          var ctx = c.getContext('2d');
+          ctx.clearRect(0, 0, 24, 24);
+          ctx.strokeStyle = 'rgba(15, 76, 98, 0.45)';
+          ctx.lineWidth = 4.2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(8, 5);
+          ctx.lineTo(17, 12);
+          ctx.lineTo(8, 19);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(8, 5);
+          ctx.lineTo(17, 12);
+          ctx.lineTo(8, 19);
+          ctx.stroke();
+          var img = ctx.getImageData(0, 0, 24, 24);
+          return { width: 24, height: 24, data: new Uint8Array(img.data.buffer) };
+        },
 
         init: function () {
           var self = this;
@@ -4525,21 +4897,42 @@
 
           try {
             maplibregl.addProtocol('cached', async function (params, abortController) {
-              var tileKey = params.url.replace('cached://', '');
-              var dbKey = 'esri/' + tileKey;
+              var rawPath = params.url.replace('cached://', '');
+              var segs = rawPath.split('/');
+              var styleKey = 'esri';
+              var z = segs[0], x = segs[1], y = segs[2];
+              if (segs.length === 4) {
+                styleKey = segs[0];
+                z = segs[1];
+                x = segs[2];
+                y = segs[3];
+              }
+              var dbKey = (styleKey === 'osm' ? 'hot' : styleKey) + '/' + z + '/' + x + '/' + y;
               // 1. Try IndexedDB first
               var cachedBuf = await StorageDB.getTile(dbKey);
               if (cachedBuf) {
                 return { data: cachedBuf };
               }
-              // 2. If online, fetch Esri World Street Map (fallback OSM)
+              // 2. If online, fetch chosen layer with safe fallbacks
               if (navigator.onLine) {
-                var parts = tileKey.split('/');
-                var z = parts[0], x = parts[1], y = parts[2];
-                var urls = [
-                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x,
-                  'https://tile.openstreetmap.org/' + tileKey + '.png'
-                ];
+                var urls = [];
+                if (styleKey === 'osm') {
+                  urls = [
+                    'https://a.tile.openstreetmap.fr/hot/' + z + '/' + x + '/' + y + '.png',
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/' + z + '/' + y + '/' + x,
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x
+                  ];
+                } else if (styleKey === 'sat') {
+                  urls = [
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + x,
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x
+                  ];
+                } else {
+                  urls = [
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x,
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/' + z + '/' + y + '/' + x
+                  ];
+                }
                 for (var u = 0; u < urls.length; u++) {
                   try {
                     var resp = await fetch(urls[u], {
@@ -4574,19 +4967,46 @@
               style: {
                 version: 8,
                 sources: {
-                  pastelTiles: {
+                  esriTiles: {
                     type: 'raster',
-                    tiles: ['cached://{z}/{x}/{y}'],
+                    tiles: ['cached://esri/{z}/{x}/{y}'],
                     tileSize: 256,
-                    maxzoom: 18
+                    maxzoom: 19
+                  },
+                  osmTiles: {
+                    type: 'raster',
+                    tiles: ['cached://osm/{z}/{x}/{y}'],
+                    tileSize: 256,
+                    maxzoom: 19
+                  },
+                  satTiles: {
+                    type: 'raster',
+                    tiles: ['cached://sat/{z}/{x}/{y}'],
+                    tileSize: 256,
+                    maxzoom: 19
                   }
                 },
                 layers: [
                   {
-                    id: 'pastel-base',
+                    id: 'esri-base',
                     type: 'raster',
-                    source: 'pastelTiles',
-                    paint: { 'raster-fade-duration': 200 }
+                    source: 'esriTiles',
+                    layout: { visibility: 'visible' },
+                    paint: { 'raster-fade-duration': 180 }
+                  },
+                  {
+                    id: 'osm-base',
+                    type: 'raster',
+                    source: 'osmTiles',
+                    layout: { visibility: 'none' },
+                    paint: { 'raster-fade-duration': 180 }
+                  },
+                  {
+                    id: 'sat-base',
+                    type: 'raster',
+                    source: 'satTiles',
+                    layout: { visibility: 'none' },
+                    paint: { 'raster-fade-duration': 180 }
                   }
                 ]
               }
@@ -4594,7 +5014,11 @@
 
             this.map.on('load', function () {
               self.ready = true;
+              if (!self.map.hasImage('nav-chevron')) {
+                self.map.addImage('nav-chevron', self.createArrowImageData(), { pixelRatio: 2 });
+              }
               self.setupLayers();
+              self.setTileStyle(AppState.mapTileStyle || 'esri');
               self.syncStopMarkers();
               self.updateRouteSources();
               self.initVehicleMarker();
@@ -4621,12 +5045,31 @@
           }
         },
 
+        setTileStyle: function (styleKey) {
+          var valid = ['esri', 'osm', 'sat'].indexOf(styleKey) !== -1 ? styleKey : 'esri';
+          AppState.mapTileStyle = valid;
+          if (this.ready && this.map) {
+            var map = this.map;
+            if (map.getLayer('esri-base')) map.setLayoutProperty('esri-base', 'visibility', valid === 'esri' ? 'visible' : 'none');
+            if (map.getLayer('osm-base')) map.setLayoutProperty('osm-base', 'visibility', valid === 'osm' ? 'visible' : 'none');
+            if (map.getLayer('sat-base')) map.setLayoutProperty('sat-base', 'visibility', valid === 'sat' ? 'visible' : 'none');
+          }
+          var styleBtn = document.getElementById('btn-nav-mapstyle');
+          if (styleBtn) {
+            var lblMap = { osm: 'Chi tiết', sat: 'Vệ tinh', esri: 'Pastel' };
+            styleBtn.textContent = lblMap[valid] || 'Chi tiết';
+            styleBtn.classList.toggle('active', valid !== 'esri');
+          }
+        },
+
         setupLayers: function () {
           var map = this.map;
           map.addSource('geofences', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('planned-route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('nav-route-alts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('nav-route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('nav-turn-points', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('nav-offroute', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('live-gps', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('replay-trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
 
@@ -4693,7 +5136,7 @@
             type: 'line',
             source: 'nav-route',
             layout: { 'line-cap': 'round', 'line-join': 'round' },
-            paint: { 'line-color': '#FFFFFF', 'line-width': 11, 'line-opacity': 0.96 }
+            paint: { 'line-color': '#FFFFFF', 'line-width': 12, 'line-opacity': 0.96 }
           });
 
           map.addLayer({
@@ -4701,7 +5144,46 @@
             type: 'line',
             source: 'nav-route',
             layout: { 'line-cap': 'round', 'line-join': 'round' },
-            paint: { 'line-color': '#1E89AD', 'line-width': 6.5 }
+            paint: { 'line-color': '#1E89AD', 'line-width': 7.5 }
+          });
+
+          map.addLayer({
+            id: 'nav-route-arrows',
+            type: 'symbol',
+            source: 'nav-route',
+            layout: {
+              'symbol-placement': 'line',
+              'symbol-spacing': 56,
+              'icon-image': 'nav-chevron',
+              'icon-size': 0.9,
+              'icon-rotation-alignment': 'map',
+              'icon-allow-overlap': true,
+              'icon-ignore-placement': true
+            }
+          });
+
+          map.addLayer({
+            id: 'nav-turn-dots',
+            type: 'circle',
+            source: 'nav-turn-points',
+            paint: {
+              'circle-radius': ['case', ['get', 'isNext'], 8.5, 4.6],
+              'circle-color': ['case', ['get', 'isNext'], '#FFB703', '#FFFFFF'],
+              'circle-stroke-width': ['case', ['get', 'isNext'], 3, 2.2],
+              'circle-stroke-color': ['case', ['get', 'isNext'], '#FFFFFF', '#1E89AD']
+            }
+          });
+
+          map.addLayer({
+            id: 'nav-offroute-line',
+            type: 'line',
+            source: 'nav-offroute',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#FF6B35',
+              'line-width': 4.5,
+              'line-dasharray': [1.5, 1.4]
+            }
           });
 
           map.on('click', 'nav-route-alt-line', function (e) {
@@ -4827,6 +5309,73 @@
           this.updateNavRoutes(coords, []);
         },
 
+        setNavEndpoints: function (origin, dest) {
+          if (this.navMarkerA) {
+            this.navMarkerA.remove();
+            this.navMarkerA = null;
+          }
+          if (this.navMarkerB) {
+            this.navMarkerB.remove();
+            this.navMarkerB = null;
+          }
+          if (!this.ready || !this.map || !origin || !dest) return;
+          var makeBadge = function (letter, cls) {
+            var el = document.createElement('div');
+            el.className = 'nav-ab-marker';
+            el.innerHTML = '<div class="nav-ab-badge ' + cls + '"><span>' + letter + '</span></div>';
+            return el;
+          };
+          this.navMarkerA = new maplibregl.Marker({ element: makeBadge('A', 'ab-a'), anchor: 'bottom' })
+            .setLngLat([origin.lng, origin.lat])
+            .addTo(this.map);
+          this.navMarkerB = new maplibregl.Marker({ element: makeBadge('B', 'ab-b'), anchor: 'bottom' })
+            .setLngLat([dest.lng, dest.lat])
+            .addTo(this.map);
+        },
+
+        updateNavTurnPoints: function (steps, activeStepIdx) {
+          if (!this.ready || !this.map) return;
+          var src = this.map.getSource('nav-turn-points');
+          if (!src) return;
+          var nextIdx = Math.min((steps || []).length - 1, (activeStepIdx || 0) + 1);
+          var features = (steps || []).map(function (st, idx) {
+            var loc = st && st.maneuver && st.maneuver.location;
+            if (!loc || loc.length !== 2) return null;
+            return {
+              type: 'Feature',
+              properties: { idx: idx, isNext: idx === nextIdx },
+              geometry: { type: 'Point', coordinates: loc }
+            };
+          }).filter(Boolean);
+          src.setData({ type: 'FeatureCollection', features: features });
+        },
+
+        updateNavOffRouteLine: function (gpsLat, gpsLng, nearestCoord) {
+          if (!this.ready || !this.map) return;
+          var src = this.map.getSource('nav-offroute');
+          if (!src) return;
+          if (gpsLat == null || gpsLng == null || !nearestCoord) {
+            src.setData({ type: 'FeatureCollection', features: [] });
+            return;
+          }
+          src.setData({
+            type: 'Feature',
+            geometry: {
+              type: 'LineString',
+              coordinates: [[gpsLng, gpsLat], nearestCoord]
+            }
+          });
+        },
+
+        zoomBy: function (delta) {
+          if (this.ready && this.map) {
+            var z = Math.max(5, Math.min(18.5, this.map.getZoom() + delta));
+            this.map.zoomTo(z, { duration: 250 });
+          } else {
+            Diorama3D.zoom = Math.max(0.25, Math.min(2.6, Diorama3D.zoom * (delta > 0 ? 1.25 : 0.8)));
+          }
+        },
+
         fitCoords: function (coords) {
           if (!coords || coords.length === 0) return;
           var minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
@@ -4843,11 +5392,11 @@
             var isLong = maxSpan > 0.25;
             this.map.fitBounds([[minLng, minLat], [maxLng, maxLat]], {
               padding: isLong
-                ? { top: 135, bottom: 255, left: 40, right: 40 }
-                : { top: 135, bottom: 235, left: 45, right: 45 },
+                ? { top: 145, bottom: 265, left: 40, right: 48 }
+                : { top: 145, bottom: 245, left: 45, right: 52 },
               pitch: isLong ? 32 : 52,
               bearing: isLong ? 0 : -12,
-              maxZoom: 15.5,
+              maxZoom: 16.8,
               duration: 850
             });
           }
@@ -5443,15 +5992,25 @@
         following: false,
         voiceEnabled: true,
         destStop: null,
-        origin: null,     // { lat, lng, label, isGps }
+        destPoint: null,          // { lat, lng, label, cat, stopId }
+        origin: null,             // { lat, lng, label, isGps, stopId }
         useGpsOrigin: true,
-        routes: [],       // [{ coords, distance, duration, steps, summary, tag, mode, sourceLabel }]
+        customOriginLocked: false,
+        preferredMode: 'auto',    // 'auto' | 'motorbike' | 'car'
+        routes: [],               // [{ coords, distance, duration, steps, summary, tag, mode, sourceLabel }]
         selectedRouteIdx: 0,
         route: null,
         activeStepIdx: 0,
         stepsOpen: false,
         rerouting: false,
+        isOffRoute: false,
+        offRouteCount: 0,
+        rerouteCount: 0,
+        overviewMode: false,
         lastRerouteTs: 0,
+        _rerouteBannerTimer: null,
+        _prevTileStyle: null,
+        _userChangedStyle: false,
         _reqSeq: 0,
 
         getArrowKey: function (step) {
@@ -5528,7 +6087,9 @@
             steps: steps.map(function (st) {
               return {
                 name: st.name || '',
+                ref: st.ref || '',
                 distance: st.distance || 0,
+                duration: st.duration || 0,
                 maneuver: {
                   type: st.maneuver ? st.maneuver.type : '',
                   modifier: st.maneuver ? st.maneuver.modifier : '',
@@ -5683,53 +6244,104 @@
           opts = opts || {};
           var dest = AppState.stops.find(function (s) { return s.id === stopId; });
           if (!dest) return;
+          var useGps = (typeof forceUseGps === 'boolean') ? forceUseGps : true;
+          var originPt = this.resolveOrigin(dest, useGps);
+          if (!originPt.isGps) {
+            var matchedStop = AppState.stops.find(function (s) {
+              return Math.abs(s.lat - originPt.lat) < 0.0001 && Math.abs(s.lng - originPt.lng) < 0.0001;
+            });
+            if (matchedStop) originPt.stopId = matchedStop.id;
+          }
+          var destPt = {
+            lat: dest.lat,
+            lng: dest.lng,
+            label: dest.name,
+            cat: dest.cat || 'scenic',
+            stopId: dest.id
+          };
+          return this.startRouteAB(originPt, destPt, Object.assign({}, opts, {
+            useGpsOrigin: useGps,
+            customOriginLocked: false
+          }));
+        },
+
+        startRouteAB: async function (originPt, destPt, opts) {
+          opts = opts || {};
+          if (!originPt || !destPt) return;
           if (ReplayEngine.active) ReplayEngine.stop();
 
+          var wasActive = this.active;
           var seq = ++this._reqSeq;
-          this.destStop = dest;
-          this.useGpsOrigin = (typeof forceUseGps === 'boolean') ? forceUseGps : true;
-          this.origin = this.resolveOrigin(dest, this.useGpsOrigin);
+          this.origin = Object.assign({ isGps: false }, originPt);
+          this.destPoint = Object.assign({ cat: 'scenic' }, destPt);
+          this.destStop = destPt.stopId
+            ? (AppState.stops.find(function (s) { return s.id === destPt.stopId; }) || { id: destPt.stopId, name: destPt.label, lat: destPt.lat, lng: destPt.lng, cat: destPt.cat || 'scenic' })
+            : { id: 'custom-dest', name: destPt.label, lat: destPt.lat, lng: destPt.lng, cat: destPt.cat || 'scenic' };
+          this.useGpsOrigin = (typeof opts.useGpsOrigin === 'boolean') ? opts.useGpsOrigin : !!originPt.isGps;
+          this.customOriginLocked = !!opts.customOriginLocked;
+          if (opts.preferredMode) this.preferredMode = opts.preferredMode;
           this.active = true;
           if (!opts.keepFollowing) this.following = false;
           this.activeStepIdx = 0;
           this.stepsOpen = false;
+          this.overviewMode = false;
+
+          if (!wasActive) {
+            this._prevTileStyle = AppState.mapTileStyle || 'esri';
+            this._userChangedStyle = false;
+            MapController.setTileStyle('osm');
+          } else if (!this._userChangedStyle && AppState.mapTileStyle !== 'osm' && !opts.isReroute) {
+            MapController.setTileStyle('osm');
+          }
 
           UIController.switchTab('map');
           document.getElementById('app-shell').classList.add('nav-mode');
           document.getElementById('nav-overlay').classList.add('active');
+          document.getElementById('nav-overlay').classList.remove('steps-open');
           document.getElementById('nav-steps-list').classList.remove('open');
           var altRow = document.getElementById('nav-alt-row');
           if (altRow) {
             altRow.classList.remove('visible');
             altRow.innerHTML = '';
           }
+          var nextPill = document.getElementById('nav-next-turn-pill');
+          if (nextPill) nextPill.classList.remove('visible');
 
           // Loading UI state
           document.getElementById('nav-turn-icon').innerHTML = NAV_ARROWS.straight;
           document.getElementById('nav-turn-dist').textContent = 'Đang tìm đường...';
-          document.getElementById('nav-turn-text').textContent = 'Đang tìm các tuyến đường tới ' + dest.name;
-          document.getElementById('nav-route-sub').textContent = this.origin.label + ' → ' + dest.name;
-          document.getElementById('nav-dest-icon').innerHTML = (ICONS_3D[dest.cat] || ICONS_3D.scenic)(32);
-          document.getElementById('nav-dest-name').textContent = dest.name;
+          document.getElementById('nav-turn-text').textContent = 'Đang tìm tuyến từ ' + this.origin.label + ' → ' + this.destPoint.label;
+          document.getElementById('nav-route-sub').textContent = this.origin.label + ' → ' + this.destPoint.label;
+          document.getElementById('nav-dest-icon').innerHTML = (ICONS_3D[this.destPoint.cat] || ICONS_3D.scenic)(32);
+          document.getElementById('nav-dest-name').textContent = this.destPoint.label;
           document.getElementById('nav-eta-pill').textContent = '...';
           this.updateVoiceBtn();
           this.updateGoBtn();
           this.updateOriginBtn();
+          this.updateOverviewBtn();
 
-          var routes = await this.fetchOsrmRoutes(this.origin.lat, this.origin.lng, dest.lat, dest.lng, { includeMotorbikeAlt: true });
+          var routes = await this.fetchOsrmRoutes(this.origin.lat, this.origin.lng, this.destPoint.lat, this.destPoint.lng, { includeMotorbikeAlt: true });
           if (!this.active || seq !== this._reqSeq) return; // exited or superseded while fetching
           if (!routes || routes.length === 0) {
-            routes = [this.buildFallbackRoute(this.origin, dest)];
+            routes = [this.buildFallbackRoute(this.origin, this.destStop)];
+          }
+
+          var initIdx = 0;
+          if (this.preferredMode === 'motorbike') {
+            var mIdx = routes.findIndex(function (r) { return r.mode === 'motorbike'; });
+            if (mIdx >= 0) initIdx = mIdx;
           }
 
           this.routes = routes;
-          this.selectedRouteIdx = 0;
-          this.route = routes[0];
+          this.selectedRouteIdx = initIdx;
+          this.route = routes[initIdx];
+          MapController.setNavEndpoints(this.origin, this.destPoint);
+          MapController.updateNavOffRouteLine(null);
           this.applySelectedRoute(!this.following);
           if (!opts.silent) this.speakCurrentStep();
 
-          // Probe live GPS automatically if we started on fallback origin while GPS origin is desired
-          if (this.useGpsOrigin && !this.origin.isGps && !opts.skipGpsProbe && navigator.geolocation) {
+          // Probe live GPS automatically when fallback origin was used without an explicit fixed point A
+          if (this.useGpsOrigin && !this.origin.isGps && !this.customOriginLocked && !opts.skipGpsProbe && navigator.geolocation) {
             this.requestGpsAndReroute(seq);
           }
         },
@@ -5739,13 +6351,13 @@
           try {
             navigator.geolocation.getCurrentPosition(
               function (pos) {
-                if (!self.active || !self.useGpsOrigin || (self.origin && self.origin.isGps)) return;
+                if (!self.active || !self.useGpsOrigin || self.customOriginLocked || (self.origin && self.origin.isGps)) return;
                 if (originSeq && originSeq !== self._reqSeq) return;
-                if (!self.destStop) return;
+                if (!self.destPoint) return;
                 var lat = pos.coords.latitude;
                 var lng = pos.coords.longitude;
                 var acc = pos.coords.accuracy || 25;
-                if (haversineMeters(lat, lng, self.destStop.lat, self.destStop.lng) <= 30) return;
+                if (haversineMeters(lat, lng, self.destPoint.lat, self.destPoint.lng) <= 30) return;
                 AppState.currentPos = { lat: lat, lng: lng, ts: Date.now(), acc: acc };
                 MapController.setVehiclePosition(lat, lng, 0, true);
                 self.rerouteFromGps(lat, lng, false);
@@ -5757,7 +6369,7 @@
         },
 
         rerouteFromGps: async function (lat, lng, isSilent) {
-          if (!this.active || !this.destStop || this.rerouting) return;
+          if (!this.active || !this.destPoint || this.rerouting) return;
           var wasFallback = !this.origin || !this.origin.isGps;
           this.rerouting = true;
           this.lastRerouteTs = Date.now();
@@ -5768,17 +6380,134 @@
             acc: (AppState.currentPos && AppState.currentPos.acc) || 20
           };
           try {
-            await this.startToStop(this.destStop.id, true, {
-              keepFollowing: this.following,
-              silent: !!isSilent,
-              skipGpsProbe: true
-            });
+            await this.startRouteAB(
+              { lat: lat, lng: lng, label: 'Vị trí GPS của bạn', isGps: true },
+              this.destPoint,
+              {
+                keepFollowing: this.following,
+                silent: !!isSilent,
+                skipGpsProbe: true,
+                useGpsOrigin: true,
+                customOriginLocked: false,
+                preferredMode: this.preferredMode,
+                isReroute: true
+              }
+            );
             if (wasFallback && this.active && this.origin && this.origin.isGps) {
               showBannerToast('Đã cập nhật lộ trình từ vị trí GPS của bạn!');
             }
           } finally {
             this.rerouting = false;
           }
+        },
+
+        showRerouteBanner: function (msg, isOk) {
+          var pill = document.getElementById('nav-reroute-pill');
+          if (!pill) return;
+          clearTimeout(this._rerouteBannerTimer);
+          pill.classList.remove('ok');
+          if (isOk) pill.classList.add('ok');
+          pill.textContent = msg;
+          pill.classList.add('visible');
+          if (isOk) {
+            this._rerouteBannerTimer = setTimeout(function () {
+              pill.classList.remove('visible');
+            }, 4200);
+          }
+        },
+
+        triggerOffRouteReroute: async function (lat, lng, offDistM) {
+          if (!this.active || !this.destPoint || this.rerouting) return;
+          this.isOffRoute = true;
+          this.rerouting = true;
+          this.lastRerouteTs = Date.now();
+          this.offRouteCount = 0;
+          this.rerouteCount++;
+
+          this.showRerouteBanner('Đi lệch tuyến (' + Math.round(offDistM) + 'm) — Đang tự điều chỉnh đường mới...', false);
+          SoundFX.reroute();
+          if (this.voiceEnabled && window.speechSynthesis) {
+            try {
+              window.speechSynthesis.cancel();
+              var u = new SpeechSynthesisUtterance('Bạn đã đi lệch tuyến, đang tính lại đường mới');
+              u.lang = 'vi-VN';
+              u.rate = 1.05;
+              window.speechSynthesis.speak(u);
+            } catch (e) {}
+          }
+
+          AppState.currentPos = {
+            lat: lat,
+            lng: lng,
+            ts: Date.now(),
+            acc: (AppState.currentPos && AppState.currentPos.acc) || 15
+          };
+
+          try {
+            await this.startRouteAB(
+              { lat: lat, lng: lng, label: 'Vị trí GPS của bạn', isGps: true },
+              this.destPoint,
+              {
+                keepFollowing: this.following,
+                silent: true,
+                skipGpsProbe: true,
+                useGpsOrigin: true,
+                customOriginLocked: false,
+                preferredMode: this.preferredMode,
+                isReroute: true
+              }
+            );
+            if (this.active && this.route) {
+              var km = (this.route.distance / 1000).toFixed(1);
+              var dur = formatDuration(this.route.duration);
+              this.isOffRoute = false;
+              MapController.updateNavOffRouteLine(null);
+              this.showRerouteBanner('Đã điều chỉnh tuyến mới • Còn ' + km + ' km (' + dur + ')', true);
+              this.speakCurrentStep();
+            }
+          } finally {
+            this.rerouting = false;
+          }
+        },
+
+        simulateOffRoute: function () {
+          if (!this.active || !this.route || !this.route.coords || this.route.coords.length < 2) return;
+          var coords = this.route.coords;
+          var idx = Math.max(1, Math.min(coords.length - 1, Math.floor(coords.length * 0.22)));
+          var base = coords[idx];
+          var prev = coords[Math.max(0, idx - 1)];
+          var brg = computeBearing(prev[1], prev[0], base[1], base[0]);
+          var perpRad = ((brg + 90) % 360) * Math.PI / 180;
+          var offsetMeters = 180;
+          var dLat = (offsetMeters * Math.cos(perpRad)) / 111320;
+          var dLng = (offsetMeters * Math.sin(perpRad)) / (111320 * Math.cos(base[1] * Math.PI / 180));
+          var simLat = Number((base[1] + dLat).toFixed(6));
+          var simLng = Number((base[0] + dLng).toFixed(6));
+
+          this.following = true;
+          this.customOriginLocked = false;
+          this.useGpsOrigin = true;
+          this.lastRerouteTs = 0;
+          this.offRouteCount = 2;
+          this.updateGoBtn();
+          AppState.currentPos = { lat: simLat, lng: simLng, ts: Date.now(), acc: 12 };
+          MapController.setVehiclePosition(simLat, simLng, (brg + 90) % 360, true);
+          this.onGpsUpdate(simLat, simLng, (brg + 90) % 360);
+        },
+
+        swapCurrentEndpoints: function () {
+          if (!this.origin || !this.destPoint) return;
+          var oldA = this.origin;
+          var oldB = this.destPoint;
+          var newA = { lat: oldB.lat, lng: oldB.lng, label: oldB.label, isGps: false, stopId: oldB.stopId };
+          var newB = { lat: oldA.lat, lng: oldA.lng, label: oldA.label, cat: 'scenic', stopId: oldA.stopId };
+          var matchStop = oldA.stopId ? AppState.stops.find(function (s) { return s.id === oldA.stopId; }) : null;
+          if (matchStop) newB.cat = matchStop.cat;
+          this.startRouteAB(newA, newB, {
+            useGpsOrigin: false,
+            customOriginLocked: true,
+            preferredMode: this.preferredMode
+          });
         },
 
         selectRoute: function (idx) {
@@ -5791,7 +6520,7 @@
         },
 
         applySelectedRoute: function (shouldFit) {
-          if (!this.route || !this.destStop || !this.origin) return;
+          if (!this.route || !this.destPoint || !this.origin) return;
           var self = this;
           var altList = [];
           (this.routes || []).forEach(function (r, idx) {
@@ -5800,18 +6529,19 @@
             }
           });
           MapController.updateNavRoutes(this.route.coords, altList);
+          MapController.updateNavTurnPoints(this.route.steps || [], this.activeStepIdx);
 
           var vehPt = (this.origin.isGps && AppState.currentPos) ? AppState.currentPos : this.origin;
           MapController.setVehiclePosition(
             vehPt.lat,
             vehPt.lng,
-            computeBearing(vehPt.lat, vehPt.lng, this.destStop.lat, this.destStop.lng),
+            computeBearing(vehPt.lat, vehPt.lng, this.destPoint.lat, this.destPoint.lng),
             true
           );
 
           var gmapsLink = document.getElementById('btn-nav-gmaps');
           if (gmapsLink) {
-            var baseUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + this.destStop.lat + ',' + this.destStop.lng + '&travelmode=driving';
+            var baseUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + this.destPoint.lat + ',' + this.destPoint.lng + '&travelmode=driving';
             if (!this.origin.isGps) {
               baseUrl += '&origin=' + this.origin.lat + ',' + this.origin.lng;
             }
@@ -5825,18 +6555,35 @@
         },
 
         renderNavigationUI: function () {
-          if (!this.route || !this.destStop) return;
+          if (!this.route || !this.destPoint) return;
           var steps = this.route.steps || [];
           var step = steps[this.activeStepIdx] || steps[0] || { distance: this.route.distance, maneuver: { type: 'straight' } };
           var arrowKey = this.getArrowKey(step);
-          var text = this.translateStep(step, this.destStop.name);
+          var text = this.translateStep(step, this.destPoint.label);
 
           document.getElementById('nav-turn-icon').innerHTML = NAV_ARROWS[arrowKey] || NAV_ARROWS.straight;
           document.getElementById('nav-turn-dist').textContent = step.distance > 0 ? formatMeters(step.distance) : 'Điểm đến';
           document.getElementById('nav-turn-text').textContent = text;
-          document.getElementById('nav-route-sub').textContent = this.origin.label + ' → ' + this.destStop.name;
+          document.getElementById('nav-route-sub').textContent = this.origin.label + ' → ' + this.destPoint.label;
           var srcText = this.route.sourceLabel + (this.route.summary ? ' • ' + this.route.summary : '');
           document.getElementById('nav-source-badge').textContent = srcText;
+
+          var nextStep = steps[this.activeStepIdx + 1];
+          var nextPill = document.getElementById('nav-next-turn-pill');
+          if (nextPill) {
+            if (nextStep) {
+              var nArrow = NAV_ARROWS[this.getArrowKey(nextStep)] || NAV_ARROWS.straight;
+              var nText = this.translateStep(nextStep, this.destPoint.label);
+              nextPill.innerHTML = '<span style="display:inline-flex;width:14px;height:14px;flex-shrink:0;">' + nArrow + '</span>' +
+                '<span>Sau đó: ' + escapeHtml(nText) + '</span>';
+              nextPill.classList.add('visible');
+            } else {
+              nextPill.classList.remove('visible');
+              nextPill.innerHTML = '';
+            }
+          }
+
+          MapController.updateNavTurnPoints(steps, this.activeStepIdx);
 
           var totalKm = (this.route.distance / 1000).toFixed(1);
           document.getElementById('nav-eta-pill').textContent = totalKm + ' km • ' + formatDuration(this.route.duration);
@@ -5871,16 +6618,37 @@
           }
 
           var listEl = document.getElementById('nav-steps-list');
-          listEl.innerHTML = steps.map(function (st, idx) {
+          var headHtml = '<div class="nav-steps-head">' +
+            '<button type="button" class="clay-btn sm sky" id="btn-nav-steps-ab" style="padding:5px 10px;font-size:11px;">Đổi A ↔ B</button>' +
+            '<button type="button" class="clay-btn sm sand" id="btn-nav-sim-offroute" style="padding:5px 10px;font-size:11px;">Giả lập đi lệch (Test)</button>' +
+          '</div>';
+          listEl.innerHTML = headHtml + steps.map(function (st, idx) {
             var aKey = self.getArrowKey(st);
-            var instr = self.translateStep(st, self.destStop.name);
+            var instr = self.translateStep(st, self.destPoint.label);
             var distStr = st.distance > 0 ? formatMeters(st.distance) : 'Đích';
+            var durStr = st.duration >= 60 ? (' • ' + formatDuration(st.duration)) : '';
+            var refTag = st.ref ? (' <span style="display:inline-block;padding:1px 5px;border-radius:6px;background:#FFF3C4;color:#6B4600;font-size:10px;">' + escapeHtml(st.ref) + '</span>') : '';
             return '<button class="nav-step-item ' + (idx === self.activeStepIdx ? 'current' : '') + '" data-step-idx="' + idx + '">' +
               '<span class="nav-step-ico">' + (NAV_ARROWS[aKey] || NAV_ARROWS.straight) + '</span>' +
-              '<span style="flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink);">' + escapeHtml(instr) + '</span>' +
-              '<span class="tabular" style="font-size:11.5px;font-weight:700;color:var(--ink-muted);flex-shrink:0;">' + distStr + '</span>' +
+              '<span style="flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink);">' + escapeHtml(instr) + refTag + '</span>' +
+              '<span class="tabular" style="font-size:11px;font-weight:700;color:var(--ink-muted);flex-shrink:0;">' + distStr + durStr + '</span>' +
             '</button>';
           }).join('');
+
+          var abBtn = document.getElementById('btn-nav-steps-ab');
+          if (abBtn) {
+            abBtn.addEventListener('click', function () {
+              SoundFX.pop();
+              self.swapCurrentEndpoints();
+            });
+          }
+          var simBtn = document.getElementById('btn-nav-sim-offroute');
+          if (simBtn) {
+            simBtn.addEventListener('click', function () {
+              SoundFX.pop();
+              self.simulateOffRoute();
+            });
+          }
 
           listEl.querySelectorAll('.nav-step-item').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -5890,7 +6658,7 @@
               self.renderNavigationUI();
               var loc = steps[idx] && steps[idx].maneuver && steps[idx].maneuver.location;
               if (loc && loc.length === 2) {
-                MapController.flyTo(loc[1], loc[0], 16.0, 58, -10);
+                MapController.flyTo(loc[1], loc[0], 16.5, 58, -10);
               }
             });
           });
@@ -5899,56 +6667,57 @@
         toggleGo: function () {
           if (!this.route) return;
           this.following = !this.following;
+          this.overviewMode = false;
           this.updateGoBtn();
+          this.updateOverviewBtn();
           if (this.following) {
             if (!GpsEngine.active) GpsEngine.start();
-            var startPt = AppState.currentPos || this.origin;
-            MapController.flyTo(startPt.lat, startPt.lng, 16.2, 62, 0);
+            var startPt = (this.origin && this.origin.isGps && AppState.currentPos) ? AppState.currentPos : (AppState.currentPos || this.origin);
+            MapController.flyTo(startPt.lat, startPt.lng, 16.4, 62, 0);
             this.speakCurrentStep();
-            showBannerToast('Đang dẫn đường trực tiếp 3D!');
+            showBannerToast('Đang dẫn đường trực tiếp 3D (tự sửa tuyến khi đi lệch)!');
           } else {
             MapController.fitCoords(this.route.coords);
           }
         },
 
+        toggleOverview: function () {
+          if (!this.route) return;
+          this.overviewMode = !this.overviewMode;
+          this.updateOverviewBtn();
+          if (this.overviewMode) {
+            MapController.fitCoords(this.route.coords);
+          } else {
+            var pt = (this.origin && this.origin.isGps && AppState.currentPos) ? AppState.currentPos : this.origin;
+            if (pt) MapController.flyTo(pt.lat, pt.lng, 16.4, 62, 0);
+          }
+        },
+
+        cycleTileStyle: function () {
+          this._userChangedStyle = true;
+          var order = ['osm', 'sat', 'esri'];
+          var cur = AppState.mapTileStyle || 'osm';
+          var nxt = order[(order.indexOf(cur) + 1) % order.length];
+          MapController.setTileStyle(nxt);
+          var names = { osm: 'Bản đồ đường phố chi tiết (OSM)', sat: 'Ảnh vệ tinh thực tế', esri: 'Bản đồ Pastel 3D' };
+          showBannerToast(names[nxt] || 'Đã đổi nền bản đồ');
+        },
+
+        updateOverviewBtn: function () {
+          var btn = document.getElementById('btn-nav-overview');
+          if (!btn) return;
+          btn.textContent = this.overviewMode ? 'Cận cảnh' : 'Toàn tuyến';
+          btn.classList.toggle('active', this.overviewMode);
+        },
+
         toggleOrigin: function () {
-          if (!this.destStop) return;
-          if (this.origin && this.origin.isGps) {
-            this.startToStop(this.destStop.id, false, { skipGpsProbe: true });
-            return;
-          }
-          if (AppState.currentPos) {
-            this.startToStop(this.destStop.id, true, { skipGpsProbe: true });
-            return;
-          }
-          if (navigator.geolocation) {
-            var self = this;
-            showBannerToast('Đang lấy vị trí GPS của bạn...');
-            navigator.geolocation.getCurrentPosition(
-              function (pos) {
-                AppState.currentPos = {
-                  lat: pos.coords.latitude,
-                  lng: pos.coords.longitude,
-                  ts: Date.now(),
-                  acc: pos.coords.accuracy || 20
-                };
-                if (self.active && self.destStop) {
-                  self.startToStop(self.destStop.id, true, { keepFollowing: self.following, skipGpsProbe: true });
-                }
-              },
-              function () {
-                showBannerToast('Không lấy được GPS — hãy bật Vị trí cho trình duyệt');
-              },
-              { enableHighAccuracy: true, timeout: 8000, maximumAge: 10000 }
-            );
-            return;
-          }
-          showBannerToast('Chưa có GPS hiện tại — đang dùng điểm trước đó');
+          UIController.openRoutePlanner();
         },
 
         toggleSteps: function () {
           this.stepsOpen = !this.stepsOpen;
           document.getElementById('nav-steps-list').classList.toggle('open', this.stepsOpen);
+          document.getElementById('nav-overlay').classList.toggle('steps-open', this.stepsOpen);
         },
 
         toggleVoice: function () {
@@ -5962,13 +6731,13 @@
         },
 
         speakCurrentStep: function () {
-          if (!this.voiceEnabled || !this.route || !window.speechSynthesis) return;
+          if (!this.voiceEnabled || !this.route || !this.destPoint || !window.speechSynthesis) return;
           try {
             var steps = this.route.steps || [];
             var st = steps[this.activeStepIdx];
             if (!st) return;
             window.speechSynthesis.cancel();
-            var msg = this.translateStep(st, this.destStop.name);
+            var msg = this.translateStep(st, this.destPoint.label);
             var utt = new SpeechSynthesisUtterance(msg);
             utt.lang = 'vi-VN';
             utt.rate = 1.05;
@@ -5977,27 +6746,40 @@
         },
 
         onGpsUpdate: function (lat, lng, bearing) {
-          if (!this.active || !this.route) return;
-          // 1. Upgrade fallback origin to real GPS route immediately when GPS locks in
-          if (this.useGpsOrigin && (!this.origin || !this.origin.isGps) && !this.rerouting &&
-              (Date.now() - this.lastRerouteTs > 10000) && this.destStop &&
-              haversineMeters(lat, lng, this.destStop.lat, this.destStop.lng) > 30) {
+          if (!this.active || !this.route || !this.destPoint) return;
+          // 1. Upgrade fallback origin to real GPS route immediately when GPS locks in (unless user chose a fixed A point)
+          if (this.useGpsOrigin && !this.customOriginLocked && (!this.origin || !this.origin.isGps) &&
+              !this.rerouting && (Date.now() - this.lastRerouteTs > 10000) &&
+              haversineMeters(lat, lng, this.destPoint.lat, this.destPoint.lng) > 30) {
             this.rerouteFromGps(lat, lng, false);
             return;
           }
-          // 2. Off-route automatic recalculation when navigating with GPS
-          if (this.origin && this.origin.isGps && this.route.coords && this.route.coords.length > 1 &&
-              !this.rerouting && (Date.now() - this.lastRerouteTs > 25000)) {
-            if (distanceToPolylineMeters(lat, lng, this.route.coords) > 150) {
-              showBannerToast('Đi lệch tuyến — đang tính lại lộ trình...');
-              this.rerouteFromGps(lat, lng, true);
-              return;
+
+          // 2. Smart adaptive off-route & wrong-way detection when following GPS
+          if (((this.origin && this.origin.isGps) || this.following) && this.route.coords && this.route.coords.length > 1) {
+            var proj = projectPointToPolyline(lat, lng, this.route.coords);
+            var acc = (AppState.currentPos && AppState.currentPos.acc) || 15;
+            var thresh = Math.max(45, Math.min(85, acc * 2.2));
+            var wrongWay = (typeof bearing === 'number' && bearing > 0 && angleDiffDeg(bearing, proj.segmentHeading) > 135 && proj.distMeters > 25);
+            if (proj.distMeters > thresh || wrongWay) {
+              this.offRouteCount++;
+              MapController.updateNavOffRouteLine(lat, lng, proj.nearestCoord);
+              if ((this.offRouteCount >= 2 || proj.distMeters > 95) && !this.rerouting && (Date.now() - this.lastRerouteTs > 9000)) {
+                this.triggerOffRouteReroute(lat, lng, proj.distMeters);
+                return;
+              }
+            } else {
+              this.offRouteCount = 0;
+              if (this.isOffRoute) {
+                this.isOffRoute = false;
+                MapController.updateNavOffRouteLine(null);
+              }
             }
           }
 
           var steps = this.route.steps || [];
-          if (this.following) {
-            MapController.flyTo(lat, lng, 16.4, 62, bearing || 0);
+          if (this.following && !this.overviewMode) {
+            MapController.flyTo(lat, lng, 16.5, 62, bearing || 0);
           }
 
           if (!this.origin || !this.origin.isGps) return;
@@ -6017,20 +6799,18 @@
               }
             }
           }
-          if (this.destStop) {
-            var remMeters = distToTurn;
-            if (steps.length > 1 && this.activeStepIdx < steps.length - 1) {
-              for (var i = this.activeStepIdx + 1; i < steps.length; i++) {
-                remMeters += (steps[i].distance || 0);
-              }
-            } else {
-              remMeters = haversineMeters(lat, lng, this.destStop.lat, this.destStop.lng);
+          var remMeters = distToTurn;
+          if (steps.length > 1 && this.activeStepIdx < steps.length - 1) {
+            for (var i = this.activeStepIdx + 1; i < steps.length; i++) {
+              remMeters += (steps[i].distance || 0);
             }
-            var remSec = this.route.distance > 0
-              ? this.route.duration * Math.min(1.5, remMeters / this.route.distance)
-              : (remMeters / 1000 / 35) * 3600;
-            document.getElementById('nav-eta-pill').textContent = (remMeters / 1000).toFixed(1) + ' km • ' + formatDuration(remSec);
+          } else {
+            remMeters = haversineMeters(lat, lng, this.destPoint.lat, this.destPoint.lng);
           }
+          var remSec = this.route.distance > 0
+            ? this.route.duration * Math.min(1.5, remMeters / this.route.distance)
+            : (remMeters / 1000 / 35) * 3600;
+          document.getElementById('nav-eta-pill').textContent = (remMeters / 1000).toFixed(1) + ' km • ' + formatDuration(remSec);
         },
 
         updateVoiceBtn: function () {
@@ -6053,7 +6833,7 @@
         updateOriginBtn: function () {
           var btn = document.getElementById('btn-nav-origin');
           if (!btn || !this.origin) return;
-          btn.textContent = this.origin.isGps ? 'Từ GPS' : 'Từ điểm trước';
+          btn.textContent = this.origin.isGps ? 'Từ GPS' : 'A → B';
           btn.classList.toggle('gps', !!this.origin.isGps);
         },
 
@@ -6062,8 +6842,12 @@
           this.active = false;
           this.following = false;
           this.rerouting = false;
+          this.isOffRoute = false;
+          this.offRouteCount = 0;
+          this.overviewMode = false;
           this.routes = [];
           this.selectedRouteIdx = 0;
+          clearTimeout(this._rerouteBannerTimer);
           if (window.speechSynthesis) {
             try { window.speechSynthesis.cancel(); } catch (e) {}
           }
@@ -6072,9 +6856,21 @@
             altRow.classList.remove('visible');
             altRow.innerHTML = '';
           }
+          var nextPill = document.getElementById('nav-next-turn-pill');
+          if (nextPill) nextPill.classList.remove('visible');
+          var rrPill = document.getElementById('nav-reroute-pill');
+          if (rrPill) rrPill.classList.remove('visible');
+          if (this._prevTileStyle) {
+            MapController.setTileStyle(this._prevTileStyle);
+            this._prevTileStyle = null;
+          }
           document.getElementById('app-shell').classList.remove('nav-mode');
           document.getElementById('nav-overlay').classList.remove('active');
+          document.getElementById('nav-overlay').classList.remove('steps-open');
           MapController.updateNavRoutes([], []);
+          MapController.setNavEndpoints(null, null);
+          MapController.updateNavTurnPoints([], 0);
+          MapController.updateNavOffRouteLine(null);
           if (!GpsEngine.active && !ReplayEngine.active && !AppState.currentPos) {
             MapController.setVehiclePosition(0, 0, 0, false);
           }
@@ -6770,6 +7566,8 @@
           document.getElementById('ico-pin-here').innerHTML = UI_ICONS.pin;
           document.getElementById('ico-wallet').innerHTML = UI_ICONS.wallet;
           document.getElementById('ico-cube').innerHTML = UI_ICONS.cube;
+          var rAb = document.getElementById('ico-route-ab');
+          if (rAb) rAb.innerHTML = UI_ICONS.route;
           document.getElementById('ico-compass').innerHTML = UI_ICONS.compass;
           document.getElementById('ico-sparkle').innerHTML = UI_ICONS.sparkle;
           document.getElementById('ico-sun').innerHTML = UI_ICONS.sun;
@@ -6800,6 +7598,10 @@
           document.getElementById('btn-toggle-map-mode').addEventListener('click', function () {
             SoundFX.pop();
             MapController.switchMode(AppState.mapMode === 'maplibre' ? 'diorama' : 'maplibre');
+          });
+          document.getElementById('btn-open-route-planner').addEventListener('click', function () {
+            SoundFX.pop();
+            self.openRoutePlanner();
           });
           document.getElementById('btn-recenter').addEventListener('click', function () {
             SoundFX.pop();
@@ -6839,6 +7641,27 @@
             SoundFX.pop();
             NavEngine.toggleOrigin();
           });
+          document.getElementById('nav-route-sub').addEventListener('click', function () {
+            SoundFX.pop();
+            self.openRoutePlanner();
+          });
+          document.getElementById('btn-nav-mapstyle').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.cycleTileStyle();
+          });
+          document.getElementById('btn-nav-overview').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.toggleOverview();
+          });
+          document.getElementById('btn-nav-zoom-in').addEventListener('click', function () {
+            SoundFX.pop();
+            MapController.zoomBy(1.1);
+          });
+          document.getElementById('btn-nav-zoom-out').addEventListener('click', function () {
+            SoundFX.pop();
+            MapController.zoomBy(-1.1);
+          });
+          this.bindRoutePlannerEvents();
           document.getElementById('btn-nav-voice').addEventListener('click', function () {
             NavEngine.toggleVoice();
           });
@@ -7763,6 +8586,215 @@
           }
           this.refreshSettingsModal();
           showBannerToast('Đã tải xong bản đồ & tuyến đường Offline!');
+        },
+
+        openRoutePlanner: function () {
+          var oSel = document.getElementById('ab-origin-select');
+          var dSel = document.getElementById('ab-dest-select');
+          if (!oSel || !dSel) return;
+
+          var stopOpts = AppState.stops.map(function (st, idx) {
+            return '<option value="' + escapeHtml(st.id) + '">' + (idx + 1) + '. ' + escapeHtml(st.name) + ' (Ngày ' + Number(st.day) + ')</option>';
+          }).join('');
+
+          oSel.innerHTML = '<option value="gps">Vị trí GPS hiện tại</option>' + stopOpts + '<option value="custom">Tìm địa chỉ khác...</option>';
+          dSel.innerHTML = stopOpts + '<option value="custom">Tìm địa chỉ khác...</option>';
+
+          if (NavEngine.active && NavEngine.origin) {
+            if (NavEngine.origin.isGps) oSel.value = 'gps';
+            else if (NavEngine.origin.stopId && oSel.querySelector('option[value="' + NavEngine.origin.stopId + '"]')) {
+              oSel.value = NavEngine.origin.stopId;
+            }
+          } else {
+            oSel.value = 'd26-homestay';
+          }
+
+          if (NavEngine.active && NavEngine.destPoint && NavEngine.destPoint.stopId &&
+              dSel.querySelector('option[value="' + NavEngine.destPoint.stopId + '"]')) {
+            dSel.value = NavEngine.destPoint.stopId;
+          } else {
+            var next = this.getNextUncheckedStop();
+            var defB = (next && next.id !== oSel.value) ? next.id : (AppState.stops[1] ? AppState.stops[1].id : AppState.stops[0].id);
+            dSel.value = defB;
+          }
+
+          this.abCustomOrigin = null;
+          this.abCustomDest = null;
+          this.abMode = NavEngine.preferredMode || 'auto';
+          document.querySelectorAll('#ab-mode-pills [data-ab-mode]').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-ab-mode') === UIController.abMode);
+          });
+          document.getElementById('ab-origin-search-wrap').style.display = oSel.value === 'custom' ? 'block' : 'none';
+          document.getElementById('ab-dest-search-wrap').style.display = dSel.value === 'custom' ? 'block' : 'none';
+          document.getElementById('ab-origin-picked').textContent = '';
+          document.getElementById('ab-dest-picked').textContent = '';
+          this.openModal('modal-route-ab');
+        },
+
+        searchNominatimForAB: async function (which) {
+          var qEl = document.getElementById(which === 'origin' ? 'ab-origin-query' : 'ab-dest-query');
+          var resEl = document.getElementById(which === 'origin' ? 'ab-origin-results' : 'ab-dest-results');
+          var pickedEl = document.getElementById(which === 'origin' ? 'ab-origin-picked' : 'ab-dest-picked');
+          var q = qEl.value.trim();
+          if (!q) { showBannerToast('Nhập tên quán hoặc địa điểm cần tìm!'); return; }
+          if (!navigator.onLine) { showBannerToast('Cần mạng để tìm địa chỉ mới!'); return; }
+          resEl.innerHTML = '<div class="search-res-item" style="color:var(--ink-muted);">Đang tìm địa chỉ...</div>';
+          resEl.classList.add('open');
+          var self = this;
+          try {
+            var ctrl = new AbortController();
+            setTimeout(function () { ctrl.abort(); }, 5000);
+            var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=vi&countrycodes=vn&q=' + encodeURIComponent(q);
+            var resp = await fetch(url, { signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+            var items = resp.ok ? await resp.json() : [];
+            if (!items || items.length === 0) {
+              resEl.innerHTML = '<div class="search-res-item" style="color:var(--ink-muted);">Không tìm thấy kết quả phù hợp</div>';
+              return;
+            }
+            resEl.innerHTML = items.map(function (it, idx) {
+              var shortName = (it.display_name || '').split(',').slice(0, 3).join(', ');
+              return '<button type="button" class="search-res-item" data-ab-idx="' + idx + '">' + escapeHtml(shortName) + '</button>';
+            }).join('');
+            resEl.querySelectorAll('[data-ab-idx]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var item = items[parseInt(btn.getAttribute('data-ab-idx'), 10)];
+                if (!item) return;
+                var label = (item.name || item.display_name.split(',')[0] || q).trim();
+                var pt = { lat: parseFloat(item.lat), lng: parseFloat(item.lon), label: label, isGps: false };
+                if (which === 'origin') self.abCustomOrigin = pt;
+                else self.abCustomDest = Object.assign({ cat: 'scenic' }, pt);
+                pickedEl.textContent = 'Đã chọn: ' + label;
+                resEl.classList.remove('open');
+                SoundFX.pop();
+              });
+            });
+          } catch (e) {
+            resEl.innerHTML = '<div class="search-res-item" style="color:var(--ink-muted);">Lỗi tìm kiếm — thử lại sau</div>';
+          }
+        },
+
+        bindRoutePlannerEvents: function () {
+          var self = this;
+          var oSel = document.getElementById('ab-origin-select');
+          var dSel = document.getElementById('ab-dest-select');
+          if (!oSel || !dSel) return;
+
+          oSel.addEventListener('change', function () {
+            document.getElementById('ab-origin-search-wrap').style.display = oSel.value === 'custom' ? 'block' : 'none';
+          });
+          dSel.addEventListener('change', function () {
+            document.getElementById('ab-dest-search-wrap').style.display = dSel.value === 'custom' ? 'block' : 'none';
+          });
+          document.getElementById('btn-ab-origin-search').addEventListener('click', function () {
+            self.searchNominatimForAB('origin');
+          });
+          document.getElementById('btn-ab-dest-search').addEventListener('click', function () {
+            self.searchNominatimForAB('dest');
+          });
+          document.getElementById('btn-ab-swap').addEventListener('click', function () {
+            SoundFX.pop();
+            var ov = oSel.value;
+            var dv = dSel.value;
+            if (ov === 'gps') {
+              showBannerToast('Hãy chọn một điểm cố định ở ô A để đảo chiều với ô B!');
+              return;
+            }
+            var tmpCustom = self.abCustomOrigin;
+            self.abCustomOrigin = self.abCustomDest;
+            self.abCustomDest = tmpCustom;
+            oSel.value = dv;
+            dSel.value = ov;
+            document.getElementById('ab-origin-search-wrap').style.display = oSel.value === 'custom' ? 'block' : 'none';
+            document.getElementById('ab-dest-search-wrap').style.display = dSel.value === 'custom' ? 'block' : 'none';
+            document.getElementById('ab-origin-picked').textContent = self.abCustomOrigin ? ('Đã chọn: ' + self.abCustomOrigin.label) : '';
+            document.getElementById('ab-dest-picked').textContent = self.abCustomDest ? ('Đã chọn: ' + self.abCustomDest.label) : '';
+          });
+
+          document.querySelectorAll('#ab-mode-pills [data-ab-mode]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              self.abMode = btn.getAttribute('data-ab-mode');
+              document.querySelectorAll('#ab-mode-pills [data-ab-mode]').forEach(function (b) {
+                b.classList.toggle('active', b === btn);
+              });
+            });
+          });
+
+          document.querySelectorAll('#ab-preset-chips .ab-preset-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              SoundFX.pop();
+              var a = chip.getAttribute('data-a');
+              var b = chip.getAttribute('data-b');
+              if (a && oSel.querySelector('option[value="' + a + '"]')) oSel.value = a;
+              if (b && dSel.querySelector('option[value="' + b + '"]')) dSel.value = b;
+              document.getElementById('ab-origin-search-wrap').style.display = 'none';
+              document.getElementById('ab-dest-search-wrap').style.display = 'none';
+            });
+          });
+
+          document.getElementById('btn-ab-go').addEventListener('click', function () {
+            SoundFX.pop();
+            var resolveEndpoint = function (selVal, customObj, isOrigin) {
+              if (selVal === 'gps') {
+                if (AppState.currentPos) {
+                  return { lat: AppState.currentPos.lat, lng: AppState.currentPos.lng, label: 'Vị trí GPS của bạn', isGps: true };
+                }
+                return { needsGps: true };
+              }
+              if (selVal === 'custom') return customObj;
+              var st = AppState.stops.find(function (s) { return s.id === selVal; });
+              if (!st) return null;
+              return { lat: st.lat, lng: st.lng, label: st.name, cat: st.cat, stopId: st.id, isGps: false };
+            };
+
+            var originPt = resolveEndpoint(oSel.value, self.abCustomOrigin, true);
+            var destPt = resolveEndpoint(dSel.value, self.abCustomDest, false);
+            if (!destPt) {
+              showBannerToast('Vui lòng chọn hoặc tìm điểm kết thúc B!');
+              return;
+            }
+            if (!originPt) {
+              showBannerToast('Vui lòng chọn hoặc tìm điểm bắt đầu A!');
+              return;
+            }
+
+            var launch = function (orig) {
+              if (haversineMeters(orig.lat, orig.lng, destPt.lat, destPt.lng) < 25) {
+                showBannerToast('Điểm bắt đầu A và kết thúc B trùng nhau — hãy chọn điểm khác!');
+                return;
+              }
+              self.closeModal('modal-route-ab');
+              NavEngine.startRouteAB(orig, destPt, {
+                useGpsOrigin: !!orig.isGps,
+                customOriginLocked: !orig.isGps,
+                preferredMode: self.abMode || 'auto'
+              });
+            };
+
+            if (originPt.needsGps) {
+              if (navigator.geolocation) {
+                showBannerToast('Đang lấy GPS hiện tại làm điểm A...');
+                navigator.geolocation.getCurrentPosition(
+                  function (pos) {
+                    var gpsOrig = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: 'Vị trí GPS của bạn', isGps: true };
+                    AppState.currentPos = { lat: gpsOrig.lat, lng: gpsOrig.lng, ts: Date.now(), acc: pos.coords.accuracy || 20 };
+                    launch(gpsOrig);
+                  },
+                  function () {
+                    var hs = AppState.stops[0];
+                    showBannerToast('Không lấy được GPS — tạm chọn ' + hs.name + ' làm điểm A');
+                    launch({ lat: hs.lat, lng: hs.lng, label: hs.name, stopId: hs.id, isGps: false });
+                  },
+                  { enableHighAccuracy: true, timeout: 6000, maximumAge: 10000 }
+                );
+              } else {
+                var hs = AppState.stops[0];
+                launch({ lat: hs.lat, lng: hs.lng, label: hs.name, stopId: hs.id, isGps: false });
+              }
+              return;
+            }
+            launch(originPt);
+          });
         },
 
         openModal: function (id) {
