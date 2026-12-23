@@ -866,8 +866,6 @@
       padding: calc(var(--safe-top) + 58px) 14px calc(var(--safe-bottom) + 96px);
       background: linear-gradient(180deg, #D5F6FE 0%, #FFF9EC 26%, #FFF5DC 100%);
       display: none;
-      scrollbar-width: thin;
-      scrollbar-color: var(--peach) transparent;
     }
 
     .scroll-view.active {
@@ -1078,8 +1076,68 @@
     .stop-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       margin-top: 11px;
+    }
+
+    /* Global Sleek Floating Pastel Scrollbars (removes ugly OS grey bars & arrows) */
+    @supports not selector(::-webkit-scrollbar) {
+      .scroll-view,
+      .clay-sheet,
+      #vis-stops-list,
+      .nav-steps-list,
+      .search-results-box {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(114, 96, 128, 0.24) transparent;
+      }
+    }
+
+    .scroll-view::-webkit-scrollbar,
+    .clay-sheet::-webkit-scrollbar,
+    #vis-stops-list::-webkit-scrollbar,
+    .nav-steps-list::-webkit-scrollbar,
+    .search-results-box::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .scroll-view::-webkit-scrollbar-button,
+    .clay-sheet::-webkit-scrollbar-button,
+    #vis-stops-list::-webkit-scrollbar-button,
+    .nav-steps-list::-webkit-scrollbar-button,
+    .search-results-box::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .scroll-view::-webkit-scrollbar-track,
+    .clay-sheet::-webkit-scrollbar-track,
+    #vis-stops-list::-webkit-scrollbar-track,
+    .nav-steps-list::-webkit-scrollbar-track,
+    .search-results-box::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 16px 0;
+    }
+
+    .scroll-view::-webkit-scrollbar-thumb,
+    .clay-sheet::-webkit-scrollbar-thumb,
+    #vis-stops-list::-webkit-scrollbar-thumb,
+    .nav-steps-list::-webkit-scrollbar-thumb,
+    .search-results-box::-webkit-scrollbar-thumb {
+      background: rgba(114, 96, 128, 0.22);
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+
+    .scroll-view::-webkit-scrollbar-thumb:hover,
+    .clay-sheet::-webkit-scrollbar-thumb:hover,
+    #vis-stops-list::-webkit-scrollbar-thumb:hover,
+    .nav-steps-list::-webkit-scrollbar-thumb:hover,
+    .search-results-box::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 107, 139, 0.52);
+      background-clip: content-box;
     }
 
     /* Tab 3: Video Timeline & Badges */
@@ -1506,6 +1564,8 @@
       inset: 0;
       z-index: 80;
       background: rgba(62, 47, 68, 0.42);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1528,9 +1588,11 @@
     }
 
     .clay-sheet {
+      position: relative;
       width: 100%;
       max-height: 82vh;
       overflow-y: auto;
+      overflow-x: hidden;
       overscroll-behavior: contain;
       contain: layout style;
       background: var(--bg-milk);
@@ -1541,6 +1603,20 @@
         inset 0 -6px 10px rgba(190, 168, 200, 0.28),
         inset 0 4px 7px #FFFFFF;
       animation: sheetUp 0.28s var(--spring);
+    }
+
+    .modal-backdrop:not(.center) .clay-sheet::before {
+      content: '';
+      display: block;
+      width: 38px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(114, 96, 128, 0.22);
+      margin: -6px auto 12px;
+    }
+
+    .clay-sheet.vis-sheet::before {
+      display: none;
     }
 
     @keyframes sheetUp {
@@ -2194,7 +2270,8 @@
     }
 
     .nav-actions-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto auto auto;
       align-items: center;
       gap: 5px;
       width: 100%;
@@ -2205,15 +2282,15 @@
       font-size: 11.5px;
       gap: 3px;
       white-space: nowrap;
+      justify-content: center;
     }
 
     #btn-nav-go {
-      flex: 1;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding: 8px 10px;
-      font-size: 12px;
+      padding: 8px 8px;
+      font-size: 11.5px;
     }
 
     .nav-origin-chip {
@@ -2433,51 +2510,152 @@
       display: flex;
     }
 
-    .vis-quick-row {
+    /* Polished Visibility Modal Sheet */
+    .clay-sheet.vis-sheet {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 10px;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+      max-height: 84vh;
     }
 
-    .vis-day-label {
+    .vis-sheet-head {
+      padding: 10px 16px 12px;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF8EC 100%);
+      border-bottom: 1px solid rgba(114, 96, 128, 0.12);
+      flex-shrink: 0;
+    }
+
+    .sheet-grabber {
+      width: 38px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(114, 96, 128, 0.22);
+      margin: 0 auto 10px;
+    }
+
+    .vis-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F4ECFB;
+      color: #54378F;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .vis-quick-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 0;
+    }
+
+    .vis-quick-row .clay-btn {
+      padding: 7px 6px;
+      font-size: 11.5px;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      border-radius: 999px;
+    }
+
+    .vis-quick-row .clay-btn.is-active-preset {
+      outline: 2.5px solid #4D3282;
+      outline-offset: 1px;
+    }
+
+    #vis-stops-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px 14px 18px;
+      overscroll-behavior: contain;
+    }
+
+    .vis-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 11px;
+      border-radius: 13px;
       font-family: var(--font-display);
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink-soft);
-      margin: 10px 2px 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      margin: 12px 0 7px;
+      box-shadow: 0 2px 6px rgba(62, 47, 68, 0.05);
+    }
+
+    .vis-day-head:first-child {
+      margin-top: 2px;
+    }
+
+    .vis-day-head.day-26 {
+      background: #FFE5EB;
+      color: #9C2444;
+    }
+
+    .vis-day-head.day-27 {
+      background: #DCF5FC;
+      color: #0E5870;
+    }
+
+    .vis-day-head.day-28 {
+      background: #EDE4FF;
+      color: #4C2F8A;
+    }
+
+    .vis-day-count {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 11px;
+      font-weight: 700;
     }
 
     .vis-stop-row {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
+      gap: 10px;
+      padding: 9px 10px;
       border-radius: 18px;
       background: #FFFDF9;
-      box-shadow: 0 3px 8px rgba(62, 47, 68, 0.07);
+      box-shadow: 0 3px 10px rgba(62, 47, 68, 0.07);
       margin-bottom: 7px;
-      border: 2px solid transparent;
-      transition: opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: transform 0.15s var(--spring), opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .vis-stop-row:active {
+      transform: scale(0.985);
     }
 
     .vis-stop-row.off {
-      opacity: 0.55;
-      background: #F2EFEA;
+      opacity: 0.62;
+      background: #F4F0EA;
       border-color: rgba(114, 96, 128, 0.18);
+      box-shadow: none;
     }
 
     .vis-stop-ico {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: #F5F0E6;
+      background: #F6F0E6;
+    }
+
+    .vis-stop-row.off .vis-stop-ico {
+      filter: grayscale(0.45);
     }
 
     .vis-stop-info {
@@ -2488,11 +2666,16 @@
     .vis-stop-name {
       font-family: var(--font-display);
       font-size: 13.5px;
+      line-height: 1.25;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .vis-stop-row.off .vis-stop-name {
+      color: var(--ink-muted);
     }
 
     .vis-stop-meta {
@@ -2505,22 +2688,43 @@
       margin-top: 2px;
     }
 
-    .vis-toggle-btn {
-      padding: 6px 11px;
+    /* 3D Clay iOS Toggle Switch */
+    .vis-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
       border-radius: 999px;
-      font-family: var(--font-display);
-      font-size: 11.5px;
-      font-weight: 700;
       flex-shrink: 0;
-      background: #D9F7E4;
-      color: #165B33;
-      box-shadow: 0 3px 6px rgba(22, 91, 51, 0.12);
+      padding: 0;
+      background: linear-gradient(180deg, #6CE09C 0%, #42BD78 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(18, 92, 50, 0.2),
+        0 3px 6px rgba(66, 189, 120, 0.24);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .vis-stop-row.off .vis-toggle-btn {
-      background: #ECE7E0;
-      color: #5C4F66;
-      box-shadow: 0 2px 5px rgba(62, 47, 68, 0.08);
+    .vis-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 23px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow:
+        0 2px 5px rgba(45, 36, 56, 0.22),
+        inset 0 -2px 3px rgba(190, 175, 200, 0.28);
+      transition: left 0.2s var(--spring);
+    }
+
+    .vis-stop-row.off .vis-switch {
+      background: #DDD5E3;
+      box-shadow: inset 0 2px 4px rgba(62, 47, 68, 0.16);
+    }
+
+    .vis-stop-row.off .vis-switch::after {
+      left: 3px;
     }
 
     #map-stops-count {
@@ -3690,16 +3894,19 @@
 
     <!-- Manage Stop Visibility Modal -->
     <div class="modal-backdrop" id="modal-manage-stops" role="dialog" aria-modal="true" aria-label="Tùy chọn hiển thị điểm tham quan">
-      <div class="clay-sheet" style="max-height:84vh;overflow-y:auto;">
-        <div class="sheet-head">
-          <h2 class="sheet-title">Ẩn / Hiện Điểm Tham Quan</h2>
-          <button class="close-x" data-close="modal-manage-stops" aria-label="Đóng">×</button>
-        </div>
-        <div id="vis-summary-text" style="font-size:12.5px;color:var(--ink-soft);font-weight:600;">Đang hiện 21/21 điểm (gồm 8 điểm gợi ý thêm)</div>
-        <div class="vis-quick-row">
-          <button type="button" class="clay-btn sm mint" id="btn-vis-show-all">Hiện tất cả</button>
-          <button type="button" class="clay-btn sm sand" id="btn-vis-core-only">Chỉ 13 điểm gốc</button>
-          <button type="button" class="clay-btn sm" id="btn-vis-toggle-opt" style="background:#EFE7FF;color:#4D3282;">Bật/tắt 8 gợi ý</button>
+      <div class="clay-sheet vis-sheet">
+        <div class="vis-sheet-head">
+          <div class="sheet-grabber" aria-hidden="true"></div>
+          <div class="sheet-head" style="margin-bottom:8px;">
+            <h2 class="sheet-title">Ẩn / Hiện Điểm Tham Quan</h2>
+            <button class="close-x" data-close="modal-manage-stops" aria-label="Đóng">×</button>
+          </div>
+          <div class="vis-summary-pill tabular" id="vis-summary-text">Đang hiện 21/21 điểm (gợi ý: 8/8)</div>
+          <div class="vis-quick-row">
+            <button type="button" class="clay-btn sm mint" id="btn-vis-show-all">Hiện tất cả</button>
+            <button type="button" class="clay-btn sm sand" id="btn-vis-core-only">13 điểm gốc</button>
+            <button type="button" class="clay-btn sm" id="btn-vis-toggle-opt" style="background:#EFE7FF;color:#4D3282;">8 gợi ý</button>
+          </div>
         </div>
         <div id="vis-stops-list"></div>
       </div>
@@ -9969,17 +10176,28 @@
           var visCount = getVisibleStops().length;
           var optTotal = AppState.stops.filter(function (s) { return !!s.optional; }).length;
           var optVis = AppState.stops.filter(function (s) { return !!s.optional && !AppState.hiddenStops[s.id]; }).length;
+          var allTotal = AppState.stops.length;
           if (sumEl) {
-            sumEl.textContent = 'Đang hiện ' + visCount + '/' + AppState.stops.length + ' điểm (điểm gợi ý thêm: ' + optVis + '/' + optTotal + ')';
+            sumEl.textContent = 'Đang hiện ' + visCount + '/' + allTotal + ' điểm • Gợi ý: ' + optVis + '/' + optTotal;
+          }
+          var bAll = document.getElementById('btn-vis-show-all');
+          var bCore = document.getElementById('btn-vis-core-only');
+          var bOpt = document.getElementById('btn-vis-toggle-opt');
+          if (bAll) bAll.classList.toggle('is-active-preset', visCount === allTotal);
+          if (bCore) bCore.classList.toggle('is-active-preset', optVis === 0 && visCount === allTotal - optTotal);
+          if (bOpt) {
+            bOpt.classList.toggle('is-active-preset', optVis > 0 && optVis < optTotal);
+            bOpt.textContent = optVis > 0 ? ('Ẩn ' + optTotal + ' gợi ý') : ('Bật ' + optTotal + ' gợi ý');
           }
           var html = '';
           [26, 27, 28].forEach(function (day) {
             var dayItems = AppState.stops.filter(function (s) { return s.day === day; });
             if (dayItems.length === 0) return;
-            html += '<div class="vis-day-label">Ngày ' + day + ' (' + dayItems.filter(function (s) { return !AppState.hiddenStops[s.id]; }).length + '/' + dayItems.length + ')</div>';
+            var visInDay = dayItems.filter(function (s) { return !AppState.hiddenStops[s.id]; }).length;
+            html += '<div class="vis-day-head day-' + day + '"><span>Ngày ' + day + '</span><span class="vis-day-count tabular">' + visInDay + '/' + dayItems.length + '</span></div>';
             dayItems.forEach(function (st) {
               var isOff = !!AppState.hiddenStops[st.id];
-              html += '<div class="vis-stop-row ' + (isOff ? 'off' : '') + '">' +
+              html += '<div class="vis-stop-row ' + (isOff ? 'off' : '') + '" data-vis-row="' + escapeHtml(st.id) + '">' +
                 '<div class="vis-stop-ico">' + (ICONS_3D[st.cat] || ICONS_3D.scenic)(24) + '</div>' +
                 '<div class="vis-stop-info">' +
                   '<div class="vis-stop-name">' + escapeHtml(st.name) + '</div>' +
@@ -9988,15 +10206,15 @@
                     (st.optional ? '<span class="opt-tag" style="padding:1px 6px;font-size:10px;">Gợi ý thêm</span>' : '') +
                   '</div>' +
                 '</div>' +
-                '<button type="button" class="vis-toggle-btn" data-vis-id="' + escapeHtml(st.id) + '">' + (isOff ? 'Đã ẩn' : 'Đang hiện') + '</button>' +
+                '<button type="button" class="vis-switch" role="switch" aria-checked="' + (isOff ? 'false' : 'true') + '" aria-label="Bật/tắt ' + escapeHtml(st.name) + '" data-vis-id="' + escapeHtml(st.id) + '"></button>' +
               '</div>';
             });
           });
           listEl.innerHTML = html;
-          listEl.querySelectorAll('[data-vis-id]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
+          listEl.querySelectorAll('[data-vis-row]').forEach(function (rowEl) {
+            rowEl.addEventListener('click', function () {
               SoundFX.pop();
-              self.toggleStopVisibility(btn.getAttribute('data-vis-id'));
+              self.toggleStopVisibility(rowEl.getAttribute('data-vis-row'));
             });
           });
         },
