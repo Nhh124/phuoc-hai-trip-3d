@@ -2527,6 +2527,260 @@
       font-weight: 700;
     }
 
+    /* Itinerary Drag & Drop Reorder Mode */
+    #itin-reorder-bar {
+      position: sticky;
+      top: calc(var(--safe-top) + 48px);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: -2px 0 10px;
+      padding: 7px 10px 7px 13px;
+      border-radius: 18px;
+      background: rgba(255, 252, 245, 0.94);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 5px 14px rgba(62, 47, 68, 0.1);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border: 2px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    #itin-reorder-bar.active {
+      background: rgba(231, 250, 240, 0.96);
+      border-color: #4CCB85;
+      color: #145C35;
+    }
+
+    #view-itinerary.reordering .itinerary-list {
+      padding-left: 0;
+    }
+
+    #view-itinerary.reordering .itinerary-list::before {
+      display: none;
+    }
+
+    #view-itinerary.reordering #itin-day-pills {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .reorder-day-group {
+      margin-bottom: 14px;
+    }
+
+    .reorder-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 8px rgba(62, 47, 68, 0.06);
+    }
+
+    .reorder-day-head.day-26 {
+      background: #FFE5EB;
+      color: #9C2444;
+    }
+
+    .reorder-day-head.day-27 {
+      background: #DCF5FC;
+      color: #0E5870;
+    }
+
+    .reorder-day-head.day-28 {
+      background: #EDE4FF;
+      color: #4C2F8A;
+    }
+
+    .reorder-day-zone {
+      min-height: 52px;
+      border-radius: 18px;
+      padding: 6px;
+      background: rgba(255, 253, 249, 0.5);
+      border: 2px dashed rgba(114, 96, 128, 0.16);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .reorder-day-zone.drop-over {
+      background: #E8F9FE;
+      border-color: #2FA8CC;
+    }
+
+    .reorder-empty-hint {
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .reorder-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 18px;
+      background: #FFFDF9;
+      box-shadow: 0 4px 10px rgba(62, 47, 68, 0.08);
+      margin-bottom: 7px;
+      touch-action: pan-y;
+    }
+
+    .reorder-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .reorder-row.is-hidden {
+      opacity: 0.55;
+      border: 1.5px dashed rgba(114, 96, 128, 0.35);
+    }
+
+    .reorder-row.dragging-src {
+      display: none;
+    }
+
+    .reorder-handle {
+      width: 34px;
+      height: 38px;
+      border-radius: 12px;
+      background: #F5EFE6;
+      color: #726080;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .reorder-handle:active {
+      cursor: grabbing;
+      background: #FFE5EB;
+      color: #9C2444;
+    }
+
+    .reorder-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #FAF5EC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reorder-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .reorder-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reorder-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .reorder-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .reorder-day-chips {
+      display: flex;
+      gap: 3px;
+    }
+
+    .r-day-chip {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #F1ECE4;
+      color: #6B5B78;
+    }
+
+    .r-day-chip.active.d26 {
+      background: #FF6B8B;
+      color: #FFFFFF;
+    }
+
+    .r-day-chip.active.d27 {
+      background: #2FA8CC;
+      color: #FFFFFF;
+    }
+
+    .r-day-chip.active.d28 {
+      background: #8B6BD6;
+      color: #FFFFFF;
+    }
+
+    .reorder-arrows {
+      display: flex;
+      gap: 4px;
+    }
+
+    .r-arrow-btn {
+      width: 26px;
+      height: 24px;
+      border-radius: 8px;
+      background: #E9F6FC;
+      color: #125872;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reorder-placeholder {
+      border-radius: 18px;
+      border: 2.5px dashed #FF6B8B;
+      background: rgba(255, 143, 163, 0.14);
+      margin-bottom: 7px;
+      pointer-events: none;
+    }
+
+    .reorder-ghost {
+      position: fixed;
+      z-index: 960;
+      pointer-events: none;
+      margin: 0;
+      transform: scale(1.025);
+      box-shadow: 0 14px 28px rgba(45, 36, 56, 0.22);
+      border: 2px solid #FF8FA3;
+      opacity: 0.96;
+    }
+
     .nav-alt-meta {
       font-size: 11px;
       font-weight: 700;
@@ -3003,6 +3257,11 @@
           <button class="day-pill" data-day="28">Ngày 28</button>
         </div>
 
+        <div id="itin-reorder-bar">
+          <span id="itin-reorder-hint">Kéo thả đổi ngày &amp; thứ tự đi</span>
+          <button type="button" class="clay-btn sm sand" id="btn-itin-reorder">Sắp xếp</button>
+        </div>
+
         <div id="itin-vis-bar"></div>
 
         <div class="itinerary-list" id="itinerary-list"></div>
@@ -3235,6 +3494,20 @@
         </div>
         <p id="sheet-stop-desc" style="font-size:13.5px;line-height:1.5;margin:0 0 10px;color:var(--ink-soft);"></p>
         <div id="sheet-stop-tip" class="stop-tip" style="margin-bottom:12px;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="sheet-stop-day">Ngày đi</label>
+            <select class="clay-select" id="sheet-stop-day">
+              <option value="26">Ngày 26</option>
+              <option value="27">Ngày 27</option>
+              <option value="28">Ngày 28</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="sheet-stop-time">Khung giờ</label>
+            <input class="clay-input tabular" id="sheet-stop-time" type="text" maxlength="40" placeholder="09:00 – 10:30" />
+          </div>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" for="sheet-stop-cost">Dự kiến (VNĐ)</label>
@@ -4820,6 +5093,7 @@
         currentPos: null,
         activeTab: 'map',
         itinFilterDay: 'all',
+        itinReorderMode: false,
         mapMode: 'maplibre', // 'maplibre' | 'diorama'
         mapTileStyle: 'esri' // 'esri' | 'osm' | 'sat'
       };
@@ -8348,6 +8622,11 @@
             SoundFX.pop();
             self.openManageStopsModal();
           });
+          var btnItinReorder = document.getElementById('btn-itin-reorder');
+          if (btnItinReorder) btnItinReorder.addEventListener('click', function () {
+            SoundFX.pop();
+            self.toggleReorderMode();
+          });
           var btnVisAll = document.getElementById('btn-vis-show-all');
           if (btnVisAll) btnVisAll.addEventListener('click', function () {
             SoundFX.pop();
@@ -8597,14 +8876,36 @@
           document.getElementById('sheet-btn-save-note').addEventListener('click', function () {
             if (!self.editingStopId) return;
             var st = AppState.stops.find(function (x) { return x.id === self.editingStopId; });
+            var movedDay = false;
+            var newDay = null;
             if (st) {
               st.cost = Math.max(0, parseInt(document.getElementById('sheet-stop-cost').value, 10) || 0);
               st.actualCost = Math.max(0, parseInt(document.getElementById('sheet-stop-actual').value, 10) || 0);
+              var timeEl = document.getElementById('sheet-stop-time');
+              if (timeEl && timeEl.value.trim()) st.time = DataValidator.cleanStr(timeEl.value.trim(), 40, st.time);
+              var dayEl = document.getElementById('sheet-stop-day');
+              if (dayEl) {
+                var parsedDay = parseInt(dayEl.value, 10);
+                if ([26, 27, 28].indexOf(parsedDay) !== -1 && parsedDay !== st.day) {
+                  movedDay = true;
+                  newDay = parsedDay;
+                }
+              }
             }
             AppState.notes[self.editingStopId] = document.getElementById('sheet-stop-note').value.trim();
-            saveLocalState();
-            self.refreshAll();
-            showBannerToast('Đã lưu ghi chú & chi phí!');
+            if (movedDay && newDay !== null) {
+              self.moveStopToPosition(self.editingStopId, newDay, null, true);
+              var subEl = document.getElementById('sheet-stop-sub');
+              var chk = AppState.checkins[self.editingStopId];
+              if (subEl && st) {
+                subEl.textContent = 'Ngày ' + st.day + ' • ' + st.time + (chk ? ' • Đã ghé lúc ' + formatClock(chk.ts) : '');
+              }
+              showBannerToast('Đã lưu & chuyển "' + st.name + '" sang Ngày ' + newDay + '!');
+            } else {
+              saveLocalState();
+              self.refreshAll();
+              showBannerToast('Đã lưu ghi chú, giờ & chi phí!');
+            }
           });
           var sheetVisBtn = document.getElementById('sheet-btn-toggle-vis');
           if (sheetVisBtn) {
@@ -8875,6 +9176,9 @@
         },
 
         switchTab: function (tabName) {
+          if (tabName !== 'itinerary' && AppState.itinReorderMode) {
+            this.toggleReorderMode(false);
+          }
           AppState.activeTab = tabName;
           var titleMap = {
             map: 'Bản đồ 3D • Phước Hải 3D',
@@ -9140,6 +9444,33 @@
           var list = document.getElementById('itinerary-list');
           var visBar = document.getElementById('itin-vis-bar');
           if (!list) return;
+          if (AppState.itinReorderMode) {
+            if (visBar) {
+              var hiddenAll = AppState.stops.filter(function (s) { return !!AppState.hiddenStops[s.id]; }).length;
+              if (hiddenAll > 0) {
+                visBar.classList.add('show');
+                visBar.innerHTML = '<span>' + (AppState.showHiddenInItin
+                  ? 'Đang sắp xếp cả ' + hiddenAll + ' điểm đang ẩn'
+                  : 'Có ' + hiddenAll + ' điểm đang ẩn') + '</span>' +
+                  '<button type="button" class="clay-btn sm" id="btn-toggle-hidden-itin" style="padding:5px 10px;font-size:11px;background:#FFFFFF;color:#4D3282;">' +
+                  (AppState.showHiddenInItin ? 'Thu gọn điểm đang ẩn' : 'Hiện ' + hiddenAll + ' điểm đang ẩn') +
+                  '</button>';
+                var tbReorder = document.getElementById('btn-toggle-hidden-itin');
+                if (tbReorder) {
+                  tbReorder.addEventListener('click', function () {
+                    SoundFX.pop();
+                    AppState.showHiddenInItin = !AppState.showHiddenInItin;
+                    self.renderItinerary();
+                  });
+                }
+              } else {
+                visBar.classList.remove('show');
+                visBar.innerHTML = '';
+              }
+            }
+            this.renderReorderItinerary(list);
+            return;
+          }
           var dayFilter = AppState.itinFilterDay;
           var dayStops = AppState.stops.filter(function (s) {
             return dayFilter === 'all' || String(s.day) === String(dayFilter);
@@ -9256,6 +9587,318 @@
               SoundFX.pop();
               self.toggleStopVisibility(btn.getAttribute('data-id'));
             });
+          });
+        },
+
+        toggleReorderMode: function (forceVal) {
+          var next = typeof forceVal === 'boolean' ? forceVal : !AppState.itinReorderMode;
+          AppState.itinReorderMode = next;
+          var viewEl = document.getElementById('view-itinerary');
+          var barEl = document.getElementById('itin-reorder-bar');
+          var hintEl = document.getElementById('itin-reorder-hint');
+          var btnEl = document.getElementById('btn-itin-reorder');
+          if (viewEl) viewEl.classList.toggle('reordering', next);
+          if (barEl) barEl.classList.toggle('active', next);
+          if (hintEl) hintEl.textContent = next ? 'Nắm ⋮⋮ kéo hoặc bấm 26/27/28, ↑↓' : 'Kéo thả đổi ngày & thứ tự đi';
+          if (btnEl) {
+            btnEl.textContent = next ? 'Xong ✓' : 'Sắp xếp';
+            btnEl.classList.toggle('mint', next);
+            btnEl.classList.toggle('sand', !next);
+          }
+          this.renderItinerary();
+        },
+
+        moveStopToPosition: function (stopId, targetDay, beforeStopId, silent) {
+          var dayNum = parseInt(targetDay, 10);
+          if ([26, 27, 28].indexOf(dayNum) === -1) return false;
+          var fromIdx = AppState.stops.findIndex(function (s) { return s.id === stopId; });
+          if (fromIdx === -1) return false;
+          if (beforeStopId === stopId) return false;
+
+          var moved = AppState.stops.splice(fromIdx, 1)[0];
+          var oldDay = moved.day;
+          moved.day = dayNum;
+
+          var insertIdx = -1;
+          if (beforeStopId) {
+            var bIdx = AppState.stops.findIndex(function (s) { return s.id === beforeStopId; });
+            if (bIdx !== -1 && AppState.stops[bIdx].day === dayNum) {
+              insertIdx = bIdx;
+            }
+          }
+          if (insertIdx === -1) {
+            // Insert at the end of targetDay (before first stop with day > dayNum)
+            insertIdx = AppState.stops.length;
+            for (var i = 0; i < AppState.stops.length; i++) {
+              if (AppState.stops[i].day > dayNum) {
+                insertIdx = i;
+                break;
+              }
+            }
+          }
+          AppState.stops.splice(insertIdx, 0, moved);
+          saveLocalState();
+          this.refreshAll();
+          if (!silent) {
+            SoundFX.pop();
+            if (oldDay !== dayNum) {
+              showBannerToast('Đã chuyển "' + moved.name + '" sang Ngày ' + dayNum);
+            } else {
+              showBannerToast('Đã cập nhật thứ tự lịch trình');
+            }
+          }
+          return true;
+        },
+
+        moveStopStep: function (stopId, delta) {
+          var pool = AppState.showHiddenInItin ? AppState.stops.slice() : getVisibleStops();
+          var ordered = [];
+          [26, 27, 28].forEach(function (d) {
+            pool.forEach(function (s) {
+              if (s.day === d) ordered.push(s);
+            });
+          });
+          var idx = ordered.findIndex(function (s) { return s.id === stopId; });
+          if (idx === -1) return;
+          var cur = ordered[idx];
+
+          if (delta === -1) {
+            if (idx > 0 && ordered[idx - 1].day === cur.day) {
+              this.moveStopToPosition(stopId, cur.day, ordered[idx - 1].id);
+            } else if (cur.day > 26) {
+              this.moveStopToPosition(stopId, cur.day - 1, null);
+            }
+          } else if (delta === 1) {
+            if (idx < ordered.length - 1 && ordered[idx + 1].day === cur.day) {
+              var nextSameDay = (idx + 2 < ordered.length && ordered[idx + 2].day === cur.day) ? ordered[idx + 2].id : null;
+              this.moveStopToPosition(stopId, cur.day, nextSameDay);
+            } else if (cur.day < 28) {
+              var targetDay = cur.day + 1;
+              var firstInNext = ordered.find(function (s) { return s.day === targetDay; });
+              this.moveStopToPosition(stopId, targetDay, firstInNext ? firstInNext.id : null);
+            }
+          }
+        },
+
+        renderReorderItinerary: function (list) {
+          var self = this;
+          var pool = AppState.showHiddenInItin ? AppState.stops : getVisibleStops();
+          var gripSvg = '<svg width="14" height="18" viewBox="0 0 14 18" fill="currentColor" aria-hidden="true">' +
+            '<circle cx="4" cy="3" r="1.6"/><circle cx="10" cy="3" r="1.6"/>' +
+            '<circle cx="4" cy="9" r="1.6"/><circle cx="10" cy="9" r="1.6"/>' +
+            '<circle cx="4" cy="15" r="1.6"/><circle cx="10" cy="15" r="1.6"/>' +
+            '</svg>';
+
+          var html = [26, 27, 28].map(function (day) {
+            var dayItems = pool.filter(function (s) { return s.day === day; });
+            var rowsHtml = dayItems.length === 0
+              ? '<div class="reorder-empty-hint">Kéo một điểm thả vào Ngày ' + day + ' hoặc bấm số ' + day + '</div>'
+              : dayItems.map(function (st) {
+                  var isHidden = !!AppState.hiddenStops[st.id];
+                  return '<div class="reorder-row ' + (isHidden ? 'is-hidden' : '') + '" data-stop-id="' + escapeHtml(st.id) + '" data-day="' + day + '">' +
+                    '<div class="reorder-handle" title="Nắm kéo để di chuyển" aria-label="Kéo để sắp xếp ' + escapeHtml(st.name) + '">' + gripSvg + '</div>' +
+                    '<div class="reorder-ico">' + (ICONS_3D[st.cat] || ICONS_3D.scenic)(22) + '</div>' +
+                    '<div class="reorder-info">' +
+                      '<div class="reorder-name">' + escapeHtml(st.name) + '</div>' +
+                      '<div class="reorder-sub">' +
+                        '<span class="tabular">' + escapeHtml(st.time) + '</span>' +
+                        (st.optional ? '<span class="opt-tag" style="padding:1px 5px;font-size:9.5px;">Gợi ý</span>' : '') +
+                        (isHidden ? '<span style="font-size:10px;color:#6E5A82;">(Đang ẩn)</span>' : '') +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="reorder-controls">' +
+                      '<div class="reorder-day-chips">' +
+                        [26, 27, 28].map(function (d) {
+                          return '<button type="button" class="r-day-chip d' + d + (d === day ? ' active' : '') + '" data-set-day="' + d + '" data-id="' + escapeHtml(st.id) + '">' + d + '</button>';
+                        }).join('') +
+                      '</div>' +
+                      '<div class="reorder-arrows">' +
+                        '<button type="button" class="r-arrow-btn" data-step="-1" data-id="' + escapeHtml(st.id) + '" aria-label="Chuyển lên">↑</button>' +
+                        '<button type="button" class="r-arrow-btn" data-step="1" data-id="' + escapeHtml(st.id) + '" aria-label="Chuyển xuống">↓</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>';
+                }).join('');
+
+            return '<div class="reorder-day-group" data-day-group="' + day + '">' +
+              '<div class="reorder-day-head day-' + day + '">' +
+                '<span>Ngày ' + day + '</span>' +
+                '<span class="tabular">' + dayItems.length + ' điểm</span>' +
+              '</div>' +
+              '<div class="reorder-day-zone" data-drop-day="' + day + '">' + rowsHtml + '</div>' +
+            '</div>';
+          }).join('');
+
+          list.innerHTML = html;
+
+          list.querySelectorAll('[data-set-day]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              var id = btn.getAttribute('data-id');
+              var targetDay = parseInt(btn.getAttribute('data-set-day'), 10);
+              var st = AppState.stops.find(function (s) { return s.id === id; });
+              if (!st || st.day === targetDay) return;
+              self.moveStopToPosition(id, targetDay, null);
+            });
+          });
+
+          list.querySelectorAll('[data-step]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              self.moveStopStep(btn.getAttribute('data-id'), parseInt(btn.getAttribute('data-step'), 10));
+            });
+          });
+
+          list.querySelectorAll('.reorder-row').forEach(function (row) {
+            var handle = row.querySelector('.reorder-handle');
+            var stopId = row.getAttribute('data-stop-id');
+            if (handle && stopId) self.bindDragHandle(handle, row, stopId);
+          });
+        },
+
+        bindDragHandle: function (handle, row, stopId) {
+          var self = this;
+          handle.addEventListener('pointerdown', function (ev) {
+            if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+            ev.preventDefault();
+            var scrollContainer = document.getElementById('view-itinerary');
+            var listEl = document.getElementById('itinerary-list');
+            if (!scrollContainer || !listEl) return;
+
+            var rect = row.getBoundingClientRect();
+            var offsetY = ev.clientY - rect.top;
+            var offsetX = ev.clientX - rect.left;
+            var activePointerId = ev.pointerId;
+            var lastClientY = ev.clientY;
+            var rafId = null;
+            var finished = false;
+            var targetDay = parseInt(row.getAttribute('data-day'), 10) || 27;
+            var beforeStopId = null;
+
+            var placeholder = document.createElement('div');
+            placeholder.className = 'reorder-placeholder';
+            placeholder.style.height = rect.height + 'px';
+
+            var ghost = row.cloneNode(true);
+            ghost.classList.add('reorder-ghost');
+            ghost.style.width = rect.width + 'px';
+            ghost.style.left = rect.left + 'px';
+            ghost.style.top = rect.top + 'px';
+            document.body.appendChild(ghost);
+
+            row.parentNode.insertBefore(placeholder, row);
+            row.classList.add('dragging-src');
+
+            try { handle.setPointerCapture(activePointerId); } catch (e) {}
+
+            function updateDropTarget(clientY) {
+              var zones = Array.prototype.slice.call(listEl.querySelectorAll('.reorder-day-zone'));
+              if (zones.length === 0) return;
+
+              var chosenZone = zones[0];
+              var bestDist = Infinity;
+              zones.forEach(function (z) {
+                var zr = z.getBoundingClientRect();
+                if (clientY >= zr.top && clientY <= zr.bottom) {
+                  chosenZone = z;
+                  bestDist = 0;
+                } else {
+                  var dist = Math.min(Math.abs(clientY - zr.top), Math.abs(clientY - zr.bottom));
+                  if (dist < bestDist) {
+                    bestDist = dist;
+                    chosenZone = z;
+                  }
+                }
+              });
+
+              zones.forEach(function (z) {
+                z.classList.toggle('drop-over', z === chosenZone);
+              });
+
+              targetDay = parseInt(chosenZone.getAttribute('data-drop-day'), 10) || targetDay;
+              var siblings = Array.prototype.slice.call(chosenZone.querySelectorAll('.reorder-row:not(.dragging-src)'));
+              var insertBeforeEl = null;
+              beforeStopId = null;
+              for (var i = 0; i < siblings.length; i++) {
+                var sr = siblings[i].getBoundingClientRect();
+                if (clientY < sr.top + sr.height * 0.5) {
+                  insertBeforeEl = siblings[i];
+                  beforeStopId = siblings[i].getAttribute('data-stop-id');
+                  break;
+                }
+              }
+
+              if (insertBeforeEl) {
+                if (placeholder.nextSibling !== insertBeforeEl) {
+                  chosenZone.insertBefore(placeholder, insertBeforeEl);
+                }
+              } else {
+                var emptyHint = chosenZone.querySelector('.reorder-empty-hint');
+                if (emptyHint) chosenZone.insertBefore(placeholder, emptyHint);
+                else chosenZone.appendChild(placeholder);
+              }
+            }
+
+            function autoScrollStep() {
+              if (finished) return;
+              var sr = scrollContainer.getBoundingClientRect();
+              var edge = 95;
+              var speed = 0;
+              if (lastClientY < sr.top + edge) {
+                speed = -Math.ceil(((sr.top + edge) - lastClientY) / 8);
+              } else if (lastClientY > sr.bottom - edge) {
+                speed = Math.ceil((lastClientY - (sr.bottom - edge)) / 8);
+              }
+              if (speed !== 0) {
+                scrollContainer.scrollTop += speed;
+                updateDropTarget(lastClientY);
+              }
+              rafId = requestAnimationFrame(autoScrollStep);
+            }
+
+            function onMove(moveEv) {
+              if (moveEv.pointerId !== activePointerId || finished) return;
+              moveEv.preventDefault();
+              lastClientY = moveEv.clientY;
+              ghost.style.top = (moveEv.clientY - offsetY) + 'px';
+              ghost.style.left = (moveEv.clientX - offsetX) + 'px';
+              updateDropTarget(moveEv.clientY);
+            }
+
+            function cleanup(commit) {
+              if (finished) return;
+              finished = true;
+              if (rafId !== null) cancelAnimationFrame(rafId);
+              handle.removeEventListener('pointermove', onMove);
+              handle.removeEventListener('pointerup', onUp);
+              handle.removeEventListener('pointercancel', onCancel);
+              try { handle.releasePointerCapture(activePointerId); } catch (e) {}
+              if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+              if (placeholder && placeholder.parentNode) placeholder.parentNode.removeChild(placeholder);
+              row.classList.remove('dragging-src');
+              listEl.querySelectorAll('.reorder-day-zone.drop-over').forEach(function (z) {
+                z.classList.remove('drop-over');
+              });
+              if (commit) {
+                self.moveStopToPosition(stopId, targetDay, beforeStopId);
+              }
+            }
+
+            function onUp(upEv) {
+              if (upEv.pointerId !== activePointerId) return;
+              cleanup(true);
+            }
+
+            function onCancel(cancelEv) {
+              if (cancelEv.pointerId !== activePointerId) return;
+              cleanup(false);
+            }
+
+            updateDropTarget(ev.clientY);
+            handle.addEventListener('pointermove', onMove);
+            handle.addEventListener('pointerup', onUp);
+            handle.addEventListener('pointercancel', onCancel);
+            rafId = requestAnimationFrame(autoScrollStep);
           });
         },
 
@@ -9429,6 +10072,10 @@
           var tipEl = document.getElementById('sheet-stop-tip');
           tipEl.textContent = st.tip || '';
           tipEl.style.display = st.tip ? 'block' : 'none';
+          var daySel = document.getElementById('sheet-stop-day');
+          if (daySel) daySel.value = String(st.day);
+          var timeInp = document.getElementById('sheet-stop-time');
+          if (timeInp) timeInp.value = st.time || '';
           document.getElementById('sheet-stop-cost').value = String(st.cost || 0);
           document.getElementById('sheet-stop-actual').value = String(st.actualCost || 0);
           document.getElementById('sheet-stop-note').value = AppState.notes[stopId] || '';
