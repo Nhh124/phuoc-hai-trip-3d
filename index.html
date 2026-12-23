@@ -1641,6 +1641,7 @@
     }
 
     .close-x {
+      position: relative;
       width: 42px;
       height: 42px;
       min-width: 42px;
@@ -1651,13 +1652,44 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 24px;
-      line-height: 1;
+      font-size: 0;
+      line-height: 0;
       color: var(--ink);
       box-shadow: 0 4px 10px rgba(62, 47, 68, 0.1), inset 0 2px 4px #FFFFFF;
       transition: transform 0.16s var(--spring), background 0.16s ease, color 0.16s ease;
+    }
+
+    .close-x::before,
+    .close-x::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18px;
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .close-x::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .close-x::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    .close-x.sm-del {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
+    }
+
+    .close-x.sm-del::before,
+    .close-x.sm-del::after {
+      width: 13px;
+      height: 2.5px;
     }
 
     .close-x:hover {
@@ -2141,6 +2173,32 @@
       line-height: 1;
       font-weight: 700;
       transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    #btn-nav-close {
+      position: relative;
+      font-size: 0;
+      line-height: 0;
+    }
+
+    #btn-nav-close::before,
+    #btn-nav-close::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 17px;
+      height: 2.8px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    #btn-nav-close::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    #btn-nav-close::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
     }
 
     .offline-badge {
@@ -3646,7 +3704,7 @@
             <div class="nav-route-sub" id="nav-route-sub" title="Chạm để đổi điểm A → B">Từ điểm trước &rarr; Đích đến</div>
           </div>
           <div class="nav-top-btns">
-            <button class="nav-top-mini" id="btn-nav-voice" title="Đọc chỉ đường tiếng Việt" aria-label="Âm thanh chỉ đường"></button>
+            <button class="nav-top-mini" id="btn-nav-voice" style="display:none;" title="Đọc chỉ đường tiếng Việt" aria-label="Âm thanh chỉ đường"></button>
             <button class="nav-top-mini" id="btn-nav-close" title="Đóng chỉ đường" aria-label="Đóng chỉ đường">×</button>
           </div>
         </div>
@@ -7147,6 +7205,64 @@
         arrive: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2" fill="currentColor"/></svg>'
       };
 
+      // Guard TTS so voice navigation & alerts only activate when a genuine Vietnamese (vi) voice exists
+      var VoiceGuard = {
+        viVoice: null,
+        _inited: false,
+        refresh: function () {
+          this.viVoice = null;
+          if (!('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') return null;
+          try {
+            var voices = window.speechSynthesis.getVoices() || [];
+            for (var i = 0; i < voices.length; i++) {
+              if (voices[i] && typeof voices[i].lang === 'string' && /^vi([-_]|$)/i.test(voices[i].lang)) {
+                this.viVoice = voices[i];
+                break;
+              }
+            }
+          } catch (e) {}
+          return this.viVoice;
+        },
+        init: function () {
+          if (this._inited) return;
+          this._inited = true;
+          this.refresh();
+          if ('speechSynthesis' in window) {
+            var onVoices = function () {
+              VoiceGuard.refresh();
+              if (typeof NavEngine !== 'undefined' && NavEngine.updateVoiceBtn) {
+                NavEngine.updateVoiceBtn();
+              }
+            };
+            try {
+              if (typeof window.speechSynthesis.addEventListener === 'function') {
+                window.speechSynthesis.addEventListener('voiceschanged', onVoices);
+              } else {
+                window.speechSynthesis.onvoiceschanged = onVoices;
+              }
+            } catch (e) {}
+          }
+        },
+        isSupported: function () {
+          if (!this.viVoice) this.refresh();
+          return !!this.viVoice;
+        },
+        speak: function (text, rate) {
+          if (!text || !this.isSupported()) return false;
+          try {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.voice = this.viVoice;
+            u.lang = this.viVoice.lang || 'vi-VN';
+            u.rate = rate || 1.04;
+            window.speechSynthesis.speak(u);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+      };
+
       var NavEngine = {
         active: false,
         following: false,
@@ -7594,14 +7710,8 @@
 
           this.showRerouteBanner('Đi lệch tuyến (' + Math.round(offDistM) + 'm) — Đang tự điều chỉnh đường mới...', false);
           SoundFX.reroute();
-          if (this.voiceEnabled && window.speechSynthesis) {
-            try {
-              window.speechSynthesis.cancel();
-              var u = new SpeechSynthesisUtterance('Bạn đã đi lệch tuyến, đang tính lại đường mới');
-              u.lang = 'vi-VN';
-              u.rate = 1.05;
-              window.speechSynthesis.speak(u);
-            } catch (e) {}
+          if (this.voiceEnabled) {
+            VoiceGuard.speak('Bạn đã đi lệch tuyến, đang tính lại đường mới', 1.05);
           }
 
           AppState.currentPos = {
@@ -7915,28 +8025,26 @@
         },
 
         toggleVoice: function () {
+          if (!VoiceGuard.isSupported()) {
+            this.voiceEnabled = false;
+            this.updateVoiceBtn();
+            return;
+          }
           this.voiceEnabled = !this.voiceEnabled;
           this.updateVoiceBtn();
           if (!this.voiceEnabled && window.speechSynthesis) {
-            window.speechSynthesis.cancel();
+            try { window.speechSynthesis.cancel(); } catch (e) {}
           } else {
             this.speakCurrentStep();
           }
         },
 
         speakCurrentStep: function () {
-          if (!this.voiceEnabled || !this.route || !this.destPoint || !window.speechSynthesis) return;
-          try {
-            var steps = this.route.steps || [];
-            var st = steps[this.activeStepIdx];
-            if (!st) return;
-            window.speechSynthesis.cancel();
-            var msg = this.translateStep(st, this.destPoint.label);
-            var utt = new SpeechSynthesisUtterance(msg);
-            utt.lang = 'vi-VN';
-            utt.rate = 1.05;
-            window.speechSynthesis.speak(utt);
-          } catch (e) {}
+          if (!this.voiceEnabled || !this.route || !this.destPoint) return;
+          var steps = this.route.steps || [];
+          var st = steps[this.activeStepIdx];
+          if (!st) return;
+          VoiceGuard.speak(this.translateStep(st, this.destPoint.label), 1.05);
         },
 
         onGpsUpdate: function (lat, lng, bearing, speedKmh) {
@@ -8000,7 +8108,7 @@
               document.getElementById('nav-turn-dist').textContent = formatMeters(distToTurn);
 
               // Multi-stage voice prompts (500m, 150m)
-              if (this.voiceEnabled && window.speechSynthesis) {
+              if (this.voiceEnabled && VoiceGuard.isSupported()) {
                 var sKey = this.selectedRouteIdx + ':' + (this.activeStepIdx + 1);
                 var sayMsg = null;
                 if (distToTurn <= 520 && distToTurn > 220 && !this.announcedStages[sKey + ':500']) {
@@ -8010,15 +8118,7 @@
                   this.announcedStages[sKey + ':150'] = true;
                   sayMsg = 'Còn 150 mét nữa, ' + this.translateStep(nxt, this.destPoint.label);
                 }
-                if (sayMsg) {
-                  try {
-                    window.speechSynthesis.cancel();
-                    var utt = new SpeechSynthesisUtterance(sayMsg);
-                    utt.lang = 'vi-VN';
-                    utt.rate = 1.05;
-                    window.speechSynthesis.speak(utt);
-                  } catch (e) {}
-                }
+                if (sayMsg) VoiceGuard.speak(sayMsg, 1.05);
               }
 
               if (distToTurn < 45) {
@@ -8061,10 +8161,16 @@
         updateVoiceBtn: function () {
           var btn = document.getElementById('btn-nav-voice');
           if (!btn) return;
+          if (!VoiceGuard.isSupported()) {
+            this.voiceEnabled = false;
+            btn.style.display = 'none';
+            return;
+          }
+          btn.style.display = 'flex';
           btn.classList.toggle('muted', !this.voiceEnabled);
           btn.innerHTML = this.voiceEnabled
-            ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>'
-            : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
         },
 
         updateGoBtn: function () {
@@ -8515,14 +8621,8 @@
             if (navigator.vibrate) {
               try { navigator.vibrate([220, 100, 220]); } catch (e) {}
             }
-            if (window.speechSynthesis && !isSos) {
-              try {
-                window.speechSynthesis.cancel();
-                var u = new SpeechSynthesisUtterance(title + '. ' + message);
-                u.lang = 'vi-VN';
-                u.rate = 1.04;
-                window.speechSynthesis.speak(u);
-              } catch (e) {}
+            if (!isSos) {
+              VoiceGuard.speak(title + '. ' + message, 1.04);
             }
           }
 
@@ -8743,7 +8843,7 @@
                 '<div><strong>' + escapeHtml(ex.title) + '</strong><div style="font-size:11px;color:var(--ink-muted);">Ngày ' + ex.day + ' • ' + escapeHtml(ex.group) + '</div></div>' +
                 '<div style="display:flex;align-items:center;gap:7px;">' +
                   '<strong class="tabular">' + formatVnd(ex.estimated) + '</strong>' +
-                  '<button class="close-x" style="width:32px;height:32px;min-width:32px;min-height:32px;font-size:18px;" data-del-exp="' + ex.id + '" aria-label="Xóa">×</button>' +
+                  '<button class="close-x sm-del" data-del-exp="' + ex.id + '" aria-label="Xóa">×</button>' +
                 '</div>' +
               '</div>';
             }).join('');
@@ -10827,6 +10927,7 @@
           var last = savedTrack[savedTrack.length - 1];
           AppState.currentPos = last;
         }
+        VoiceGuard.init();
         MapController.init();
         AlertEngine.init();
         BudgetEngine.bindEvents();
