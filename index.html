@@ -2384,6 +2384,149 @@
       box-shadow: 0 3px 6px rgba(62, 47, 68, 0.08);
     }
 
+    /* Optional Stops & Visibility Manager */
+    .itin-head-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .opt-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #EFE7FF;
+      color: #54378F;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .stop-card.is-hidden {
+      opacity: 0.56;
+      border: 2px dashed rgba(114, 96, 128, 0.35);
+      background: #FAF8F4;
+    }
+
+    .stop-card.is-hidden .stop-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    #itin-vis-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: -4px 0 12px;
+      padding: 7px 12px;
+      border-radius: 16px;
+      background: #F4EEFF;
+      color: #4D3282;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(62, 47, 68, 0.07);
+    }
+
+    #itin-vis-bar.show {
+      display: flex;
+    }
+
+    .vis-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .vis-day-label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin: 10px 2px 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .vis-stop-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: #FFFDF9;
+      box-shadow: 0 3px 8px rgba(62, 47, 68, 0.07);
+      margin-bottom: 7px;
+      border: 2px solid transparent;
+      transition: opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .vis-stop-row.off {
+      opacity: 0.55;
+      background: #F2EFEA;
+      border-color: rgba(114, 96, 128, 0.18);
+    }
+
+    .vis-stop-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #F5F0E6;
+    }
+
+    .vis-stop-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vis-stop-name {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vis-stop-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .vis-toggle-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #D9F7E4;
+      color: #165B33;
+      box-shadow: 0 3px 6px rgba(22, 91, 51, 0.12);
+    }
+
+    .vis-stop-row.off .vis-toggle-btn {
+      background: #ECE7E0;
+      color: #5C4F66;
+      box-shadow: 0 2px 5px rgba(62, 47, 68, 0.08);
+    }
+
+    #map-stops-count {
+      font-weight: 700;
+    }
+
     .nav-alt-meta {
       font-size: 11px;
       font-weight: 700;
@@ -2757,6 +2900,10 @@
             <span id="ico-route-ab"></span>
             <span>A → B</span>
           </button>
+          <button class="mini-chip" id="btn-manage-stops" title="Tùy chọn ẩn/hiện các điểm tham quan" style="background:#F3EBFF;color:#4D3282;">
+            <span id="ico-eye"></span>
+            <span id="map-stops-count" class="tabular">21/21</span>
+          </button>
           <button class="mini-chip" id="btn-pin-here" title="Thêm địa điểm ngay tại vị trí đang đứng" style="background:#FFF3C4;color:#5C3D00;">
             <span id="ico-pin-here"></span>
             <span>Ghim đây</span>
@@ -2793,7 +2940,7 @@
                 <span class="metric-lbl">Quãng đường</span>
               </div>
               <div class="metric-pill">
-                <span class="metric-val" id="hud-checked">0/13</span>
+                <span class="metric-val" id="hud-checked">0/21</span>
                 <span class="metric-lbl">Đã check-in</span>
               </div>
               <div class="metric-pill">
@@ -2814,9 +2961,12 @@
         <div class="section-head">
           <div>
             <h1>Lịch Trình 26 – 28</h1>
-            <p id="itin-progress-text">Đã ghé 0/13 điểm ăn chơi Phước Hải</p>
+            <p id="itin-progress-text">Đã ghé 0/21 điểm ăn chơi Phước Hải</p>
           </div>
-          <button class="clay-btn sm sky" id="btn-open-add-stop">+ Thêm điểm</button>
+          <div class="itin-head-actions">
+            <button class="clay-btn sm" id="btn-itin-manage-stops" style="background:#EFE7FF;color:#4D3282;">Ẩn/Hiện</button>
+            <button class="clay-btn sm sky" id="btn-open-add-stop">+ Thêm</button>
+          </div>
         </div>
 
         <div class="budget-card" id="budget-summary-card">
@@ -2853,6 +3003,8 @@
           <button class="day-pill" data-day="28">Ngày 28</button>
         </div>
 
+        <div id="itin-vis-bar"></div>
+
         <div class="itinerary-list" id="itinerary-list"></div>
       </section>
 
@@ -2877,7 +3029,7 @@
               <div class="diary-stat-lbl">KM thực tế</div>
             </div>
             <div class="diary-stat-box">
-              <div class="diary-stat-num" id="tl-stat-checked">0/13</div>
+              <div class="diary-stat-num" id="tl-stat-checked">0/21</div>
               <div class="diary-stat-lbl">Check-in</div>
             </div>
             <div class="diary-stat-box">
@@ -2900,7 +3052,7 @@
 
         <div class="sub-heading">
           <span>Bộ Sưu Tập Huy Hiệu</span>
-          <span class="tabular" id="badge-count-lbl" style="font-size:12.5px;color:var(--ink-muted);">0/13</span>
+          <span class="tabular" id="badge-count-lbl" style="font-size:12.5px;color:var(--ink-muted);">0/21</span>
         </div>
         <div class="sticker-shelf" id="sticker-shelf"></div>
 
@@ -2943,7 +3095,7 @@
           <div class="replay-sub-stats tabular">
             <span id="replay-km">0.0 km</span>
             <span>•</span>
-            <span id="replay-checkins">0/13 điểm</span>
+            <span id="replay-checkins">0/21 điểm</span>
             <span>•</span>
             <span id="replay-mode-tag">Demo 3N2Đ</span>
           </div>
@@ -3101,8 +3253,9 @@
           <button class="clay-btn primary" style="flex:1;" id="sheet-btn-checkin">Check-in ngay</button>
           <button class="clay-btn sky" style="flex:1;" id="sheet-btn-nav">Chỉ đường trong app</button>
         </div>
-        <div style="display:flex;gap:7px;margin-top:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;">
           <button class="clay-btn sm" style="flex:1;" id="sheet-btn-pin-gps">Ghim GPS</button>
+          <button class="clay-btn sm" id="sheet-btn-toggle-vis" style="background:#EFE7FF;color:#4D3282;">Ẩn điểm này</button>
           <button class="clay-btn sm sand" id="sheet-btn-save-note">Lưu ghi chú</button>
           <a class="clay-btn sm" id="sheet-btn-gmaps-ext" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GG Maps</a>
         </div>
@@ -3259,6 +3412,23 @@
             <button type="button" class="clay-btn sand" style="padding:11px 10px;" id="btn-ab-gmaps">Mở GG Maps</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Manage Stop Visibility Modal -->
+    <div class="modal-backdrop" id="modal-manage-stops" role="dialog" aria-modal="true" aria-label="Tùy chọn hiển thị điểm tham quan">
+      <div class="clay-sheet" style="max-height:84vh;overflow-y:auto;">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Ẩn / Hiện Điểm Tham Quan</h2>
+          <button class="close-x" data-close="modal-manage-stops" aria-label="Đóng">×</button>
+        </div>
+        <div id="vis-summary-text" style="font-size:12.5px;color:var(--ink-soft);font-weight:600;">Đang hiện 21/21 điểm (gồm 8 điểm gợi ý thêm)</div>
+        <div class="vis-quick-row">
+          <button type="button" class="clay-btn sm mint" id="btn-vis-show-all">Hiện tất cả</button>
+          <button type="button" class="clay-btn sm sand" id="btn-vis-core-only">Chỉ 13 điểm gốc</button>
+          <button type="button" class="clay-btn sm" id="btn-vis-toggle-opt" style="background:#EFE7FF;color:#4D3282;">Bật/tắt 8 gợi ý</button>
+        </div>
+        <div id="vis-stops-list"></div>
       </div>
     </div>
 
@@ -3687,6 +3857,7 @@
         pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
         wallet: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h5"/><circle cx="17" cy="12.5" r="1" fill="#6B4700"/></svg>',
         route: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h4a4 4 0 0 0 4-4v-1a3 3 0 0 0-3-3h-2a3 3 0 0 1-3-3V6h6"/></svg>',
+        eye: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',
         alert: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
       };
 
@@ -3862,6 +4033,119 @@
           badge: 'Full Quà Mang Về',
           desc: 'Nghỉ chân uống sữa tươi thanh trùng mát lạnh và mua bánh sữa đặc sản khép lại chuyến đi.',
           tip: 'Sữa tươi chai nhỏ & bánh sữa non là hai món quà dễ mang về nhất.'
+        },
+        // 8 Gợi ý mở rộng quanh Phước Hải – Long Hải – Hồ Tràm – Đất Đỏ – Bà Rịa
+        {
+          id: 'opt-chuakhi',
+          day: 27,
+          time: '10:00 – 11:00',
+          name: 'Thiền Viện Trúc Lâm Chân Nguyên (Chùa Khỉ)',
+          lat: 10.4042,
+          lng: 107.2608,
+          cat: 'pagoda',
+          cost: 20000,
+          optional: true,
+          badge: 'Bạn Của Rừng Xanh',
+          desc: 'Ngôi thiền viện thanh tịnh dưới chân núi Kỳ Vân, nổi tiếng với đàn khỉ tự nhiên thân thiện xuống sân chùa.',
+          tip: 'Cất gọn điện thoại, mắt kính và đồ ăn vặt vào balo khi chơi cùng đàn khỉ.'
+        },
+        {
+          id: 'opt-dinhco',
+          day: 27,
+          time: '11:30 – 12:15',
+          name: 'Dinh Cô Long Hải',
+          lat: 10.3995,
+          lng: 107.2274,
+          cat: 'pagoda',
+          cost: 20000,
+          optional: true,
+          badge: 'Cầu Bình An Biển Long Hải',
+          desc: 'Ngôi đền cổ kính linh thiêng bậc nhất ven biển Long Hải với kiến trúc mái ngói rồng phượng hướng thẳng ra biển.',
+          tip: 'Nên ăn mặc lịch sự, kết hợp dạo bờ biển Long Hải ngay bên dưới.'
+        },
+        {
+          id: 'opt-rungbinhchau',
+          day: 27,
+          time: '14:00 – 15:00',
+          name: 'Rừng Nguyên Sinh Bình Châu – Phước Bửu',
+          lat: 10.5134,
+          lng: 107.4612,
+          cat: 'mountain',
+          cost: 40000,
+          optional: true,
+          badge: 'Chinh Phục Rừng Ven Biển',
+          desc: 'Cung đường xuyên rừng nguyên sinh ven biển xanh mát rợp bóng cây cổ thụ cực kỳ ăn ảnh theo vibe điện ảnh.',
+          tip: 'Chạy xe máy chậm, mang nước và xịt chống muỗi nếu rẽ vào đường mòn.'
+        },
+        {
+          id: 'opt-hamptons',
+          day: 27,
+          time: '15:15 – 16:30',
+          name: 'Cầu Ngắm Biển Hamptons Pier (Hồ Tràm)',
+          lat: 10.4578,
+          lng: 107.4721,
+          cat: 'scenic',
+          cost: 50000,
+          optional: true,
+          badge: 'Bước Ra Giữa Đại Dương',
+          desc: 'Cây cầu gỗ vươn dài giữa biển Hồ Tràm — tọa độ check-in triệu view siêu hot trên TikTok lúc chiều nắng nhẹ.',
+          tip: 'Gửi xe ở bãi Hamptons Plaza, đi bộ ra cuối cầu đón gió mát cực chill.'
+        },
+        {
+          id: 'opt-hococ',
+          day: 27,
+          time: '16:40 – 17:30',
+          name: 'Bãi Biển Hồ Cốc',
+          lat: 10.5012,
+          lng: 107.4893,
+          cat: 'beach',
+          cost: 40000,
+          optional: true,
+          badge: 'Hoàng Hôn Hoang Sơ',
+          desc: 'Bãi biển hoang sơ với bãi đá tự nhiên xếp chồng đẹp mắt và dải rừng dương vi vu gió biển sát mép nước.',
+          tip: 'Thời điểm 16h30 – 17h30 ánh sáng xiên vàng rất hợp quay video chill.'
+        },
+        {
+          id: 'opt-vothisau',
+          day: 28,
+          time: '08:30 – 09:30',
+          name: 'Nhà Lưu Niệm & Tượng Đài Võ Thị Sáu',
+          lat: 10.4571,
+          lng: 107.2915,
+          cat: 'scenic',
+          cost: 20000,
+          optional: true,
+          badge: 'Hào Khí Đất Đỏ',
+          desc: 'Khu tưởng niệm anh hùng liệt sĩ Võ Thị Sáu tại quê hương Đất Đỏ (Mộ Cô nằm ở Côn Đảo), cách homestay chỉ ~5 phút.',
+          tip: 'Thắp nén hương tưởng niệm buổi sáng mát mẻ trước khi trả phòng về.'
+        },
+        {
+          id: 'opt-doicuu',
+          day: 28,
+          time: '12:45 – 13:30',
+          name: 'Đồi Cừu Suối Nghệ',
+          lat: 10.5735,
+          lng: 107.2148,
+          cat: 'scenic',
+          cost: 100000,
+          optional: true,
+          badge: 'Hội Bạn Cừu Bông',
+          desc: 'Đồng cỏ rộng mở với đàn cừu trắng dễ thương chạy tung tăng — điểm ghé chụp hình vui nhộn trên đường về Bà Rịa.',
+          tip: 'Chi phí chụp ảnh & mua cỏ cho cừu ăn khoảng 50k–100k/nhóm.'
+        },
+        {
+          id: 'opt-hodaxanh',
+          day: 28,
+          time: '13:45 – 14:30',
+          name: 'Hồ Đá Xanh (Núi Dinh, Bà Rịa)',
+          lat: 10.5086,
+          lng: 107.1472,
+          cat: 'beach',
+          cost: 60000,
+          optional: true,
+          badge: 'Tuyệt Tình Cốc Bà Rịa',
+          desc: 'Mặt hồ nước xanh ngọc bích nằm lọt thỏm giữa vách đá núi Dinh hùng vĩ với cầu gỗ và xích đu sống ảo.',
+          tip: 'Đường vào hơi dốc đá nhỏ, đi chậm và chọn góc chụp từ trên bờ hồ.'
         }
       ];
 
@@ -4409,7 +4693,8 @@
             actualCost: Math.max(0, Math.min(500000000, Math.round(actRaw))),
             badge: this.cleanStr(st.badge, 60, 'Điểm Đã Ghé'),
             desc: this.cleanStr(st.desc, 400, ''),
-            tip: this.cleanStr(st.tip, 300, '')
+            tip: this.cleanStr(st.tip, 300, ''),
+            optional: typeof st.optional === 'boolean' ? st.optional : !!(def && def.optional)
           };
         },
 
@@ -4453,6 +4738,17 @@
             if (!cleanKey) return;
             var v = self.cleanStr(src[k], 600, '');
             if (v) out[cleanKey] = v;
+          });
+          return out;
+        },
+
+        sanitizeHiddenStops: function (obj) {
+          var src = this.stripUnsafeKeys(obj);
+          var out = {};
+          var self = this;
+          Object.keys(src).slice(0, 120).forEach(function (k) {
+            var cleanKey = self.cleanStr(k, 64, '').replace(/[^a-zA-Z0-9_-]/g, '');
+            if (cleanKey && src[k]) out[cleanKey] = true;
           });
           return out;
         },
@@ -4504,6 +4800,8 @@
 
       var AppState = {
         stops: JSON.parse(JSON.stringify(DEFAULT_STOPS)),
+        hiddenStops: {},    // stopId -> true
+        showHiddenInItin: false,
         checkins: {},       // stopId -> { ts, mode: 'auto'|'manual', lat, lng }
         notes: {},          // stopId -> string
         extraExpenses: JSON.parse(JSON.stringify(DEFAULT_EXTRA_EXPENSES)),
@@ -4526,13 +4824,40 @@
         mapTileStyle: 'esri' // 'esri' | 'osm' | 'sat'
       };
 
+      function getVisibleStops() {
+        return AppState.stops.filter(function (st) {
+          return !AppState.hiddenStops[st.id];
+        });
+      }
+
       function loadLocalState() {
         try {
           var raw = localStorage.getItem(LS_KEY);
           if (!raw) return;
           var parsed = DataValidator.stripUnsafeKeys(JSON.parse(raw));
           var cleanStops = DataValidator.sanitizeStops(parsed.stops);
-          if (cleanStops) AppState.stops = cleanStops;
+          if (cleanStops) {
+            // Auto-merge any newly added DEFAULT_STOPS (e.g. 8 optional bonus stops) without losing user data
+            var existingIds = {};
+            cleanStops.forEach(function (s) { existingIds[s.id] = true; });
+            var added = false;
+            DEFAULT_STOPS.forEach(function (def) {
+              if (!existingIds[def.id]) {
+                cleanStops.push(JSON.parse(JSON.stringify(def)));
+                added = true;
+              }
+            });
+            if (added) {
+              cleanStops = cleanStops.map(function (s, idx) { return { s: s, i: idx }; })
+                .sort(function (a, b) {
+                  if (a.s.day !== b.s.day) return a.s.day - b.s.day;
+                  return a.i - b.i;
+                })
+                .map(function (w) { return w.s; });
+            }
+            AppState.stops = cleanStops;
+          }
+          if (parsed.hiddenStops) AppState.hiddenStops = DataValidator.sanitizeHiddenStops(parsed.hiddenStops);
           if (parsed.checkins) AppState.checkins = DataValidator.sanitizeCheckins(parsed.checkins);
           if (parsed.notes) AppState.notes = DataValidator.sanitizeNotes(parsed.notes);
           if (Array.isArray(parsed.extraExpenses)) AppState.extraExpenses = DataValidator.sanitizeExpenses(parsed.extraExpenses);
@@ -4570,6 +4895,7 @@
         try {
           localStorage.setItem(LS_KEY, JSON.stringify({
             stops: AppState.stops,
+            hiddenStops: AppState.hiddenStops,
             checkins: AppState.checkins,
             notes: AppState.notes,
             extraExpenses: AppState.extraExpenses,
@@ -4592,12 +4918,13 @@
       }
 
       function getPlannedRouteCoords() {
+        var visStops = getVisibleStops();
         var coords = [];
-        for (var i = 0; i < AppState.stops.length; i++) {
-          var cur = AppState.stops[i];
+        for (var i = 0; i < visStops.length; i++) {
+          var cur = visStops[i];
           coords.push([cur.lng, cur.lat]);
-          if (i < AppState.stops.length - 1) {
-            var nxt = AppState.stops[i + 1];
+          if (i < visStops.length - 1) {
+            var nxt = visStops[i + 1];
             var seg = ROUTE_SEGMENTS[cur.id + '->' + nxt.id];
             if (seg) {
               for (var j = 0; j < seg.length; j++) {
@@ -4900,8 +5227,9 @@
           // 6. Stop Clay Pedestals + Collision-free Labels
           this.hitZones = [];
           var labelBoxes = [];
-          for (var sIdx = 0; sIdx < AppState.stops.length; sIdx++) {
-            var st = AppState.stops[sIdx];
+          var visStops = getVisibleStops();
+          for (var sIdx = 0; sIdx < visStops.length; sIdx++) {
+            var st = visStops[sIdx];
             var sp = this.project(st.lat, st.lng, w, h);
             if (sp.x < -50 || sp.x > w + 50 || sp.y < -50 || sp.y > h + 50) continue;
 
@@ -5429,7 +5757,7 @@
             });
           }
 
-          var gFeatures = AppState.stops.map(function (st) {
+          var gFeatures = getVisibleStops().map(function (st) {
             return {
               type: 'Feature',
               properties: { id: st.id, checked: !!AppState.checkins[st.id] },
@@ -5596,7 +5924,7 @@
           this.markers = {};
 
           var nextStop = UIController.getNextUncheckedStop();
-          AppState.stops.forEach(function (st, idx) {
+          getVisibleStops().forEach(function (st, idx) {
             var checked = !!AppState.checkins[st.id];
             var wrap = document.createElement('div');
             wrap.className = 'clay-pin-wrap' + (nextStop && nextStop.id === st.id ? ' is-next' : '');
@@ -5959,8 +6287,9 @@
         },
 
         checkGeofences: function (lat, lng) {
-          for (var i = 0; i < AppState.stops.length; i++) {
-            var st = AppState.stops[i];
+          var visStops = getVisibleStops();
+          for (var i = 0; i < visStops.length; i++) {
+            var st = visStops[i];
             if (AppState.checkins[st.id]) continue;
             var d = haversineMeters(lat, lng, st.lat, st.lng);
             if (d <= AppState.geofenceRadius) {
@@ -5990,10 +6319,12 @@
         cleanMode: false,
 
         buildDataset: function (mode, scope) {
-          var filteredStops = AppState.stops.filter(function (st) {
+          var visStops = getVisibleStops();
+          if (visStops.length === 0) visStops = AppState.stops;
+          var filteredStops = visStops.filter(function (st) {
             return scope === 'all' || String(st.day) === String(scope);
           });
-          if (filteredStops.length === 0) filteredStops = AppState.stops;
+          if (filteredStops.length === 0) filteredStops = visStops;
 
           if (mode === 'gps' && AppState.gpsTrack.length >= 2) {
             var pts = [];
@@ -6254,11 +6585,15 @@
               }
             }
           }
-          if (!activeStop) activeStop = AppState.stops[0];
+          var visStops = getVisibleStops();
+          var replayPool = visStops.length > 0 ? visStops : AppState.stops;
+          if (!activeStop) activeStop = replayPool[0];
 
-          document.getElementById('replay-stop-name').textContent = activeStop.name;
-          document.getElementById('replay-story-icon').innerHTML = (ICONS_3D[activeStop.cat] || ICONS_3D.scenic)(32);
-          document.getElementById('replay-checkins').textContent = passedCount + '/' + AppState.stops.length + ' điểm';
+          if (activeStop) {
+            document.getElementById('replay-stop-name').textContent = activeStop.name;
+            document.getElementById('replay-story-icon').innerHTML = (ICONS_3D[activeStop.cat] || ICONS_3D.scenic)(32);
+          }
+          document.getElementById('replay-checkins').textContent = passedCount + '/' + replayPool.length + ' điểm';
         },
 
         showStopToast: function (stop) {
@@ -7819,7 +8154,7 @@
           var groups = { 'Lưu trú': 0, 'Ăn uống': 0, 'Cà phê & Chơi': 0, 'Di chuyển & Quà': 0 };
           var self = this;
 
-          AppState.stops.forEach(function (st) {
+          getVisibleStops().forEach(function (st) {
             var c = Number(st.cost) || 0;
             var a = Number(st.actualCost) || 0;
             est += c;
@@ -7966,6 +8301,8 @@
           document.getElementById('ico-cube').innerHTML = UI_ICONS.cube;
           var rAb = document.getElementById('ico-route-ab');
           if (rAb) rAb.innerHTML = UI_ICONS.route;
+          var icoEye = document.getElementById('ico-eye');
+          if (icoEye) icoEye.innerHTML = UI_ICONS.eye;
           document.getElementById('ico-compass').innerHTML = UI_ICONS.compass;
           document.getElementById('ico-sparkle').innerHTML = UI_ICONS.sparkle;
           document.getElementById('ico-sun').innerHTML = UI_ICONS.sun;
@@ -8001,6 +8338,31 @@
             SoundFX.pop();
             self.openRoutePlanner();
           });
+          var btnManage = document.getElementById('btn-manage-stops');
+          if (btnManage) btnManage.addEventListener('click', function () {
+            SoundFX.pop();
+            self.openManageStopsModal();
+          });
+          var btnItinManage = document.getElementById('btn-itin-manage-stops');
+          if (btnItinManage) btnItinManage.addEventListener('click', function () {
+            SoundFX.pop();
+            self.openManageStopsModal();
+          });
+          var btnVisAll = document.getElementById('btn-vis-show-all');
+          if (btnVisAll) btnVisAll.addEventListener('click', function () {
+            SoundFX.pop();
+            self.setAllStopsVisible();
+          });
+          var btnVisCore = document.getElementById('btn-vis-core-only');
+          if (btnVisCore) btnVisCore.addEventListener('click', function () {
+            SoundFX.pop();
+            self.setCoreStopsOnly();
+          });
+          var btnVisOpt = document.getElementById('btn-vis-toggle-opt');
+          if (btnVisOpt) btnVisOpt.addEventListener('click', function () {
+            SoundFX.pop();
+            self.toggleOptionalStopsGroup();
+          });
           document.getElementById('btn-recenter').addEventListener('click', function () {
             SoundFX.pop();
             if (AppState.currentPos) {
@@ -8018,9 +8380,14 @@
             GpsEngine.toggle();
           });
           document.getElementById('btn-quick-checkin').addEventListener('click', function () {
+            var visTotal = getVisibleStops().length;
+            if (visTotal === 0) {
+              showBannerToast('Chưa có điểm nào đang hiển thị — mở mục Ẩn/Hiện để bật lại!');
+              return;
+            }
             var next = self.getNextUncheckedStop();
-            if (next) self.performCheckin(next.id, 'manual', true);
-            else showBannerToast('Bạn đã check-in đủ toàn bộ 13 điểm!');
+            if (next && !AppState.checkins[next.id]) self.performCheckin(next.id, 'manual', true);
+            else showBannerToast('Bạn đã check-in đủ toàn bộ ' + visTotal + ' điểm đang hiển thị!');
           });
           document.getElementById('btn-quick-nav').addEventListener('click', function () {
             SoundFX.pop();
@@ -8239,6 +8606,15 @@
             self.refreshAll();
             showBannerToast('Đã lưu ghi chú & chi phí!');
           });
+          var sheetVisBtn = document.getElementById('sheet-btn-toggle-vis');
+          if (sheetVisBtn) {
+            sheetVisBtn.addEventListener('click', function () {
+              if (!self.editingStopId) return;
+              SoundFX.pop();
+              var nowHidden = self.toggleStopVisibility(self.editingStopId);
+              sheetVisBtn.textContent = nowHidden ? 'Hiện lại điểm' : 'Ẩn điểm này';
+            });
+          }
           document.getElementById('sheet-btn-pin-gps').addEventListener('click', function () {
             if (!self.editingStopId) return;
             var applyCoord = function (lat, lng) {
@@ -8333,6 +8709,7 @@
               schemaVersion: 2,
               exportedAt: new Date().toISOString(),
               stops: AppState.stops,
+              hiddenStops: AppState.hiddenStops,
               checkins: AppState.checkins,
               notes: AppState.notes,
               extraExpenses: AppState.extraExpenses,
@@ -8366,6 +8743,7 @@
                 var parsed = DataValidator.stripUnsafeKeys(JSON.parse(reader.result));
                 var cleanStops = DataValidator.sanitizeStops(parsed.stops);
                 if (cleanStops) AppState.stops = cleanStops;
+                if (parsed.hiddenStops) AppState.hiddenStops = DataValidator.sanitizeHiddenStops(parsed.hiddenStops);
                 if (parsed.checkins) AppState.checkins = DataValidator.sanitizeCheckins(parsed.checkins);
                 if (parsed.notes) AppState.notes = DataValidator.sanitizeNotes(parsed.notes);
                 if (Array.isArray(parsed.extraExpenses)) AppState.extraExpenses = DataValidator.sanitizeExpenses(parsed.extraExpenses);
@@ -8395,6 +8773,7 @@
               var syncData = {
                 v: 2,
                 stops: AppState.stops,
+                hiddenStops: AppState.hiddenStops,
                 checkins: AppState.checkins,
                 notes: AppState.notes,
                 extraExpenses: AppState.extraExpenses,
@@ -8429,6 +8808,7 @@
               var cleanStops = DataValidator.sanitizeStops(parsed.stops);
               if (!cleanStops) throw new Error('bad_stops');
               AppState.stops = cleanStops;
+              if (parsed.hiddenStops) AppState.hiddenStops = DataValidator.sanitizeHiddenStops(parsed.hiddenStops);
               if (parsed.checkins) AppState.checkins = DataValidator.sanitizeCheckins(parsed.checkins);
               if (parsed.notes) AppState.notes = DataValidator.sanitizeNotes(parsed.notes);
               if (Array.isArray(parsed.extraExpenses)) AppState.extraExpenses = DataValidator.sanitizeExpenses(parsed.extraExpenses);
@@ -8446,6 +8826,8 @@
           document.getElementById('btn-reset-trip').addEventListener('click', async function () {
             if (!confirm('Xóa toàn bộ check-in, ghi chú và vệt GPS đã ghi?')) return;
             AppState.stops = JSON.parse(JSON.stringify(DEFAULT_STOPS));
+            AppState.hiddenStops = {};
+            AppState.showHiddenInItin = false;
             AppState.checkins = {};
             AppState.notes = {};
             AppState.extraExpenses = JSON.parse(JSON.stringify(DEFAULT_EXTRA_EXPENSES));
@@ -8522,10 +8904,12 @@
         },
 
         getNextUncheckedStop: function () {
-          for (var i = 0; i < AppState.stops.length; i++) {
-            if (!AppState.checkins[AppState.stops[i].id]) return AppState.stops[i];
+          var visStops = getVisibleStops();
+          if (visStops.length === 0) return null;
+          for (var i = 0; i < visStops.length; i++) {
+            if (!AppState.checkins[visStops[i].id]) return visStops[i];
           }
-          return AppState.stops[0];
+          return visStops[0];
         },
 
         setPendingCoord: function (lat, lng, label) {
@@ -8694,11 +9078,16 @@
         },
 
         refreshStats: function () {
-          var checkedCount = Object.keys(AppState.checkins).length;
-          var total = AppState.stops.length;
+          var visStops = getVisibleStops();
+          var checkedCount = visStops.filter(function (s) { return !!AppState.checkins[s.id]; }).length;
+          var total = visStops.length;
+          var allTotal = AppState.stops.length;
+          var mapCountEl = document.getElementById('map-stops-count');
+          if (mapCountEl) mapCountEl.textContent = total + '/' + allTotal;
           document.getElementById('hud-km').textContent = AppState.totalKm.toFixed(2) + ' km';
           document.getElementById('hud-checked').textContent = checkedCount + '/' + total;
-          document.getElementById('itin-progress-text').textContent = 'Đã ghé ' + checkedCount + '/' + total + ' điểm ăn chơi Phước Hải';
+          document.getElementById('itin-progress-text').textContent =
+            'Đã ghé ' + checkedCount + '/' + total + ' điểm đang hiển thị' + (total < allTotal ? ' (' + (allTotal - total) + ' đang ẩn)' : '');
 
           document.getElementById('tl-stat-km').textContent = AppState.totalKm.toFixed(2);
           document.getElementById('tl-stat-checked').textContent = checkedCount + '/' + total;
@@ -8713,6 +9102,10 @@
               ? ' • Cách ' + formatMeters(haversineMeters(AppState.currentPos.lat, AppState.currentPos.lng, next.lat, next.lng))
               : '';
             document.getElementById('next-stop-meta').textContent = next.time + ' • Ngày ' + next.day + distStr;
+          } else {
+            document.getElementById('next-stop-icon').innerHTML = ICONS_3D.scenic(26);
+            document.getElementById('next-stop-name').textContent = 'Đang ẩn tất cả điểm';
+            document.getElementById('next-stop-meta').textContent = 'Nhấn nút mắt để bật lại điểm tham quan';
           }
         },
 
@@ -8745,25 +9138,65 @@
         renderItinerary: function () {
           var self = this;
           var list = document.getElementById('itinerary-list');
+          var visBar = document.getElementById('itin-vis-bar');
           if (!list) return;
           var dayFilter = AppState.itinFilterDay;
-          var stops = AppState.stops.filter(function (s) {
+          var dayStops = AppState.stops.filter(function (s) {
             return dayFilter === 'all' || String(s.day) === String(dayFilter);
           });
+          var hiddenCountInScope = dayStops.filter(function (s) { return !!AppState.hiddenStops[s.id]; }).length;
+          var stops = AppState.showHiddenInItin
+            ? dayStops
+            : dayStops.filter(function (s) { return !AppState.hiddenStops[s.id]; });
+
+          if (visBar) {
+            if (hiddenCountInScope > 0) {
+              visBar.classList.add('show');
+              visBar.innerHTML = '<span>' + (AppState.showHiddenInItin
+                ? 'Đang xem cả ' + hiddenCountInScope + ' điểm đang ẩn'
+                : 'Có ' + hiddenCountInScope + ' điểm đang ẩn trên bản đồ') + '</span>' +
+                '<button type="button" class="clay-btn sm" id="btn-toggle-hidden-itin" style="padding:5px 10px;font-size:11px;background:#FFFFFF;color:#4D3282;">' +
+                (AppState.showHiddenInItin ? 'Thu gọn điểm đang ẩn' : 'Hiện ' + hiddenCountInScope + ' điểm đang ẩn') +
+                '</button>';
+              var toggleBarBtn = document.getElementById('btn-toggle-hidden-itin');
+              if (toggleBarBtn) {
+                toggleBarBtn.addEventListener('click', function () {
+                  SoundFX.pop();
+                  AppState.showHiddenInItin = !AppState.showHiddenInItin;
+                  self.renderItinerary();
+                });
+              }
+            } else {
+              visBar.classList.remove('show');
+              visBar.innerHTML = '';
+            }
+          }
+
+          if (stops.length === 0) {
+            list.innerHTML = '<div class="stop-card" style="text-align:center;color:var(--ink-muted);padding:20px;">' +
+              'Không có điểm nào đang hiển thị ở mục này.<br>' +
+              '<button type="button" class="clay-btn sm sky" id="btn-empty-open-vis" style="margin-top:10px;">Mở Ẩn/Hiện để bật lại</button>' +
+            '</div>';
+            var eb = document.getElementById('btn-empty-open-vis');
+            if (eb) eb.addEventListener('click', function () { self.openManageStopsModal(); });
+            return;
+          }
 
           list.innerHTML = stops.map(function (st) {
             var chk = AppState.checkins[st.id];
+            var isHidden = !!AppState.hiddenStops[st.id];
             var distLabel = AppState.currentPos
               ? ' • ' + formatMeters(haversineMeters(AppState.currentPos.lat, AppState.currentPos.lng, st.lat, st.lng))
               : '';
             var gmapsUrl = buildGoogleMapsNavUrl(null, st);
-            return '<article class="stop-card ' + (chk ? 'checked' : '') + '">' +
+            return '<article class="stop-card ' + (chk ? 'checked ' : '') + (isHidden ? 'is-hidden' : '') + '">' +
               '<div class="stop-card-top">' +
                 '<div class="stop-toy-box day-' + Number(st.day) + '">' + (ICONS_3D[st.cat] || ICONS_3D.scenic)(36) + '</div>' +
                 '<div class="stop-main">' +
                   '<div class="stop-badges-row">' +
                     '<span class="time-badge tabular">' + escapeHtml(st.time) + '</span>' +
                     '<span class="day-tag">Ngày ' + Number(st.day) + escapeHtml(distLabel) + '</span>' +
+                    (st.optional ? '<span class="opt-tag">Gợi ý thêm</span>' : '') +
                     ((st.cost || st.actualCost) ? '<span class="cost-tag tabular">' + formatVnd(st.actualCost > 0 ? st.actualCost : st.cost) + '</span>' : '') +
                     (chk ? '<span class="checked-tag tabular">Đã ghé ' + formatClock(chk.ts) + '</span>' : '') +
                   '</div>' +
@@ -8779,6 +9212,9 @@
                 '</button>' +
                 '<button class="clay-btn sm sand" data-act="nav" data-id="' + escapeHtml(st.id) + '">Chỉ đường</button>' +
                 '<a class="clay-btn sm" href="' + gmapsUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GG Maps</a>' +
+                '<button class="clay-btn sm" data-act="toggle-vis" data-id="' + escapeHtml(st.id) + '" style="background:#EFE7FF;color:#4D3282;">' +
+                  (isHidden ? 'Hiện lại' : 'Ẩn') +
+                '</button>' +
               '</div>' +
             '</article>';
           }).join('');
@@ -8789,6 +9225,12 @@
               var id = btn.getAttribute('data-id');
               var st = AppState.stops.find(function (s) { return s.id === id; });
               if (!st) return;
+              if (AppState.hiddenStops[id]) {
+                delete AppState.hiddenStops[id];
+                saveLocalState();
+                self.refreshAll();
+                showBannerToast('Đã hiện lại ' + st.name + ' trên bản đồ');
+              }
               self.switchTab('map');
               MapController.flyTo(st.lat, st.lng, 15.2, 58, -14);
             });
@@ -8809,6 +9251,111 @@
               NavEngine.startToStop(btn.getAttribute('data-id'));
             });
           });
+          list.querySelectorAll('[data-act="toggle-vis"]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              self.toggleStopVisibility(btn.getAttribute('data-id'));
+            });
+          });
+        },
+
+        toggleStopVisibility: function (stopId) {
+          var st = AppState.stops.find(function (s) { return s.id === stopId; });
+          if (!st) return false;
+          var nowHidden;
+          if (AppState.hiddenStops[stopId]) {
+            delete AppState.hiddenStops[stopId];
+            nowHidden = false;
+            showBannerToast('Đã hiện lại: ' + st.name);
+          } else {
+            AppState.hiddenStops[stopId] = true;
+            nowHidden = true;
+            showBannerToast('Đã ẩn: ' + st.name);
+          }
+          saveLocalState();
+          this.refreshAll();
+          var modalVis = document.getElementById('modal-manage-stops');
+          if (modalVis && modalVis.classList.contains('open')) this.renderManageStopsList();
+          return nowHidden;
+        },
+
+        setAllStopsVisible: function () {
+          AppState.hiddenStops = {};
+          AppState.showHiddenInItin = false;
+          saveLocalState();
+          this.refreshAll();
+          this.renderManageStopsList();
+          showBannerToast('Đã bật hiển thị tất cả ' + AppState.stops.length + ' điểm!');
+        },
+
+        setCoreStopsOnly: function () {
+          var nextHidden = {};
+          AppState.stops.forEach(function (st) {
+            if (st.optional) nextHidden[st.id] = true;
+          });
+          AppState.hiddenStops = nextHidden;
+          saveLocalState();
+          this.refreshAll();
+          this.renderManageStopsList();
+          showBannerToast('Chỉ hiển thị ' + getVisibleStops().length + ' điểm gốc (đã ẩn điểm gợi ý)');
+        },
+
+        toggleOptionalStopsGroup: function () {
+          var optStops = AppState.stops.filter(function (st) { return !!st.optional; });
+          var anyVisible = optStops.some(function (st) { return !AppState.hiddenStops[st.id]; });
+          optStops.forEach(function (st) {
+            if (anyVisible) AppState.hiddenStops[st.id] = true;
+            else delete AppState.hiddenStops[st.id];
+          });
+          saveLocalState();
+          this.refreshAll();
+          this.renderManageStopsList();
+          showBannerToast(anyVisible ? 'Đã ẩn ' + optStops.length + ' điểm gợi ý thêm' : 'Đã hiện lại ' + optStops.length + ' điểm gợi ý thêm');
+        },
+
+        openManageStopsModal: function () {
+          this.renderManageStopsList();
+          this.openModal('modal-manage-stops');
+        },
+
+        renderManageStopsList: function () {
+          var self = this;
+          var listEl = document.getElementById('vis-stops-list');
+          var sumEl = document.getElementById('vis-summary-text');
+          if (!listEl) return;
+          var visCount = getVisibleStops().length;
+          var optTotal = AppState.stops.filter(function (s) { return !!s.optional; }).length;
+          var optVis = AppState.stops.filter(function (s) { return !!s.optional && !AppState.hiddenStops[s.id]; }).length;
+          if (sumEl) {
+            sumEl.textContent = 'Đang hiện ' + visCount + '/' + AppState.stops.length + ' điểm (điểm gợi ý thêm: ' + optVis + '/' + optTotal + ')';
+          }
+          var html = '';
+          [26, 27, 28].forEach(function (day) {
+            var dayItems = AppState.stops.filter(function (s) { return s.day === day; });
+            if (dayItems.length === 0) return;
+            html += '<div class="vis-day-label">Ngày ' + day + ' (' + dayItems.filter(function (s) { return !AppState.hiddenStops[s.id]; }).length + '/' + dayItems.length + ')</div>';
+            dayItems.forEach(function (st) {
+              var isOff = !!AppState.hiddenStops[st.id];
+              html += '<div class="vis-stop-row ' + (isOff ? 'off' : '') + '">' +
+                '<div class="vis-stop-ico">' + (ICONS_3D[st.cat] || ICONS_3D.scenic)(24) + '</div>' +
+                '<div class="vis-stop-info">' +
+                  '<div class="vis-stop-name">' + escapeHtml(st.name) + '</div>' +
+                  '<div class="vis-stop-meta">' +
+                    '<span class="tabular">' + escapeHtml(st.time) + '</span>' +
+                    (st.optional ? '<span class="opt-tag" style="padding:1px 6px;font-size:10px;">Gợi ý thêm</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" class="vis-toggle-btn" data-vis-id="' + escapeHtml(st.id) + '">' + (isOff ? 'Đã ẩn' : 'Đang hiện') + '</button>' +
+              '</div>';
+            });
+          });
+          listEl.innerHTML = html;
+          listEl.querySelectorAll('[data-vis-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              SoundFX.pop();
+              self.toggleStopVisibility(btn.getAttribute('data-vis-id'));
+            });
+          });
         },
 
         renderTimeline: function () {
@@ -8817,7 +9364,8 @@
           var diary = document.getElementById('timeline-diary-list');
           if (!shelf || !diary) return;
 
-          shelf.innerHTML = AppState.stops.map(function (st) {
+          var visStops = getVisibleStops();
+          shelf.innerHTML = visStops.map(function (st) {
             var unlocked = !!AppState.checkins[st.id];
             return '<button class="sticker-slot ' + (unlocked ? '' : 'locked') + '" data-stop="' + st.id + '" title="' + escapeHtml(st.badge) + '">' +
               (ICONS_3D[st.cat] || ICONS_3D.scenic)(32) +
@@ -8832,7 +9380,7 @@
             });
           });
 
-          diary.innerHTML = AppState.stops.map(function (st, idx) {
+          diary.innerHTML = visStops.map(function (st, idx) {
             var chk = AppState.checkins[st.id];
             var noteVal = AppState.notes[st.id] || '';
             return '<div class="diary-entry-card">' +
@@ -8889,6 +9437,11 @@
           chkBtn.textContent = chk ? 'Bỏ check-in' : 'Check-in ngay';
           chkBtn.classList.toggle('mint', !!chk);
           chkBtn.classList.toggle('primary', !chk);
+
+          var visBtn = document.getElementById('sheet-btn-toggle-vis');
+          if (visBtn) {
+            visBtn.textContent = AppState.hiddenStops[stopId] ? 'Hiện lại điểm' : 'Ẩn điểm này';
+          }
 
           document.getElementById('sheet-btn-gmaps-ext').href = buildGoogleMapsNavUrl(null, st);
 
@@ -8980,9 +9533,10 @@
             txt.textContent = 'Đang lưu ' + done + '/' + keys.length + ' mảnh bản đồ (' + pct + '%)';
           }
           txt.textContent = 'Đang lưu sẵn tuyến đường chỉ dẫn Offline...';
-          for (var s = 0; s < AppState.stops.length - 1; s++) {
-            var a = AppState.stops[s];
-            var b = AppState.stops[s + 1];
+          var visStops = getVisibleStops();
+          for (var s = 0; s < visStops.length - 1; s++) {
+            var a = visStops[s];
+            var b = visStops[s + 1];
             await NavEngine.fetchOsrmRoute(a.lat, a.lng, b.lat, b.lng);
           }
           this.refreshSettingsModal();
@@ -8994,9 +9548,17 @@
           var dSel = document.getElementById('ab-dest-select');
           if (!oSel || !dSel) return;
 
-          var stopOpts = AppState.stops.map(function (st, idx) {
+          var visList = getVisibleStops();
+          var hidList = AppState.stops.filter(function (st) { return !!AppState.hiddenStops[st.id]; });
+          var visOpts = visList.map(function (st, idx) {
             return '<option value="' + escapeHtml(st.id) + '">' + (idx + 1) + '. ' + escapeHtml(st.name) + ' (Ngày ' + Number(st.day) + ')</option>';
           }).join('');
+          var hidOpts = hidList.length > 0
+            ? '<optgroup label="Điểm đang ẩn">' + hidList.map(function (st) {
+                return '<option value="' + escapeHtml(st.id) + '">' + escapeHtml(st.name) + ' (Ngày ' + Number(st.day) + ')</option>';
+              }).join('') + '</optgroup>'
+            : '';
+          var stopOpts = visOpts + hidOpts;
 
           oSel.innerHTML = '<option value="gps">Vị trí GPS hiện tại</option>' + stopOpts + '<option value="custom">Tìm địa chỉ khác...</option>';
           dSel.innerHTML = stopOpts + '<option value="custom">Tìm địa chỉ khác...</option>';
@@ -9015,7 +9577,8 @@
             dSel.value = NavEngine.destPoint.stopId;
           } else {
             var next = this.getNextUncheckedStop();
-            var defB = (next && next.id !== oSel.value) ? next.id : (AppState.stops[1] ? AppState.stops[1].id : AppState.stops[0].id);
+            var fallbackPool = visList.length > 0 ? visList : AppState.stops;
+            var defB = (next && next.id !== oSel.value) ? next.id : (fallbackPool[1] ? fallbackPool[1].id : fallbackPool[0].id);
             dSel.value = defB;
           }
 
