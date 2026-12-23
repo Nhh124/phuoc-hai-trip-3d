@@ -1837,6 +1837,83 @@
       transform: translateX(16px);
     }
 
+    .nav-left-tools {
+      position: absolute;
+      left: 12px;
+      bottom: calc(var(--safe-bottom) + 232px);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      z-index: 48;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #nav-overlay.steps-open .nav-left-tools {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-16px);
+    }
+
+    .nav-speed-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #FFFDF7;
+      border: 3px solid #2FA8CC;
+      box-shadow: var(--clay-pill);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .nav-speed-badge.over {
+      border-color: #E64833;
+      background: #FFE8E5;
+      color: #A61B1B;
+    }
+
+    .nav-speed-num {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .nav-speed-unit {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    #btn-nav-recenter {
+      display: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #FFFDF7;
+      color: #0F5E7A;
+      border: 2px solid #2FA8CC;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--clay-pill);
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.2s var(--spring);
+    }
+
+    #btn-nav-recenter.visible {
+      display: inline-flex;
+    }
+
+    #btn-nav-recenter:active {
+      transform: scale(0.92);
+    }
+
     .nav-tool-btn {
       min-width: 38px;
       height: 36px;
@@ -2066,6 +2143,14 @@
       text-overflow: ellipsis;
     }
 
+    .nav-eta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
     .nav-eta-pill {
       padding: 5px 10px;
       border-radius: 999px;
@@ -2076,6 +2161,36 @@
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .nav-arrival-clock {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .nav-progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(47, 168, 204, 0.16);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .nav-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5CD68D, #2FA8CC);
+      transition: width 0.35s ease;
+    }
+
+    .ab-actions-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
     }
 
     .nav-actions-row {
@@ -2887,6 +3002,14 @@
         <div class="nav-reroute-pill" id="nav-reroute-pill" role="status" aria-live="polite"></div>
       </div>
 
+      <div class="nav-left-tools" id="nav-left-tools">
+        <div class="nav-speed-badge tabular" id="nav-speed-pill" aria-label="Tốc độ hiện tại">
+          <span class="nav-speed-num" id="nav-speed-val">0</span>
+          <span class="nav-speed-unit">km/h</span>
+        </div>
+        <button type="button" id="btn-nav-recenter" title="Đưa bản đồ về lại vị trí xe">Định tâm</button>
+      </div>
+
       <div class="nav-map-tools" id="nav-map-tools">
         <button type="button" class="nav-tool-btn active" id="btn-nav-mapstyle" title="Đổi nền bản đồ (Chi tiết / Vệ tinh / Pastel)">Chi tiết</button>
         <button type="button" class="nav-tool-btn" id="btn-nav-overview" title="Xem toàn tuyến hoặc zoom cận cảnh">Toàn tuyến</button>
@@ -2896,6 +3019,7 @@
 
       <div class="nav-bottom-dock" id="nav-bottom-dock">
         <div class="nav-steps-list" id="nav-steps-list"></div>
+        <div class="nav-progress-track" aria-hidden="true"><div class="nav-progress-fill" id="nav-progress-fill"></div></div>
         <div class="nav-summary-row">
           <div class="nav-dest-wrap">
             <div id="nav-dest-icon" style="flex-shrink:0;"></div>
@@ -2907,7 +3031,10 @@
               </div>
             </div>
           </div>
-          <div class="nav-eta-pill tabular" id="nav-eta-pill">0 km • 0 phút</div>
+          <div class="nav-eta-wrap">
+            <div class="nav-eta-pill tabular" id="nav-eta-pill">0 km • 0 phút</div>
+            <div class="nav-arrival-clock tabular" id="nav-arrival-clock">Đến lúc --:--</div>
+          </div>
         </div>
         <div class="nav-alt-row" id="nav-alt-row" role="tablist" aria-label="Chọn tuyến đường gợi ý"></div>
         <div class="nav-actions-row">
@@ -3127,7 +3254,10 @@
             </div>
           </div>
 
-          <button type="button" class="clay-btn primary" style="width:100%;padding:12px;" id="btn-ab-go">Tìm đường A → B</button>
+          <div class="ab-actions-row">
+            <button type="button" class="clay-btn primary" style="padding:11px 10px;" id="btn-ab-go">Tìm đường A → B</button>
+            <button type="button" class="clay-btn sand" style="padding:11px 10px;" id="btn-ab-gmaps">Mở GG Maps</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3849,6 +3979,33 @@
           pts.push([lng + dLng * Math.cos(theta), lat + dLat * Math.sin(theta)]);
         }
         return pts;
+      }
+
+      function buildHeadingConeGeoJSON(lng, lat, headingDeg, lengthMeters, halfSpreadDeg) {
+        var pts = [[lng, lat]];
+        var len = lengthMeters || 36;
+        var spread = halfSpreadDeg || 28;
+        var baseHeading = (typeof headingDeg === 'number' && isFinite(headingDeg)) ? headingDeg : 0;
+        var latRad = lat * Math.PI / 180;
+        var segs = 8;
+        for (var i = 0; i <= segs; i++) {
+          var ang = (baseHeading - spread + (spread * 2 * i) / segs) * Math.PI / 180;
+          var dLat = (len * Math.cos(ang)) / 111320;
+          var dLng = (len * Math.sin(ang)) / (111320 * Math.cos(latRad));
+          pts.push([lng + dLng, lat + dLat]);
+        }
+        pts.push([lng, lat]);
+        return pts;
+      }
+
+      function buildGoogleMapsNavUrl(origin, dest) {
+        var url = 'https://www.google.com/maps/dir/?api=1&destination=' +
+          Number(dest.lat).toFixed(6) + ',' + Number(dest.lng).toFixed(6) +
+          '&travelmode=driving&dir_action=navigate';
+        if (origin && !origin.isGps && isFinite(Number(origin.lat)) && isFinite(Number(origin.lng))) {
+          url += '&origin=' + Number(origin.lat).toFixed(6) + ',' + Number(origin.lng).toFixed(6);
+        }
+        return url;
       }
 
       function formatClock(ts) {
@@ -5031,6 +5188,11 @@
                 }
               };
               self.map.on('zoom', updateZoomClass);
+              self.map.on('dragstart', function (e) {
+                if (e && e.originalEvent && NavEngine.active && NavEngine.following) {
+                  NavEngine.onUserManualPan();
+                }
+              });
               updateZoomClass();
             });
 
@@ -5071,6 +5233,8 @@
           map.addSource('nav-turn-points', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('nav-offroute', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('live-gps', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('gps-accuracy-halo', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+          map.addSource('gps-heading-cone', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
           map.addSource('replay-trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
 
           map.addLayer({
@@ -5198,6 +5362,27 @@
           });
           map.on('mouseleave', 'nav-route-alt-line', function () {
             map.getCanvas().style.cursor = '';
+          });
+
+          map.addLayer({
+            id: 'gps-accuracy-fill',
+            type: 'fill',
+            source: 'gps-accuracy-halo',
+            paint: { 'fill-color': '#38B6FF', 'fill-opacity': 0.16 }
+          });
+
+          map.addLayer({
+            id: 'gps-accuracy-ring',
+            type: 'line',
+            source: 'gps-accuracy-halo',
+            paint: { 'line-color': '#2FA8CC', 'line-width': 1.6, 'line-opacity': 0.55 }
+          });
+
+          map.addLayer({
+            id: 'gps-heading-fill',
+            type: 'fill',
+            source: 'gps-heading-cone',
+            paint: { 'fill-color': '#2FA8CC', 'fill-opacity': 0.28 }
           });
 
           map.addLayer({
@@ -5490,6 +5675,45 @@
           }
         },
 
+        updateGpsVisuals: function (lat, lng, accMeters, headingDeg, visible) {
+          if (!this.ready || !this.map) return;
+          var hSrc = this.map.getSource('gps-accuracy-halo');
+          var cSrc = this.map.getSource('gps-heading-cone');
+          if (!visible || !isFinite(lat) || !isFinite(lng)) {
+            if (hSrc) hSrc.setData({ type: 'FeatureCollection', features: [] });
+            if (cSrc) cSrc.setData({ type: 'FeatureCollection', features: [] });
+            return;
+          }
+          var radius = Math.max(10, Math.min(120, Number(accMeters) || 18));
+          if (hSrc) {
+            hSrc.setData({
+              type: 'Feature',
+              geometry: { type: 'Polygon', coordinates: [buildCircleGeoJSON(lng, lat, radius, 28)] }
+            });
+          }
+          if (cSrc) {
+            var coneLen = Math.max(28, Math.min(68, radius * 1.45));
+            cSrc.setData({
+              type: 'Feature',
+              geometry: { type: 'Polygon', coordinates: [buildHeadingConeGeoJSON(lng, lat, headingDeg || 0, coneLen, 28)] }
+            });
+          }
+        },
+
+        easeDrivingCamera: function (lat, lng, zoom, pitch, bearing) {
+          Diorama3D.focusOn(lat, lng, zoom ? (zoom > 13 ? 1.5 : 0.75) : 1.1);
+          if (this.ready && this.map) {
+            this.map.easeTo({
+              center: [lng, lat],
+              zoom: zoom || 16.5,
+              pitch: typeof pitch === 'number' ? pitch : 62,
+              bearing: typeof bearing === 'number' ? bearing : 0,
+              padding: { top: 135, bottom: 255, left: 0, right: 0 },
+              duration: 520
+            });
+          }
+        },
+
         flyTo: function (lat, lng, zoom, pitch, bearing) {
           Diorama3D.focusOn(lat, lng, zoom ? (zoom > 13 ? 1.5 : 0.75) : 1.1);
           if (this.ready && this.map) {
@@ -5538,6 +5762,59 @@
         watchId: null,
         active: false,
         wakeLock: null,
+        compassActive: false,
+        compassHeading: null,
+        smoothedPos: null,
+        lastSpeedKmh: 0,
+        lastHeading: 0,
+
+        startCompass: function () {
+          if (this.compassActive) return;
+          var self = this;
+          var attach = function () {
+            if (self.compassActive) return;
+            self.compassActive = true;
+            var onOrient = function (e) {
+              var h = null;
+              if (typeof e.webkitCompassHeading === 'number' && isFinite(e.webkitCompassHeading)) {
+                h = e.webkitCompassHeading;
+              } else if (e.absolute && typeof e.alpha === 'number' && isFinite(e.alpha)) {
+                h = (360 - e.alpha) % 360;
+              } else if (typeof e.alpha === 'number' && isFinite(e.alpha) && self.compassHeading === null) {
+                h = (360 - e.alpha) % 360;
+              }
+              if (h === null) return;
+              if (self.compassHeading === null) {
+                self.compassHeading = h;
+              } else {
+                var diff = ((h - self.compassHeading + 540) % 360) - 180;
+                self.compassHeading = (self.compassHeading + diff * 0.25 + 360) % 360;
+              }
+              if (self.active && self.lastSpeedKmh < 4 && AppState.currentPos) {
+                MapController.updateGpsVisuals(
+                  AppState.currentPos.lat,
+                  AppState.currentPos.lng,
+                  AppState.currentPos.acc || 18,
+                  self.compassHeading,
+                  true
+                );
+              }
+            };
+            if ('ondeviceorientationabsolute' in window) {
+              window.addEventListener('deviceorientationabsolute', onOrient, true);
+            } else if ('ondeviceorientation' in window) {
+              window.addEventListener('deviceorientation', onOrient, true);
+            }
+          };
+
+          if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            DeviceOrientationEvent.requestPermission().then(function (state) {
+              if (state === 'granted') attach();
+            }).catch(function () {});
+          } else if (typeof DeviceOrientationEvent !== 'undefined') {
+            attach();
+          }
+        },
 
         requestWakeLock: async function () {
           if (!('wakeLock' in navigator)) return;
@@ -5577,6 +5854,7 @@
           this.active = true;
           this.updateButtonUI();
           this.requestWakeLock();
+          this.startCompass();
           showBannerToast('Đang bắt tín hiệu GPS Phước Hải...');
 
           this.watchId = navigator.geolocation.watchPosition(
@@ -5597,6 +5875,8 @@
           this.watchId = null;
           this.active = false;
           this.releaseWakeLock();
+          this.smoothedPos = null;
+          if (!NavEngine.active) MapController.updateGpsVisuals(0, 0, 0, 0, false);
           this.updateButtonUI();
           showBannerToast('Đã tạm dừng ghi GPS (dữ liệu đã lưu an toàn)');
         },
@@ -5614,10 +5894,12 @@
         },
 
         onPosition: function (pos) {
-          var lat = pos.coords.latitude;
-          var lng = pos.coords.longitude;
+          var rawLat = pos.coords.latitude;
+          var rawLng = pos.coords.longitude;
           var acc = pos.coords.accuracy || 20;
-          var speedKmh = pos.coords.speed ? Math.round(pos.coords.speed * 3.6) : 0;
+          var speedMs = (typeof pos.coords.speed === 'number' && isFinite(pos.coords.speed) && pos.coords.speed >= 0) ? pos.coords.speed : 0;
+          var speedKmh = Math.round(speedMs * 3.6);
+          this.lastSpeedKmh = speedKmh;
 
           var stateEl = document.getElementById('hud-gps-state');
           if (stateEl) stateEl.textContent = '±' + Math.round(acc) + 'm';
@@ -5627,12 +5909,35 @@
           // Filter extreme jitter if already tracking
           if (AppState.gpsTrack.length > 0 && acc > 90) return;
 
+          // Adaptive EMA smoothing (bypassed on jumps > 120m such as tunnel exit or tests)
+          var lat = rawLat;
+          var lng = rawLng;
+          if (this.smoothedPos) {
+            var jump = haversineMeters(this.smoothedPos.lat, this.smoothedPos.lng, rawLat, rawLng);
+            if (jump <= 120) {
+              var alpha = acc <= 15 ? 0.78 : (acc <= 25 ? 0.62 : 0.45);
+              lat = this.smoothedPos.lat + (rawLat - this.smoothedPos.lat) * alpha;
+              lng = this.smoothedPos.lng + (rawLng - this.smoothedPos.lng) * alpha;
+            }
+          }
+          this.smoothedPos = { lat: lat, lng: lng };
+
           var prev = AppState.gpsTrack[AppState.gpsTrack.length - 1];
-          var bearing = prev ? computeBearing(prev.lat, prev.lng, lat, lng) : 0;
           var distFromPrev = prev ? haversineMeters(prev.lat, prev.lng, lat, lng) : 999;
 
-          AppState.currentPos = { lat: lat, lng: lng, ts: Date.now(), acc: acc };
-          MapController.setVehiclePosition(lat, lng, bearing, true);
+          var heading = this.lastHeading || 0;
+          if (typeof pos.coords.heading === 'number' && isFinite(pos.coords.heading) && speedMs >= 1.4) {
+            heading = pos.coords.heading;
+          } else if (prev && distFromPrev >= 4) {
+            heading = computeBearing(prev.lat, prev.lng, lat, lng);
+          } else if (this.compassHeading !== null) {
+            heading = this.compassHeading;
+          }
+          this.lastHeading = heading;
+
+          AppState.currentPos = { lat: lat, lng: lng, rawLat: rawLat, rawLng: rawLng, ts: Date.now(), acc: acc, speedKmh: speedKmh, heading: heading };
+          MapController.setVehiclePosition(lat, lng, heading, true);
+          MapController.updateGpsVisuals(lat, lng, acc, heading, true);
 
           if (!prev || distFromPrev >= 6) {
             var pt = { lat: lat, lng: lng, ts: Date.now(), acc: acc };
@@ -5648,7 +5953,7 @@
           this.checkGeofences(lat, lng);
           AlertEngine.checkGps(lat, lng, speedKmh);
           if (NavEngine.active) {
-            NavEngine.onGpsUpdate(lat, lng, bearing);
+            NavEngine.onGpsUpdate(lat, lng, heading, speedKmh);
           }
           UIController.refreshStats();
         },
@@ -6007,6 +6312,9 @@
         offRouteCount: 0,
         rerouteCount: 0,
         overviewMode: false,
+        userPanned: false,
+        announcedStages: {},
+        initialDistance: 0,
         lastRerouteTs: 0,
         _rerouteBannerTimer: null,
         _prevTileStyle: null,
@@ -6285,6 +6593,10 @@
           this.activeStepIdx = 0;
           this.stepsOpen = false;
           this.overviewMode = false;
+          this.userPanned = false;
+          this.announcedStages = {};
+          var rcBtn = document.getElementById('btn-nav-recenter');
+          if (rcBtn) rcBtn.classList.remove('visible');
 
           if (!wasActive) {
             this._prevTileStyle = AppState.mapTileStyle || 'esri';
@@ -6335,6 +6647,7 @@
           this.routes = routes;
           this.selectedRouteIdx = initIdx;
           this.route = routes[initIdx];
+          this.initialDistance = this.route.distance || 0;
           MapController.setNavEndpoints(this.origin, this.destPoint);
           MapController.updateNavOffRouteLine(null);
           this.applySelectedRoute(!this.following);
@@ -6541,11 +6854,7 @@
 
           var gmapsLink = document.getElementById('btn-nav-gmaps');
           if (gmapsLink) {
-            var baseUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + this.destPoint.lat + ',' + this.destPoint.lng + '&travelmode=driving';
-            if (!this.origin.isGps) {
-              baseUrl += '&origin=' + this.origin.lat + ',' + this.origin.lng;
-            }
-            gmapsLink.href = baseUrl;
+            gmapsLink.href = buildGoogleMapsNavUrl(this.origin, this.destPoint);
           }
 
           if (shouldFit) {
@@ -6587,6 +6896,10 @@
 
           var totalKm = (this.route.distance / 1000).toFixed(1);
           document.getElementById('nav-eta-pill').textContent = totalKm + ' km • ' + formatDuration(this.route.duration);
+          var arrEl = document.getElementById('nav-arrival-clock');
+          if (arrEl) arrEl.textContent = 'Đến lúc ' + formatClock(Date.now() + (this.route.duration || 0) * 1000);
+          var progEl = document.getElementById('nav-progress-fill');
+          if (progEl && !this.initialDistance) this.initialDistance = this.route.distance || 1;
           document.getElementById('btn-nav-steps').textContent = 'Bước (' + steps.length + ')';
 
           var self = this;
@@ -6664,18 +6977,44 @@
           });
         },
 
+        onUserManualPan: function () {
+          if (this.userPanned) return;
+          this.userPanned = true;
+          var rcBtn = document.getElementById('btn-nav-recenter');
+          if (rcBtn) rcBtn.classList.add('visible');
+        },
+
+        recenter: function () {
+          if (!this.route) return;
+          this.userPanned = false;
+          this.overviewMode = false;
+          var rcBtn = document.getElementById('btn-nav-recenter');
+          if (rcBtn) rcBtn.classList.remove('visible');
+          this.updateOverviewBtn();
+          var pt = (this.origin && this.origin.isGps && AppState.currentPos) ? AppState.currentPos : (AppState.currentPos || this.origin);
+          if (pt) {
+            var h = (pt.heading != null) ? pt.heading : computeBearing(pt.lat, pt.lng, this.destPoint.lat, this.destPoint.lng);
+            MapController.easeDrivingCamera(pt.lat, pt.lng, 16.8, 62, h);
+          }
+        },
+
         toggleGo: function () {
           if (!this.route) return;
           this.following = !this.following;
           this.overviewMode = false;
+          this.userPanned = false;
+          var rcBtn = document.getElementById('btn-nav-recenter');
+          if (rcBtn) rcBtn.classList.remove('visible');
           this.updateGoBtn();
           this.updateOverviewBtn();
           if (this.following) {
+            GpsEngine.startCompass();
             if (!GpsEngine.active) GpsEngine.start();
             var startPt = (this.origin && this.origin.isGps && AppState.currentPos) ? AppState.currentPos : (AppState.currentPos || this.origin);
-            MapController.flyTo(startPt.lat, startPt.lng, 16.4, 62, 0);
+            var h = (startPt && typeof startPt.heading === 'number') ? startPt.heading : computeBearing(startPt.lat, startPt.lng, this.destPoint.lat, this.destPoint.lng);
+            MapController.easeDrivingCamera(startPt.lat, startPt.lng, 16.8, 62, h);
             this.speakCurrentStep();
-            showBannerToast('Đang dẫn đường trực tiếp 3D (tự sửa tuyến khi đi lệch)!');
+            showBannerToast('Đang dẫn đường trực tiếp 3D (xoay theo hướng xe)!');
           } else {
             MapController.fitCoords(this.route.coords);
           }
@@ -6745,8 +7084,14 @@
           } catch (e) {}
         },
 
-        onGpsUpdate: function (lat, lng, bearing) {
+        onGpsUpdate: function (lat, lng, bearing, speedKmh) {
           if (!this.active || !this.route || !this.destPoint) return;
+          var spd = (typeof speedKmh === 'number' && isFinite(speedKmh)) ? speedKmh : ((AppState.currentPos && AppState.currentPos.speedKmh) || 0);
+          var spdValEl = document.getElementById('nav-speed-val');
+          var spdPillEl = document.getElementById('nav-speed-pill');
+          if (spdValEl) spdValEl.textContent = String(Math.round(spd));
+          if (spdPillEl) spdPillEl.classList.toggle('over', spd > (AppState.alerts.speedLimit || 55));
+
           // 1. Upgrade fallback origin to real GPS route immediately when GPS locks in (unless user chose a fixed A point)
           if (this.useGpsOrigin && !this.customOriginLocked && (!this.origin || !this.origin.isGps) &&
               !this.rerouting && (Date.now() - this.lastRerouteTs > 10000) &&
@@ -6755,43 +7100,72 @@
             return;
           }
 
-          // 2. Smart adaptive off-route & wrong-way detection when following GPS
-          if (((this.origin && this.origin.isGps) || this.following) && this.route.coords && this.route.coords.length > 1) {
+          var drawLat = lat;
+          var drawLng = lng;
+          var drawHeading = (typeof bearing === 'number' && isFinite(bearing)) ? bearing : 0;
+          var acc = (AppState.currentPos && AppState.currentPos.acc) || 15;
+
+          // 2. Snap-to-Road + Smart adaptive off-route & wrong-way detection
+          if (this.route.coords && this.route.coords.length > 1) {
             var proj = projectPointToPolyline(lat, lng, this.route.coords);
-            var acc = (AppState.currentPos && AppState.currentPos.acc) || 15;
-            var thresh = Math.max(45, Math.min(85, acc * 2.2));
-            var wrongWay = (typeof bearing === 'number' && bearing > 0 && angleDiffDeg(bearing, proj.segmentHeading) > 135 && proj.distMeters > 25);
-            if (proj.distMeters > thresh || wrongWay) {
-              this.offRouteCount++;
-              MapController.updateNavOffRouteLine(lat, lng, proj.nearestCoord);
-              if ((this.offRouteCount >= 2 || proj.distMeters > 95) && !this.rerouting && (Date.now() - this.lastRerouteTs > 9000)) {
-                this.triggerOffRouteReroute(lat, lng, proj.distMeters);
-                return;
-              }
-            } else {
-              this.offRouteCount = 0;
-              if (this.isOffRoute) {
-                this.isOffRoute = false;
-                MapController.updateNavOffRouteLine(null);
+            if (((this.origin && this.origin.isGps) || this.following) && proj.nearestCoord && proj.distMeters <= 32) {
+              drawLat = proj.nearestCoord[1];
+              drawLng = proj.nearestCoord[0];
+              if (proj.segmentHeading) drawHeading = proj.segmentHeading;
+              MapController.setVehiclePosition(drawLat, drawLng, drawHeading, true);
+              MapController.updateGpsVisuals(drawLat, drawLng, acc, drawHeading, true);
+            }
+            if ((this.origin && this.origin.isGps) || this.following) {
+              var thresh = Math.max(45, Math.min(85, acc * 2.2));
+              var wrongWay = (typeof bearing === 'number' && bearing > 0 && angleDiffDeg(bearing, proj.segmentHeading) > 135 && proj.distMeters > 25);
+              if (proj.distMeters > thresh || wrongWay) {
+                this.offRouteCount++;
+                MapController.updateNavOffRouteLine(lat, lng, proj.nearestCoord);
+                if ((this.offRouteCount >= 2 || proj.distMeters > 95) && !this.rerouting && (Date.now() - this.lastRerouteTs > 9000)) {
+                  this.triggerOffRouteReroute(lat, lng, proj.distMeters);
+                  return;
+                }
+              } else {
+                this.offRouteCount = 0;
+                if (this.isOffRoute) {
+                  this.isOffRoute = false;
+                  MapController.updateNavOffRouteLine(null);
+                }
               }
             }
           }
 
           var steps = this.route.steps || [];
-          if (this.following && !this.overviewMode) {
-            MapController.flyTo(lat, lng, 16.5, 62, bearing || 0);
-          }
-
-          if (!this.origin || !this.origin.isGps) return;
-
-          // Check proximity to next maneuver
           var distToTurn = 0;
-          if (this.activeStepIdx < steps.length - 1) {
+          if (this.origin && this.origin.isGps && this.activeStepIdx < steps.length - 1) {
             var nxt = steps[this.activeStepIdx + 1];
             var loc = nxt && nxt.maneuver && nxt.maneuver.location;
             if (loc && loc.length === 2) {
-              distToTurn = haversineMeters(lat, lng, loc[1], loc[0]);
+              distToTurn = haversineMeters(drawLat, drawLng, loc[1], loc[0]);
               document.getElementById('nav-turn-dist').textContent = formatMeters(distToTurn);
+
+              // Multi-stage voice prompts (500m, 150m)
+              if (this.voiceEnabled && window.speechSynthesis) {
+                var sKey = this.selectedRouteIdx + ':' + (this.activeStepIdx + 1);
+                var sayMsg = null;
+                if (distToTurn <= 520 && distToTurn > 220 && !this.announcedStages[sKey + ':500']) {
+                  this.announcedStages[sKey + ':500'] = true;
+                  sayMsg = 'Còn 500 mét nữa, ' + this.translateStep(nxt, this.destPoint.label);
+                } else if (distToTurn <= 165 && distToTurn > 50 && !this.announcedStages[sKey + ':150']) {
+                  this.announcedStages[sKey + ':150'] = true;
+                  sayMsg = 'Còn 150 mét nữa, ' + this.translateStep(nxt, this.destPoint.label);
+                }
+                if (sayMsg) {
+                  try {
+                    window.speechSynthesis.cancel();
+                    var utt = new SpeechSynthesisUtterance(sayMsg);
+                    utt.lang = 'vi-VN';
+                    utt.rate = 1.05;
+                    window.speechSynthesis.speak(utt);
+                  } catch (e) {}
+                }
+              }
+
               if (distToTurn < 45) {
                 this.activeStepIdx++;
                 this.renderNavigationUI();
@@ -6799,18 +7173,34 @@
               }
             }
           }
+
+          // Speed-adaptive Heading-Up driving camera (pauses cleanly when user pans)
+          if (this.following && !this.overviewMode && !this.userPanned) {
+            var targetZoom = (distToTurn > 0 && distToTurn < 120) || spd < 20 ? 17.3 : (spd > 50 ? 15.4 : 16.5);
+            MapController.easeDrivingCamera(drawLat, drawLng, targetZoom, 62, drawHeading);
+          }
+
+          if (!this.origin || !this.origin.isGps) return;
+
           var remMeters = distToTurn;
           if (steps.length > 1 && this.activeStepIdx < steps.length - 1) {
             for (var i = this.activeStepIdx + 1; i < steps.length; i++) {
               remMeters += (steps[i].distance || 0);
             }
           } else {
-            remMeters = haversineMeters(lat, lng, this.destPoint.lat, this.destPoint.lng);
+            remMeters = haversineMeters(drawLat, drawLng, this.destPoint.lat, this.destPoint.lng);
           }
           var remSec = this.route.distance > 0
             ? this.route.duration * Math.min(1.5, remMeters / this.route.distance)
             : (remMeters / 1000 / 35) * 3600;
           document.getElementById('nav-eta-pill').textContent = (remMeters / 1000).toFixed(1) + ' km • ' + formatDuration(remSec);
+          var arrEl = document.getElementById('nav-arrival-clock');
+          if (arrEl) arrEl.textContent = 'Đến lúc ' + formatClock(Date.now() + remSec * 1000);
+          var progEl = document.getElementById('nav-progress-fill');
+          if (progEl && this.initialDistance > 0) {
+            var pct = Math.max(0, Math.min(100, Math.round((1 - remMeters / this.initialDistance) * 100)));
+            progEl.style.width = pct + '%';
+          }
         },
 
         updateVoiceBtn: function () {
@@ -6845,6 +7235,13 @@
           this.isOffRoute = false;
           this.offRouteCount = 0;
           this.overviewMode = false;
+          this.userPanned = false;
+          this.announcedStages = {};
+          this.initialDistance = 0;
+          var rcBtn = document.getElementById('btn-nav-recenter');
+          if (rcBtn) rcBtn.classList.remove('visible');
+          var progEl = document.getElementById('nav-progress-fill');
+          if (progEl) progEl.style.width = '0%';
           this.routes = [];
           this.selectedRouteIdx = 0;
           clearTimeout(this._rerouteBannerTimer);
@@ -6873,6 +7270,7 @@
           MapController.updateNavOffRouteLine(null);
           if (!GpsEngine.active && !ReplayEngine.active && !AppState.currentPos) {
             MapController.setVehiclePosition(0, 0, 0, false);
+            MapController.updateGpsVisuals(0, 0, 0, 0, false);
           }
         }
       };
@@ -7653,6 +8051,10 @@
             SoundFX.pop();
             NavEngine.toggleOverview();
           });
+          document.getElementById('btn-nav-recenter').addEventListener('click', function () {
+            SoundFX.pop();
+            NavEngine.recenter();
+          });
           document.getElementById('btn-nav-zoom-in').addEventListener('click', function () {
             SoundFX.pop();
             MapController.zoomBy(1.1);
@@ -8354,7 +8756,7 @@
             var distLabel = AppState.currentPos
               ? ' • ' + formatMeters(haversineMeters(AppState.currentPos.lat, AppState.currentPos.lng, st.lat, st.lng))
               : '';
-            var gmapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lng;
+            var gmapsUrl = buildGoogleMapsNavUrl(null, st);
             return '<article class="stop-card ' + (chk ? 'checked' : '') + '">' +
               '<div class="stop-card-top">' +
                 '<div class="stop-toy-box day-' + Number(st.day) + '">' + (ICONS_3D[st.cat] || ICONS_3D.scenic)(36) + '</div>' +
@@ -8488,8 +8890,7 @@
           chkBtn.classList.toggle('mint', !!chk);
           chkBtn.classList.toggle('primary', !chk);
 
-          document.getElementById('sheet-btn-gmaps-ext').href =
-            'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lng;
+          document.getElementById('sheet-btn-gmaps-ext').href = buildGoogleMapsNavUrl(null, st);
 
           this.openModal('modal-stop');
         },
@@ -8731,6 +9132,24 @@
               document.getElementById('ab-dest-search-wrap').style.display = 'none';
             });
           });
+
+          var abGmapsBtn = document.getElementById('btn-ab-gmaps');
+          if (abGmapsBtn) {
+            abGmapsBtn.addEventListener('click', function () {
+              SoundFX.pop();
+              var resolveEp = function (selVal, customObj) {
+                if (selVal === 'gps') return AppState.currentPos ? { lat: AppState.currentPos.lat, lng: AppState.currentPos.lng, isGps: true } : { isGps: true };
+                if (selVal === 'custom') return customObj;
+                var st = AppState.stops.find(function (s) { return s.id === selVal; });
+                return st ? { lat: st.lat, lng: st.lng, isGps: false } : null;
+              };
+              var oPt = resolveEp(oSel.value, self.abCustomOrigin);
+              var dPt = resolveEp(dSel.value, self.abCustomDest);
+              if (!dPt) { showBannerToast('Vui lòng chọn điểm kết thúc B trước!'); return; }
+              var url = buildGoogleMapsNavUrl(oPt, dPt);
+              window.open(url, '_blank', 'noopener,noreferrer');
+            });
+          }
 
           document.getElementById('btn-ab-go').addEventListener('click', function () {
             SoundFX.pop();
