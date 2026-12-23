@@ -1641,8 +1641,11 @@
     }
 
     .close-x {
-      width: 34px;
-      height: 34px;
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      min-height: 42px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: #F4EAF7;
       display: flex;
@@ -1650,8 +1653,22 @@
       justify-content: center;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 16px;
+      font-size: 24px;
+      line-height: 1;
       color: var(--ink);
+      box-shadow: 0 4px 10px rgba(62, 47, 68, 0.1), inset 0 2px 4px #FFFFFF;
+      transition: transform 0.16s var(--spring), background 0.16s ease, color 0.16s ease;
+    }
+
+    .close-x:hover {
+      background: #FFE5EC;
+      color: #C42B52;
+    }
+
+    .close-x:active {
+      transform: scale(0.92);
+      background: #FFD6E2;
+      color: #B31F46;
     }
 
     .form-group {
@@ -2111,8 +2128,8 @@
     }
 
     .nav-top-mini {
-      width: 32px;
-      height: 32px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
@@ -2120,9 +2137,29 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-display);
-      font-size: 14px;
+      font-size: 21px;
+      line-height: 1;
       font-weight: 700;
       transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #FFF1D6;
+      color: #7A4E00;
+      margin-top: 4px;
+    }
+
+    .offline-badge.ready {
+      background: #D9F7E4;
+      color: #165B33;
     }
 
     .nav-top-mini.muted {
@@ -3937,18 +3974,20 @@
         </div>
 
         <div class="setting-row" style="flex-direction:column;align-items:stretch;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div style="min-width:0;">
               <div style="font-family:var(--font-display);font-size:14px;">Bộ nhớ bản đồ &amp; Dữ liệu</div>
-              <div style="font-size:11.5px;color:var(--ink-muted);" id="cache-tile-count">Đang kiểm tra tile đã lưu...</div>
+              <div class="offline-badge" id="offline-ready-badge">Chưa tải bản đồ offline</div>
+              <div style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;" id="cache-tile-count">Đang kiểm tra tile đã lưu...</div>
               <div style="font-size:11px;color:var(--sea-deep);font-weight:700;margin-top:2px;" id="data-storage-health">Đang kiểm tra dung lượng...</div>
+              <div style="font-size:10.5px;color:var(--ink-muted);margin-top:4px;line-height:1.35;">Gồm bản đồ Pastel 3D + Chi tiết dẫn đường (Phước Hải – Long Hải – Hồ Tràm – QL51) &amp; tuyến đường giữa các điểm đang hiện.</div>
             </div>
-            <button class="clay-btn sm sky" id="btn-download-tiles">Tải Offline</button>
+            <button class="clay-btn sm sky" id="btn-download-tiles" style="flex-shrink:0;">Tải Offline</button>
           </div>
-          <div class="progress-track" id="tile-progress-wrap" style="display:none;">
+          <div class="progress-track" id="tile-progress-wrap" style="display:none;margin-top:8px;">
             <div class="progress-fill" id="tile-progress-fill"></div>
           </div>
-          <div id="tile-progress-text" style="font-size:11.5px;color:var(--ink-muted);display:none;"></div>
+          <div id="tile-progress-text" style="font-size:11.5px;color:var(--ink-muted);display:none;margin-top:4px;"></div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
@@ -5005,7 +5044,7 @@
               tx.oncomplete = function () {
                 self._tileWriteCount++;
                 if (self._tileWriteCount % 30 === 0) {
-                  self.pruneStore('tiles', 1200);
+                  self.pruneStore('tiles', 2500);
                 }
                 resolve(true);
               };
@@ -5087,7 +5126,7 @@
               var tx = self.db.transaction('routes', 'readwrite');
               tx.objectStore('routes').put(data, key);
               tx.oncomplete = function () {
-                self.pruneStore('routes', 80);
+                self.pruneStore('routes', 120);
                 resolve(true);
               };
               tx.onerror = function () { resolve(false); };
@@ -8704,7 +8743,7 @@
                 '<div><strong>' + escapeHtml(ex.title) + '</strong><div style="font-size:11px;color:var(--ink-muted);">Ngày ' + ex.day + ' • ' + escapeHtml(ex.group) + '</div></div>' +
                 '<div style="display:flex;align-items:center;gap:7px;">' +
                   '<strong class="tabular">' + formatVnd(ex.estimated) + '</strong>' +
-                  '<button class="close-x" style="width:26px;height:26px;font-size:13px;" data-del-exp="' + ex.id + '" aria-label="Xóa">×</button>' +
+                  '<button class="close-x" style="width:32px;height:32px;min-width:32px;min-height:32px;font-size:18px;" data-del-exp="' + ex.id + '" aria-label="Xóa">×</button>' +
                 '</div>' +
               '</div>';
             }).join('');
@@ -10322,6 +10361,12 @@
 
           var stats = await StorageDB.getStorageStats();
           document.getElementById('cache-tile-count').textContent = stats.tiles + ' mảnh bản đồ đã lưu offline';
+          var badgeEl = document.getElementById('offline-ready-badge');
+          if (badgeEl) {
+            var isReady = stats.tiles >= 40;
+            badgeEl.textContent = isReady ? 'Sẵn sàng đi offline ✓' : 'Chưa tải bản đồ offline';
+            badgeEl.classList.toggle('ready', isReady);
+          }
           var healthEl = document.getElementById('data-storage-health');
           if (healthEl) {
             var usageTxt = stats.usedMB !== null ? ('Đã dùng ' + stats.usedMB + ' MB') : 'IndexedDB cục bộ';
@@ -10330,82 +10375,174 @@
           }
         },
 
+        _downloadingTiles: false,
+        _cancelTileDownload: false,
+
         downloadOfflineTiles: async function () {
+          if (this._downloadingTiles) {
+            this._cancelTileDownload = true;
+            var stopTxt = document.getElementById('tile-progress-text');
+            if (stopTxt) stopTxt.textContent = 'Đang dừng tải...';
+            return;
+          }
           if (!navigator.onLine) {
             showBannerToast('Bạn đang ngoại tuyến — hãy bật mạng để tải trước bản đồ!');
             return;
           }
-          var lngLatToTile = function (lng, lat, z) {
-            var x = Math.floor((lng + 180) / 360 * Math.pow(2, z));
-            var latRad = lat * Math.PI / 180;
-            var y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * Math.pow(2, z));
-            return { x: x, y: y };
-          };
 
-          var keys = [];
-          var seen = {};
-          var pushBox = function (minLat, maxLat, minLng, maxLng, z) {
-            var tl = lngLatToTile(minLng, maxLat, z);
-            var br = lngLatToTile(maxLng, minLat, z);
-            for (var x = tl.x; x <= br.x; x++) {
-              for (var y = tl.y; y <= br.y; y++) {
-                var k = z + '/' + x + '/' + y;
-                if (!seen[k]) { seen[k] = true; keys.push(k); }
-              }
-            }
-          };
-
-          // Corridor QL51 -> Phuoc Hai (z10-z12)
-          pushBox(10.36, 10.85, 106.90, 107.34, 10);
-          pushBox(10.36, 10.85, 106.90, 107.34, 11);
-          pushBox(10.36, 10.85, 106.90, 107.34, 12);
-          // Detailed Phuoc Hai & Minh Dam & Deo Nuoc Ngot (z13-z14)
-          pushBox(10.375, 10.460, 107.245, 107.330, 13);
-          pushBox(10.375, 10.460, 107.245, 107.330, 14);
-
+          var btn = document.getElementById('btn-download-tiles');
           var wrap = document.getElementById('tile-progress-wrap');
           var fill = document.getElementById('tile-progress-fill');
           var txt = document.getElementById('tile-progress-text');
-          wrap.style.display = 'block';
-          txt.style.display = 'block';
 
-          var done = 0;
-          var batch = 6;
-          for (var i = 0; i < keys.length; i += batch) {
-            var slice = keys.slice(i, i + batch);
-            await Promise.all(slice.map(async function (k) {
-              var dbKey = 'esri/' + k;
-              var exists = await StorageDB.getTile(dbKey);
-              if (!exists) {
-                var parts = k.split('/');
-                var z = parts[0], x = parts[1], y = parts[2];
-                try {
-                  var resp = await fetch('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x, {
-                    mode: 'cors',
-                    credentials: 'omit',
-                    referrerPolicy: 'no-referrer'
-                  });
-                  if (resp.ok) {
-                    var buf = await resp.arrayBuffer();
-                    await StorageDB.putTile(dbKey, buf);
-                  }
-                } catch (e) {}
+          this._downloadingTiles = true;
+          this._cancelTileDownload = false;
+          if (btn) {
+            btn.textContent = 'Dừng tải';
+            btn.classList.remove('sky');
+            btn.classList.add('primary');
+          }
+          if (wrap) wrap.style.display = 'block';
+          if (txt) {
+            txt.style.display = 'block';
+            txt.textContent = 'Đang lập danh sách vùng bản đồ offline...';
+          }
+          if (fill) fill.style.width = '0%';
+
+          try {
+            var lngLatToTile = function (lng, lat, z) {
+              var x = Math.floor((lng + 180) / 360 * Math.pow(2, z));
+              var latRad = lat * Math.PI / 180;
+              var y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * Math.pow(2, z));
+              return { x: x, y: y };
+            };
+
+            var keys = [];
+            var seen = {};
+            var pushKey = function (z, x, y) {
+              if (x < 0 || y < 0) return;
+              var k = z + '/' + x + '/' + y;
+              if (!seen[k]) { seen[k] = true; keys.push(k); }
+            };
+            var pushBox = function (minLat, maxLat, minLng, maxLng, z) {
+              var tl = lngLatToTile(minLng, maxLat, z);
+              var br = lngLatToTile(maxLng, minLat, z);
+              for (var x = tl.x; x <= br.x; x++) {
+                for (var y = tl.y; y <= br.y; y++) {
+                  pushKey(z, x, y);
+                }
               }
-              done++;
-            }));
-            var pct = Math.round((done / keys.length) * 100);
-            fill.style.width = pct + '%';
-            txt.textContent = 'Đang lưu ' + done + '/' + keys.length + ' mảnh bản đồ (' + pct + '%)';
+            };
+
+            // Full corridor covering QL51 -> Long Thanh -> Phuoc Hai -> Long Hai -> Ho Tram -> Binh Chau (z10-z12)
+            pushBox(10.35, 10.86, 106.90, 107.52, 10);
+            pushBox(10.35, 10.86, 106.90, 107.52, 11);
+            pushBox(10.35, 10.86, 106.90, 107.52, 12);
+            // Detailed Phuoc Hai & Long Hai & Minh Dam & Deo Nuoc Ngot (z13-z14)
+            pushBox(10.380, 10.460, 107.220, 107.330, 13);
+            pushBox(10.380, 10.460, 107.220, 107.330, 14);
+
+            // Dynamic +-1 tile ring at z13-z14 around every visible stop (covers bonus + custom pins)
+            var visStops = getVisibleStops();
+            visStops.forEach(function (st) {
+              [13, 14].forEach(function (z) {
+                var c = lngLatToTile(st.lng, st.lat, z);
+                for (var dx = -1; dx <= 1; dx++) {
+                  for (var dy = -1; dy <= 1; dy++) {
+                    pushKey(z, c.x + dx, c.y + dy);
+                  }
+                }
+              });
+            });
+
+            var jobs = [];
+            keys.forEach(function (k) {
+              jobs.push({ style: 'esri', k: k });
+              jobs.push({ style: 'osm', k: k });
+            });
+
+            var fetchWithTimeout = async function (url) {
+              var ctrl = new AbortController();
+              var timer = setTimeout(function () { ctrl.abort(); }, 6000);
+              try {
+                var resp = await fetch(url, {
+                  mode: 'cors',
+                  credentials: 'omit',
+                  referrerPolicy: 'no-referrer',
+                  signal: ctrl.signal
+                });
+                if (!resp.ok) return null;
+                return await resp.arrayBuffer();
+              } catch (e) {
+                return null;
+              } finally {
+                clearTimeout(timer);
+              }
+            };
+
+            var done = 0;
+            var freshCount = 0;
+            var cachedCount = 0;
+            var batch = 8;
+            for (var i = 0; i < jobs.length; i += batch) {
+              if (this._cancelTileDownload) break;
+              var slice = jobs.slice(i, i + batch);
+              await Promise.all(slice.map(async function (job) {
+                var dbKey = job.style + '/' + job.k;
+                var exists = await StorageDB.getTile(dbKey);
+                if (exists) {
+                  cachedCount++;
+                } else {
+                  var parts = job.k.split('/');
+                  var z = parts[0], x = parts[1], y = parts[2];
+                  var buf = null;
+                  if (job.style === 'esri') {
+                    buf = await fetchWithTimeout('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + y + '/' + x);
+                  } else {
+                    buf = await fetchWithTimeout('https://a.tile.openstreetmap.fr/hot/' + z + '/' + x + '/' + y + '.png');
+                    if (!buf) {
+                      buf = await fetchWithTimeout('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/' + z + '/' + y + '/' + x);
+                    }
+                  }
+                  if (buf) {
+                    var ok = await StorageDB.putTile(dbKey, buf);
+                    if (ok) freshCount++;
+                  }
+                }
+                done++;
+              }));
+              var pct = Math.round((done / jobs.length) * 100);
+              if (fill) fill.style.width = pct + '%';
+              if (txt) txt.textContent = 'Đang lưu ' + done + '/' + jobs.length + ' mảnh (' + pct + '%) • ' + freshCount + ' mới, ' + cachedCount + ' đã có';
+            }
+
+            if (this._cancelTileDownload) {
+              showBannerToast('Đã dừng tải — đã lưu ' + freshCount + ' mảnh mới!');
+            } else {
+              var routeTotal = Math.max(0, visStops.length - 1);
+              for (var s = 0; s < routeTotal; s++) {
+                if (this._cancelTileDownload) break;
+                if (txt) txt.textContent = 'Đang lưu tuyến đường ' + (s + 1) + '/' + routeTotal + '...';
+                var a = visStops[s];
+                var b = visStops[s + 1];
+                await NavEngine.fetchOsrmRoute(a.lat, a.lng, b.lat, b.lng);
+              }
+              if (this._cancelTileDownload) {
+                showBannerToast('Đã dừng tải bản đồ offline');
+              } else {
+                showBannerToast('Đã tải xong ' + (freshCount + cachedCount) + ' mảnh & ' + routeTotal + ' tuyến đường Offline!');
+              }
+            }
+          } finally {
+            this._downloadingTiles = false;
+            this._cancelTileDownload = false;
+            if (btn) {
+              btn.textContent = 'Tải Offline';
+              btn.classList.remove('primary');
+              btn.classList.add('sky');
+            }
+            this.refreshSettingsModal();
           }
-          txt.textContent = 'Đang lưu sẵn tuyến đường chỉ dẫn Offline...';
-          var visStops = getVisibleStops();
-          for (var s = 0; s < visStops.length - 1; s++) {
-            var a = visStops[s];
-            var b = visStops[s + 1];
-            await NavEngine.fetchOsrmRoute(a.lat, a.lng, b.lat, b.lng);
-          }
-          this.refreshSettingsModal();
-          showBannerToast('Đã tải xong bản đồ & tuyến đường Offline!');
         },
 
         openRoutePlanner: function () {
